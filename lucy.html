@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="referrer" content="no-referrer">
+<title>Forma — Transformação IA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#11161f;--line:#29343e;--muted:#93a1af;--mint:#a7ffda;--text:#eff5f4;--warn:#ffb795;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}a{color:inherit}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:active:not(:disabled){transform:scale(.98)}[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}.head,.nav,main{max-width:1440px;margin:auto;padding:16px 24px}.head{display:flex;align-items:center;gap:12px;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.mark{display:grid;place-items:center;width:41px;height:41px;border:1px solid #3b5b54;background:#1b302b;color:var(--mint);border-radius:12px}.mark svg{height:25px;width:25px}.wordmark{font-size:22px;font-weight:750;letter-spacing:-.07em}.wordmark small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:3px}.nav{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line);overflow-x:auto}.nav a{white-space:nowrap;font-size:13px;text-decoration:none;padding:8px 14px;color:var(--muted);border:1px solid transparent;border-radius:7px}.nav a[aria-current]{color:var(--mint);background:#1c332c;border-color:#35584e}
+main{padding-top:24px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.055em;font-weight:650;margin:0 0 6px}h2{font-size:14px;margin:0;font-weight:650}p{margin:0;line-height:1.55}.sub{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.viewer{min-width:0}.viewer-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:10px}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#738091}.status[data-state="live"] .dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}.status[data-state="wait"] .dot{background:#efbd8e;animation:pulse 1.2s infinite}.status[data-state="error"] .dot{background:var(--warn)}@keyframes pulse{50%{opacity:.3}}
+.stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16 / 9;min-height:300px;background:radial-gradient(ellipse at 50% 45%,#1c3234 0%,#111b25 40%,#090d13 85%);border:1px solid #304245;border-radius:12px}.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(#abbcc909 1px,transparent 1px),linear-gradient(90deg,#abbcc909 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);pointer-events:none}.empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:12px}.empty svg{width:52px;height:52px;stroke:#a7ffda;opacity:.85}.empty strong{font-size:16px}.empty p{font-size:12px;color:var(--muted);max-width:290px}.video-shell{position:absolute;inset:0;background:#070b10;overflow:hidden}.video-shell video{width:100%;height:100%;display:block;object-fit:contain}.video-shell.local video{transform:scaleX(-1)}.video-shell.local{z-index:2}.video-shell.remote{z-index:1}.video-label{position:absolute;top:12px;left:12px;padding:6px 9px;font-size:10px;font-weight:650;letter-spacing:.05em;background:#080f18cc;border:1px solid #53676780;border-radius:5px;color:#e4f9f0;z-index:4}.stage.ai-live .local{top:auto;left:auto;bottom:14px;right:14px;width:25%;min-width:100px;aspect-ratio:4/3;max-height:36%;border:1px solid #6a858a;border-radius:8px;box-shadow:0 5px 20px #0008}.stage.ai-live .local video{object-fit:cover}.stage.ai-live .local .video-label{top:6px;left:6px;padding:4px 6px;font-size:9px}.timer{position:absolute;top:12px;right:12px;z-index:4;background:#07131ae0;border:1px solid #53676780;border-radius:5px;color:#c8e1de;padding:6px 9px;font:11px ui-monospace,monospace}.controls{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}.btn{background:#18212a;border:1px solid #34444c;border-radius:8px;padding:11px 14px;font-weight:650;font-size:13px;min-height:42px;transition:background .2s,transform .2s}.btn:not(:disabled):hover{background:#24363a}.btn.primary{background:var(--mint);color:#0b251d;border-color:var(--mint)}.btn.primary:not(:disabled):hover{background:#d4ffeb}.btn.stop{color:var(--warn);border-color:#634742}.spacer{flex:1}.note{font-size:12px;line-height:1.5;color:var(--muted);border-left:2px solid #3c5e54;padding-left:10px;margin-top:14px}.note.error{border-color:var(--warn);color:#f4c3ad}
+.side{display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px;display:grid;gap:12px}.card-head{display:flex;gap:8px;justify-content:space-between;align-items:center}.model{font-size:10px;color:var(--muted);white-space:nowrap}.field-label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}textarea,input[type=password]{width:100%;padding:11px;border:1px solid #34424c;border-radius:8px;background:#0b1119;color:var(--text);font-size:13px}textarea{resize:vertical;min-height:96px;line-height:1.5}.preset{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:11px;border:1px solid #35434d;background:#141e27;color:#bdcdd5;border-radius:6px;padding:7px 9px}.chip:hover{border-color:#698d80;color:var(--mint)}.reference{display:flex;gap:10px;align-items:center}.reference img{width:54px;height:54px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.file-control{position:relative;display:flex;align-items:center;justify-content:center;flex:1;gap:6px;border:1px dashed #455b63;border-radius:7px;padding:11px 8px;font-size:12px;color:#d5e4df;cursor:pointer}.file-control input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file-control:focus-within{outline:2px solid var(--mint);outline-offset:2px}.mini{font-size:11px;color:var(--muted);line-height:1.55}.mini a{color:var(--mint);text-underline-offset:3px}.consent{display:grid;grid-template-columns:17px 1fr;align-items:start;gap:7px;font-size:12px;line-height:1.5;color:#c8d2d9;cursor:pointer}.consent input{accent-color:var(--mint);width:16px;height:16px;margin:2px 0 0}.card details{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);line-height:1.5}.card summary{color:#d8e3e4;cursor:pointer;font-weight:600}.card details ol{padding-left:18px}.card details li+li{margin-top:8px}code{font:11px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}pre{background:#080e15;padding:10px;border:1px solid var(--line);border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace}.card a{color:var(--mint);text-underline-offset:3px}
+@media(max-width:840px){.head,.nav,main{padding-left:14px;padding-right:14px}.grid{grid-template-columns:1fr}.stage{min-height:240px;aspect-ratio:4/3}.intro{margin-bottom:17px}.nav a{padding:8px 10px}.card{padding:14px}.side{gap:10px}.spacer{display:none}}
+@media(max-width:370px){.nav{gap:2px}.nav a{padding:7px 8px;font-size:12px}.controls .btn{padding:10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div><div class="wordmark">forma.<small>Laboratório de realidade aumentada</small></div></div></div>
+</header>
+<nav class="nav" aria-label="Laboratórios"><a href="index.html">Câmera e efeitos</a><a href="wifi.html">Wi-Fi Lab</a><a href="lucy.html" aria-current="page">Transformação IA</a></nav>
+<main>
+<div class="intro"><div><h1>Transformação ao vivo</h1><p class="sub">Experimente uma nova aparência com IA, acompanhando seus movimentos pela câmera.</p></div></div>
+<div class="grid">
+<section class="viewer" aria-label="Prévia de vídeo">
+<div class="viewer-head"><h2>Visualização</h2><div class="status" id="status" data-state="idle" role="status"><span class="dot"></span><span id="statusText">Câmera desligada</span></div></div>
+<div class="stage" id="stage">
+<div class="empty" id="empty"><svg viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="5" y="12" width="29" height="25" rx="5"/><path d="m34 20 9-5v19l-9-5M15 25a5 5 0 1 0 10 0 5 5 0 0 0-10 0Z"/></svg><strong>Ative a câmera</strong><p>O vídeo original aparece aqui. A transformação será exibida quando a IA estiver conectada.</p></div>
+<div class="video-shell remote" id="remoteShell" hidden><video id="remote" autoplay playsinline muted></video><div class="video-label">IA · VÍDEO TRANSFORMADO</div></div>
+<div class="video-shell local" id="localShell" hidden><video id="local" autoplay playsinline muted></video><div class="video-label">ORIGINAL</div></div>
+<div class="timer" id="timer" hidden>00:00 / 02:00</div>
+</div>
+<div class="controls"><button class="btn" id="cameraButton">Ativar câmera</button><button class="btn primary" id="start" disabled>Transformar com IA</button><button class="btn stop" id="stop" hidden>Parar IA</button><span class="spacer"></span><button class="btn" id="fullscreen">Tela cheia</button></div>
+<p class="note" id="message" role="status">A prévia da câmera é local. Nenhum vídeo é enviado ao serviço até você autorizar e iniciar a transformação.</p>
+</section>
+<aside class="side">
+<section class="card">
+<div class="card-head"><h2>Aparência</h2><span class="model">Lucy 2.6</span></div>
+<div><label class="field-label" for="prompt">Descreva a transformação</label><textarea id="prompt" maxlength="1000" placeholder="Ex.: uma pessoa de cabelo prateado, com jaqueta preta, em estilo fotorealista.">Uma pessoa fictícia de cabelo prateado, com jaqueta preta, aparência fotorealista e iluminação natural.</textarea></div>
+<div class="preset"><button class="chip" data-preset="Uma pessoa fictícia de cabelo prateado, com jaqueta preta, aparência fotorealista e iluminação natural.">Cabelo prateado</button><button class="chip" data-preset="Um personagem humano futurista com roupas cyberpunk detalhadas, iluminação neon suave e aparência fotorealista.">Cyberpunk</button><button class="chip" data-preset="Um explorador fictício com roupa de aventureiro, cabelo castanho e aparência humana realista, iluminação cinematográfica.">Explorador</button></div>
+<div><label class="field-label">Foto de referência (opcional)</label><div class="reference"><img id="refPreview" alt="Foto de referência selecionada" hidden><label class="file-control"><span id="fileText">Escolher foto</span><input id="reference" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Selecionar foto de referência"></label><button class="chip" id="removeRef" hidden>Remover</button></div></div>
+<p class="mini">Use uma imagem sua, de personagem fictício ou de alguém que autorizou a transformação.</p>
+<button class="btn" id="apply" disabled>Aplicar aparência</button>
+</section>
+<section class="card">
+<h2>Acesso à IA</h2>
+<div><label class="field-label" for="token">Token temporário Decart</label><input id="token" type="password" placeholder="Cole seu token de sessão" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+<p class="mini">Você precisa de acesso à API Decart. Use um token temporário, nunca sua chave permanente. O token não é salvo no site.</p>
+<label class="consent"><input type="checkbox" id="consent"><span>Autorizo o envio da imagem da câmera e da referência escolhida à Decart. Entendo que a sessão pode consumir créditos da minha conta.</span></label>
+<p class="mini">Sem microfone. Limite de 2 minutos por sessão (US$ 2,40 no preço padrão atual). <a href="https://docs.platform.decart.ai/getting-started/pricing" target="_blank" rel="noopener noreferrer">Preços da API</a>.</p>
+<details><summary>Como obter um token</summary><ol><li>Crie ou acesse sua conta em <a href="https://platform.decart.ai/" target="_blank" rel="noopener noreferrer">Decart</a> e obtenha sua chave de API.</li><li>Em uma pasta local com Node.js instalado, salve <a href="lucy-token.mjs" download>lucy-token.mjs</a> e execute:</li></ol><pre>npm install --no-save --package-lock=false @decartai/sdk@0.3.0
+node lucy-token.mjs</pre><p>O script pede sua chave em um terminal privado, sem exibi-la, e gera um token de 5 minutos restrito ao domínio do site. Copie apenas esse token para o campo acima.</p><p style="margin-top:10px"><a href="https://api-onboarding.decart.ai/" target="_blank" rel="noopener noreferrer">Experimentar na demonstração oficial</a></p></details>
+</section>
+</aside>
+</div>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const el=Object.fromEntries(["stage","empty","local","localShell","remote","remoteShell","status","statusText","timer","message","cameraButton","start","stop","fullscreen","prompt","apply","token","consent","reference","refPreview","removeRef","fileText"].map(id=>[id,$(id)]));
+const SDK_URL="https://esm.sh/@decartai/sdk@0.3.0?bundle&target=es2022";
+const LIMIT=120;
+let camera=null, outbound=null, connection=null, cameraOpening=false, connecting=false, live=false, generation=0, sdkPromise=null, clock=null, deadline=0, referenceFile=null, referenceURL=null, applying=false;
+const format=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,"0")).join(":");
+const setStatus=(s,t)=>{el.status.dataset.state=s;el.statusText.textContent=t};
+const note=(t,error=false)=>{el.message.textContent=t;el.message.classList.toggle("error",error)};
+function refresh(){
+ const enabled=!!camera, active=connecting||live||!!connection;
+ el.cameraButton.textContent=cameraOpening?"Abrindo câmera…":enabled?"Desligar câmera":"Ativar câmera";
+ el.cameraButton.disabled=cameraOpening;
+ el.start.disabled=!enabled||active||!el.token.value.trim()||!el.consent.checked||(!el.prompt.value.trim()&&!referenceFile);
+ el.stop.hidden=!active;
+ el.token.disabled=active;
+ el.apply.disabled=!connection||!live||applying||!el.consent.checked||(!el.prompt.value.trim()&&!referenceFile);
+ el.empty.hidden=enabled;
+ el.localShell.hidden=!enabled;
+ el.remoteShell.hidden=!(connecting||live);
+ el.stage.classList.toggle("ai-live",live);
+ el.timer.hidden=!active||!deadline;
+}
+function clearRemote(){el.remote.pause();el.remote.srcObject=null;}
+function stopAI(message="Sessão de IA encerrada. A câmera original continua local.",error=false){
+ generation++;
+ const old=connection;connection=null;connecting=false;live=false;deadline=0;applying=false;
+ clearInterval(clock);clock=null;clearRemote();
+ if(outbound){outbound.getTracks().forEach(t=>t.stop());outbound=null;}
+ if(old)try{Promise.resolve(old.disconnect()).catch(()=>{})}catch{}
+ setStatus(error?"error":camera?"live":"idle",error?"IA indisponível":camera?"Câmera ativa":"Câmera desligada");
+ note(message,error);refresh();
+}
+function stopCamera(){
+ stopAI("Câmera desligada. Nenhum vídeo está sendo enviado.");
+ if(camera) camera.getTracks().forEach(track=>track.stop());
+ camera=null;el.local.pause();el.local.srcObject=null;setStatus("idle","Câmera desligada");refresh();
+}
+async function openCamera(){
+ if(camera){stopCamera();return}
+ if(cameraOpening)return;
+ if(!navigator.mediaDevices?.getUserMedia){note("A câmera requer um navegador compatível e uma conexão HTTPS.",true);return}
+ cameraOpening=true;refresh();setStatus("wait","Abrindo câmera");
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:1280},height:{ideal:720},frameRate:{ideal:25,max:30}}});
+  if(document.hidden){stream.getTracks().forEach(t=>t.stop());setStatus("idle","Câmera desligada");return}
+  camera=stream;el.local.srcObject=stream;await el.local.play().catch(()=>{});
+  for(const t of stream.getVideoTracks())t.addEventListener("ended",()=>{if(camera===stream)stopCamera()},{once:true});
+  setStatus("live","Câmera ativa");note("Prévia original ativa. Configure a aparência e o token para iniciar a transformação.");
+ }catch(e){
+  setStatus("error","Câmera indisponível");
+  note(e?.name==="NotAllowedError"?"Permissão da câmera negada. Autorize a câmera nas configurações do navegador.":"Não foi possível acessar a câmera. Confira se outro aplicativo está utilizando o dispositivo.",true);
+ }finally{cameraOpening=false;refresh()}
+}
+function promptText(){return [el.prompt.value.trim()||"Transform the person into the authorized character in the reference image.", "Photorealistic live video, consistent character, natural full-body motion, preserve the user's pose, expressions and gestures, stable appearance, no cuts."].join("\n")}
+function sdk(){if(!sdkPromise)sdkPromise=import(SDK_URL).catch(e=>{sdkPromise=null;throw e});return sdkPromise}
+function setClock(id){
+ deadline=Date.now()+LIMIT*1000;
+ const tick=()=>{if(id!==generation)return;const n=Math.max(0,Math.ceil((deadline-Date.now())/1000));el.timer.textContent=format(LIMIT-n)+" / "+format(LIMIT);if(!n)stopAI("Limite de 2 minutos atingido. Gere um novo token para outra sessão.")};
+ tick();clock=setInterval(tick,250);
+}
+async function startAI(){
+ if(!camera||connecting||live||connection||!el.consent.checked)return;
+ let token=el.token.value.trim();
+ if(!token){note("Informe um token temporário Decart.",true);return}
+ if(/^dct_/i.test(token)){el.token.value="";token="";note("Não use a chave permanente da API neste site. Gere um token temporário com o script.",true);refresh();return}
+ const id=++generation;connecting=true;el.token.value="";refresh();setStatus("wait","Conectando à IA");note("Conectando ao serviço Decart. O vídeo original permanecerá visível até o resultado chegar.");
+ const timeout=setTimeout(()=>{if(id===generation&&!live)stopAI("A conexão demorou demais. Gere um token válido, confira a internet e tente novamente.",true)},45000);
+ try{
+  const {createDecartClient,models}=await sdk();
+  if(id!==generation)return;
+  const model=models.realtime("lucy-2.6");
+  const client=createDecartClient({apiKey:token,telemetry:false});
+  token="";
+  const initialState={prompt:{text:promptText(),enhance:true}};
+  if(referenceFile)initialState.image=referenceFile;
+  setClock(id);refresh();
+  outbound=camera.clone();
+  const session=await client.realtime.connect(outbound,{
+   model,initialState,mirror:true,retries:0,
+   onRemoteStream:stream=>{
+    if(id!==generation||!stream?.getVideoTracks?.().length)return;
+    el.remote.srcObject=stream;
+    el.remote.play().catch(()=>{});
+   }
+  });
+  if(id!==generation){try{await session.disconnect()}catch{}return}
+  connection=session;
+  session.on("error",()=>{if(id===generation)stopAI("A IA encontrou um erro. Confira seu token, a autorização do modelo e os créditos.",true)});
+  session.on("connectionChange",state=>{if(id===generation&&state==="disconnected")stopAI("A conexão com a IA foi encerrada. A imagem original continua local.")});
+  refresh();
+ }catch{
+  if(id===generation)stopAI("Não foi possível conectar à IA. Verifique o token temporário, os créditos e a conexão de internet.",true);
+ }finally{token="";if(id!==generation||live)clearTimeout(timeout)}
+}
+el.remote.addEventListener("playing",()=>{
+ if(!connecting||!el.remote.srcObject)return;
+ connecting=false;live=true;setStatus("live","IA ao vivo");note("A imagem maior está sendo transformada pela IA. A miniatura mostra seu vídeo original.");refresh();
+});
+el.cameraButton.addEventListener("click",openCamera);
+el.start.addEventListener("click",startAI);
+el.stop.addEventListener("click",()=>stopAI());
+el.fullscreen.addEventListener("click",async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else if(el.stage.requestFullscreen)await el.stage.requestFullscreen();else if(el.remote.webkitEnterFullscreen&&live)el.remote.webkitEnterFullscreen();else if(el.local.webkitEnterFullscreen&&camera)el.local.webkitEnterFullscreen();else note("Tela cheia não é compatível com este navegador.")}catch{note("Não foi possível ativar tela cheia neste navegador.")}
+});
+for(const item of [el.prompt,el.token,el.consent])item.addEventListener("input",refresh);
+el.consent.addEventListener("change",()=>{if(!el.consent.checked&&(connection||connecting||live))stopAI("Autorização retirada. A conexão com a IA foi encerrada.");refresh()});
+for(const b of document.querySelectorAll("[data-preset]"))b.addEventListener("click",()=>{el.prompt.value=b.dataset.preset;refresh()});
+function removeRef(){referenceFile=null;el.reference.value="";if(referenceURL)URL.revokeObjectURL(referenceURL);referenceURL=null;el.refPreview.removeAttribute("src");el.refPreview.hidden=true;el.removeRef.hidden=true;el.fileText.textContent="Escolher foto";refresh()}
+el.removeRef.addEventListener("click",removeRef);
+el.reference.addEventListener("change",()=>{
+ const file=el.reference.files?.[0];
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024){removeRef();note("Selecione uma foto JPG, PNG ou WebP de até 8 MB.",true);return}
+ if(referenceURL)URL.revokeObjectURL(referenceURL);
+ referenceFile=file;referenceURL=URL.createObjectURL(file);el.refPreview.src=referenceURL;el.refPreview.hidden=false;el.removeRef.hidden=false;el.fileText.textContent="Trocar foto";refresh();
+});
+el.apply.addEventListener("click",async()=>{
+ if(!connection||!live||applying||!el.consent.checked)return;
+ const old=connection,id=generation;applying=true;refresh();
+ try{await old.set({prompt:promptText(),enhance:true,...(referenceFile?{image:referenceFile}:{})});if(id===generation)note("Nova aparência enviada à IA. Aguarde o resultado.")}
+ catch{if(id===generation)note("Não foi possível atualizar a aparência. Tente novamente ou reinicie a sessão.",true)}
+ finally{if(id===generation){applying=false;refresh()}}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(connecting||live||connection))stopAI("Sessão encerrada ao sair da aba, para evitar consumo de créditos em segundo plano.")});
+window.addEventListener("pagehide",()=>{stopCamera();removeRef();el.token.value=""});
+refresh();
+</script>
+</body>
+</html>

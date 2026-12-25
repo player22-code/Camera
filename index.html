@@ -8,7 +8,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0b0e14;--panel:#11161f;--line:#252d38;--muted:#8995a4;--text:#edf2f6;--cyan:#9effdc;--accent:#b1ffdc;--orange:#ffb795;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;transition:background .2s,border-color .2s,transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1600px;margin:auto;padding:20px 28px 18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:41px;height:41px;display:grid;place-items:center;border:1px solid #3b5b54;background:#1b302b;color:#abffe0;border-radius:12px}.mark svg{width:25px;height:25px}.brand h1{font-size:20px;letter-spacing:-.07em;margin:0;line-height:1}.brand small{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.03em}.header-actions{display:flex;align-items:center;gap:14px}.privacy{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.privacy svg{width:15px;height:15px;stroke:var(--cyan)}.primary{border:0;border-radius:8px;background:var(--accent);color:#09271f;padding:12px 16px;font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}.primary:hover{background:#dcffed}.primary svg,.action svg{width:17px;height:17px}.main{max-width:1600px;margin:auto;padding:22px 28px;display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px}.stagewrap{min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.stage-top h2{margin:0;font-size:13px;font-weight:650}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.led{height:7px;width:7px;background:#738091;border-radius:50%}.live .led{background:#a4ffd7;box-shadow:0 0 12px #9effd0}.stage{position:relative;min-height:410px;height:min(67vh,800px);overflow:hidden;isolation:isolate;border:1px solid #293a3c;border-radius:12px;background:radial-gradient(ellipse at 52% 47%,#263d40 0%,#121e25 37%,#0b1119 68%,#070a0f 100%);touch-action:none}.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#abbcc908 1px,transparent 1px),linear-gradient(90deg,#abbcc908 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);z-index:0}.stage.camera-on::before{display:none}.preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);opacity:0;transition:opacity .35s;z-index:0}.camera-on .preview{opacity:1}.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#050a13a8 100%);pointer-events:none;z-index:1}.canvas3d,#tracking{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#tracking{z-index:3}.stage-ui{position:absolute;inset:0;pointer-events:none;z-index:4}.tag{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:7px;padding:8px 10px;background:#0a131ccc;border:1px solid #54706c80;border-radius:6px;color:#d8f4eb;font-size:10px;font-weight:700;letter-spacing:.08em}.tag i{width:7px;height:7px;background:#9effdc;border-radius:50%;box-shadow:0 0 10px #9effdc}.metrics{position:absolute;top:15px;right:15px;text-align:right;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:#c8e1de;background:#08121b93;padding:7px 9px;border-radius:5px}.hint{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#0b141de8;border:1px solid #405251;color:#d0e4df;padding:10px 13px;border-radius:7px;font-size:12px;text-align:center;max-width:94%;width:max-content}.hint svg{width:16px;height:16px;flex-shrink:0;stroke:var(--cyan)}.stage-caption{position:absolute;left:15px;bottom:18px;font-size:10px;letter-spacing:.11em;color:#b2cec6;text-transform:uppercase}.corner{width:19px;height:19px;border:solid #b1ffdc70;position:absolute}.tl{top:63px;left:15px;border-width:1px 0 0 1px}.tr{top:63px;right:15px;border-width:1px 1px 0 0}.bl{bottom:55px;left:15px;border-width:0 0 1px 1px}.br{bottom:55px;right:15px;border-width:0 1px 1px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#151b24;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:600}.action:hover,.tile:hover,.swatch:hover{border-color:#6aab9b;background:#20322f}.action.active{background:#234338;border-color:#6cbe9f;color:var(--cyan)}.action svg{stroke:#b8cacb}.action.active svg{stroke:var(--cyan)}.toolbar small{color:var(--muted);font-size:11px}.side{display:flex;flex-direction:column;gap:12px}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:11px}.card h2{margin:0 0 13px;font-size:13px;font-weight:700;letter-spacing:.01em}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1px solid #2b3641;background:#171e28;border-radius:8px;color:#c2cbd7;font-size:11px}.tile svg{width:29px;height:29px;stroke:currentColor}.tile.selected{border-color:#76c8ab;background:linear-gradient(145deg,#233d34,#192c29);color:var(--cyan)}.labelrow{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.labelrow output{color:#d5e7e1;font-variant-numeric:tabular-nums}.range{width:100%;margin:8px 0 0;height:4px;accent-color:#a7ffdb;cursor:pointer}.swatches{display:flex;gap:8px;margin-top:8px}.swatch{width:28px;height:28px;border:1px solid #56636c;border-radius:50%;padding:3px;background:none}.swatch span{display:block;width:100%;height:100%;border-radius:50%}.swatch.selected{border:2px solid #d4fff1}.gestures{display:grid;gap:13px}.gesture{display:flex;gap:10px;align-items:center}.gicon{flex:0 0 36px;height:36px;display:grid;place-items:center;border:1px solid #344344;border-radius:8px;background:#172726;color:#b9efde}.gicon svg{width:23px;height:23px;stroke:currentColor}.gesture b{display:block;font-size:12px;margin-bottom:3px}.gesture p{font-size:11px;color:var(--muted);margin:0;line-height:1.35}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0;padding:0 4px}.notice strong{color:#bdccc9}.banner{margin:10px 0 0;border:1px solid #725648;background:#372923;color:#ffd1b4;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:8px}.banner[hidden]{display:none}.muted{font-size:12px;color:var(--muted)}.main.fullscreen{grid-template-columns:1fr}.stage:fullscreen{height:100%;width:100%;border-radius:0}.stage:fullscreen .stage-caption{display:none}.stage:fullscreen .hint{bottom:24px}.fallback{display:none;position:absolute;inset:0;z-index:4;place-items:center;text-align:center;padding:32px;color:#ddd}.no-webgl .fallback{display:grid}.no-webgl .stage-ui{display:none}@media(max-width:850px){.main{grid-template-columns:1fr;padding:15px 16px;gap:12px}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.notice{grid-column:1/-1}.stage{height:min(59vh,660px);min-height:350px}header{padding:16px}.privacy{display:none}.stage-caption{display:none}}@media(max-width:520px){.side{display:flex}.card{padding:14px}.main{padding:12px}.stage{height:58vh;min-height:330px;max-height:530px}.brand small{font-size:10px}.header-actions{gap:4px}.primary{padding:11px;font-size:12px}.toolbar{justify-content:start;flex-wrap:wrap}.toolbar small{display:none}.action{padding:9px 10px;font-size:11px}.tag{font-size:9px;top:10px;left:10px}.metrics{top:10px;right:10px;font-size:10px}.hint{font-size:11px;bottom:12px;padding:9px}.tile{height:62px}.tiles{grid-template-columns:repeat(4,1fr)}.tile svg{width:25px;height:25px}.gestures{gap:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.tile{height:88px;gap:1px;overflow:hidden}.tile img{width:100%;height:59px;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}.tile.selected img{filter:drop-shadow(0 3px 8px #8bffcf2b)}@media(max-width:520px){.tile{height:73px;font-size:10px}.tile img{height:47px}}</style>
+.tile{height:88px;gap:1px;overflow:hidden}.tile img{width:100%;height:59px;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}.tile.selected img{filter:drop-shadow(0 3px 8px #8bffcf2b)}@media(max-width:520px){.tile{height:73px;font-size:10px}.tile img{height:47px}}[hidden]{display:none!important}#effects{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.effectbar{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.effectbar .action{flex:1;min-width:96px;justify-content:center;padding:10px 12px}.effectbar .active{background:#203831;border-color:#64b99c;color:#b6ffe1}.effectbar svg{width:17px;height:17px}.effectpanel p{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 12px}.effectpanel select{background:#171e28;border:1px solid #34434c;color:var(--text);border-radius:7px;width:100%;padding:9px 10px;font:inherit;font-size:12px}.effectpanel .guide{display:flex;align-items:center;gap:10px;background:#181b29;border:1px solid #3e3756;border-radius:8px;padding:12px;margin:12px 0}.guide svg{width:74px;height:68px;flex:none}.guide p{margin:0}.effectpanel .sub{font-size:11px;color:#aab7c3;line-height:1.45}.effectpanel h2{font-size:14px}.effectpanel .hintline{font-size:11px;color:var(--cyan)}@media(max-width:520px){.effectbar{gap:5px}.effectbar .action{font-size:10px;min-width:0;padding:9px 7px;gap:5px}.effectbar svg{width:14px;height:14px}}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -27,23 +27,23 @@
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M13 11 21 3m-5 0h5v5M11 13l-8 8m0-5v5h5M3 3l6 6m6 6 6 6"/></symbol>
 <symbol id="i-fist" viewBox="0 0 24 24"><path d="M5 16V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v7c0 3-3 5-7 5s-9-2-9-6zM9 8v5m4-5v5m4-3v3"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 0-1 1-1 2m0 3h.01"/></symbol>
-</defs></svg>
+<symbol id="i-portal" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M8 8h8v8H8z" stroke-dasharray="2 2"/></symbol><symbol id="i-bird" viewBox="0 0 24 24"><path d="M12 10 8 5 1 4l5 7 4 3 2 6 2-6 4-3 5-7-7 1-4 5Z"/></symbol></defs></svg>
 <header><div class="brand"><div class="mark"><svg fill="none" stroke="currentColor" stroke-width="1.3"><use href="#i-logo"/></svg></div><div><h1>forma.</h1><small>Laboratório de gestos 3D</small></div></div><div class="header-actions"><div class="privacy"><svg fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-lock"/></svg>Câmera processada localmente</div><button id="cameraButton" class="primary"><svg fill="none" stroke="currentColor" stroke-width="1.7"><use href="#i-camera"/></svg><span>Ativar câmera</span></button></div></header>
 <main class="main">
 <section class="stagewrap">
 <div class="stage-top"><h2>Área de interação</h2><div class="status" id="status"><span class="led"></span><span id="statusText">Modo demonstração</span></div></div>
-<div class="stage" id="stage" aria-label="Área 3D interativa">
+<div class="effectbar" aria-label="Efeitos"><button class="action active" data-effect="objects" aria-pressed="true"><svg fill="none" stroke-width="1.6"><use href="#i-logo"/></svg>Objetos 3D</button><button class="action" data-effect="portal" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-portal"/></svg>Portal</button><button class="action" data-effect="birds" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-bird"/></svg>Corvos</button></div><div class="stage" id="stage" aria-label="Área de interação com os efeitos">
 <video id="video" class="preview" autoplay playsinline muted></video>
-<div class="vignette"></div><canvas id="tracking"></canvas>
-<div class="stage-ui"><div class="tag"><i></i><span id="modeLabel">DEMONSTRAÇÃO</span></div><div class="metrics"><div><span id="particleCount">—</span> partículas</div><div id="fps">— FPS</div><div id="handsCount">Câmera desligada</div></div>
+<div class="vignette"></div><canvas id="effects" aria-hidden="true"></canvas><canvas id="tracking"></canvas>
+<div class="stage-ui"><div class="tag"><i></i><span id="modeLabel">DEMONSTRAÇÃO</span></div><div class="metrics"><div id="particleMetric"><span id="particleCount">—</span> partículas</div><div id="fps">— FPS</div><div id="handsCount">Câmera desligada</div></div>
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><span class="stage-caption" id="objectLabel">Vaso de flores / modelo 3D</span><div class="hint"><svg fill="none" stroke-width="1.6"><use href="#i-help"/></svg><span id="hint">Arraste o objeto ou ative a câmera</span></div></div>
 <div class="fallback">Seu navegador não conseguiu inicializar o renderizador 3D. Tente Chrome, Edge ou Safari com aceleração gráfica.</div>
 </div>
 <div id="banner" class="banner" role="alert" hidden></div>
-<div class="toolbar"><div class="actions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small>Arraste para mover · scroll para ampliar</small></div>
+<div class="toolbar"><div class="actions" id="objectActions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button></div><div id="effectActions" class="actions" hidden><button id="portalPreview" class="action" aria-pressed="false">Demonstrar portal</button><button id="birdToggle" class="action" aria-pressed="false" hidden>Desaparecer em corvos</button></div><div class="actions"><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small id="mouseHint">Arraste para mover · scroll para ampliar</small></div>
 </section>
 <aside class="side">
-<section class="card"><h2>Objeto 3D</h2><div class="tiles">
+<section class="card" id="objectPanel"><h2>Objeto 3D</h2><div class="tiles">
 <button class="tile selected" data-shape="flowers" aria-pressed="true"><img src="models/flowers.webp" alt=""/>Flores</button>
 <button class="tile" data-shape="car" aria-pressed="false"><img src="models/car.webp" alt=""/>Carro</button>
 <button class="tile" data-shape="lantern" aria-pressed="false"><img src="models/lantern.webp" alt=""/>Lanterna</button>
@@ -54,12 +54,14 @@
 <div class="labelrow"><label for="skeleton">Pontos das mãos</label><input id="skeleton" type="checkbox" checked/></div>
 <div class="labelrow"><label for="frame">Contorno holográfico</label><input id="frame" type="checkbox" checked/></div>
 </section>
-<section class="card"><h2>Como usar as mãos</h2><div class="gestures">
+<section class="card" id="gesturePanel"><h2>Como usar as mãos</h2><div class="gestures">
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-pinch"/></svg></div><div><b>Pinça</b><p>Junte polegar e indicador. O objeto aparece e fica preso nessa mão.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-scale"/></svg></div><div><b>Duas pinças</b><p>A segunda mão ajusta o tamanho e a rotação sem puxar o objeto.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Feche a mão livre</b><p>O objeto se desfaz em uma nuvem de partículas.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Abra a mão livre</b><p>As partículas se juntam e formam o próximo objeto do ciclo.</p></div></div>
 </div></section>
+<section class="card effectpanel" id="portalPanel" hidden><h2>Portal dimensional</h2><div class="guide"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><rect x="18" y="18" width="64" height="52" rx="2" fill="#8051fa22" stroke="#9a86ef" stroke-dasharray="3 3"/><path d="M4 46v25h34M96 40V15H62" stroke="#e1c7b5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18h64v52H18z" stroke="#c0b0ff" stroke-width="1.6"/><path d="M50 28v5m-3-2h6m13 18v7m-3.5-3.5h7M33 47v5m-2.5-2.5h5" stroke="#c1ffff" stroke-linecap="round"/></svg><p>Faça um L com o polegar e o indicador de cada mão. Coloque os dois L em cantos opostos.</p></div><label class="labelrow" for="dimension">Dimensão</label><select id="dimension"><option value="cosmos">Cósmica · violeta</option><option value="inferno">Ígnea · vermelha</option><option value="spectral">Espectral · verde</option></select><p class="sub">O filtro modifica a imagem da câmera apenas dentro da moldura. Mova, aproxime ou afaste as mãos.</p></section>
+<section class="card effectpanel" id="birdsPanel" hidden><h2>Desaparecimento em corvos</h2><div class="guide"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><path d="M49 13 45 43 25 64 39 72 50 53 61 72 75 64 55 43 51 13" fill="#dcc0ae" stroke="#f1d5c3" stroke-width="2" stroke-linejoin="round"/><path d="M50 14v40" stroke="#786379" stroke-width="1.8"/><path d="m16 19 8 2 5 6 6-6 8-2-6 11-8 4-7-4zM66 9l6 1 4 4 4-4 7-1-5 8-6 3-6-3z" fill="#a38dbe"/></svg><p>Junte as palmas com os dedos apontados para cima. Separe e junte de novo para reaparecer.</p></div><p class="hintline" id="birdStatus">Não precisa capturar o fundo.</p><p class="sub">O recorte da silhueta estima o fundo visível ao redor do corpo. Onde a imagem não puder ser reconstruída, entra névoa dimensional. Também é possível usar o botão.</p></section>
 <p class="notice"><strong>Privacidade:</strong> a câmera só abre com sua autorização. Os frames são processados no dispositivo e não são gravados nem enviados a um servidor.</p>
 </aside>
 </main>
@@ -307,8 +309,8 @@ document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{palette=+b.datase
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();else showError('A tela cheia não está disponível neste navegador.')}catch(e){showError('A tela cheia não está disponível neste navegador.')}};
 const pointerMap=new Map();let dragBase=null;
 function point(e){let r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)/w,y:(e.clientY-r.top)/h}}
-stage.addEventListener('pointerdown',e=>{if(stream)return;stage.setPointerCapture(e.pointerId);let p=point(e);pointerMap.set(e.pointerId,p);dragBase=null;});
-stage.addEventListener('pointermove',e=>{if(!pointerMap.has(e.pointerId)||stream)return;let old=pointerMap.get(e.pointerId),p=point(e);pointerMap.set(e.pointerId,p);
+stage.addEventListener('pointerdown',e=>{if(stream||effectMode!=='objects')return;stage.setPointerCapture(e.pointerId);let p=point(e);pointerMap.set(e.pointerId,p);dragBase=null;});
+stage.addEventListener('pointermove',e=>{if(!pointerMap.has(e.pointerId)||stream||effectMode!=='objects')return;let old=pointerMap.get(e.pointerId),p=point(e);pointerMap.set(e.pointerId,p);
  if(pointerMap.size===2){const [a,b]=[...pointerMap.values()];const d=Math.hypot((a.x-b.x)*w,(a.y-b.y)*h),ang=Math.atan2((a.y-b.y)*h,(a.x-b.x)*w);
  if(!dragBase)dragBase={d,ang,scale:targetScale,rot:rotZ};else{setScale(d/Math.max(10,dragBase.d)*dragBase.scale);rotZ=dragBase.rot-(ang-dragBase.ang)}}
  else{targetX=clamp(targetX+(p.x-old.x)*worldW,-worldW*.42,worldW*.42);targetY=clamp(targetY-(p.y-old.y)*worldH,-worldH*.42,worldH*.42);rotY+=(p.x-old.x)*1.5;rotX+=(p.y-old.y)*.8}
@@ -348,7 +350,7 @@ async function loadHandModel(){
 }
 function stopCamera(){
  activeRequest++;cancelTracking();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('camera-on');$('cameraButton').querySelector('span').textContent='Ativar câmera';$('cameraButton').disabled=false;loading=false;
- $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');setHint('Arraste o objeto ou ative a câmera');clearHandTracking();root.visible=true;targetX=targetY=0;pointerMap.clear();dragBase=null;
+ $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');clearHandTracking();clearEffects();setHint(effectHint());root.visible=effectMode==='objects';targetX=targetY=0;pointerMap.clear();dragBase=null;
 }
 async function startCamera(){
  if(stream){stopCamera();return}if(loading)return;
@@ -357,12 +359,12 @@ async function startCamera(){
  try{
   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:isMobile?720:1280},height:{ideal:isMobile?1280:720},frameRate:{ideal:30,max:30}},audio:false});
   if(req!==activeRequest){s.getTracks().forEach(t=>t.stop());return}
-  stream=s;clearHandTracking();root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
+  stream=s;clearHandTracking();clearEffects();root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
   stage.classList.add('camera-on');$('modeLabel').textContent='CÂMERA ATIVA';$('handsCount').textContent='Carregando IA';setStatus('Preparando rastreamento',true);setHint('Carregando reconhecimento de mãos…');
   // Allow stopping the camera while the model downloads.
   $('cameraButton').disabled=false;$('cameraButton').querySelector('span').textContent='Desativar câmera';loading=false;
   await loadHandModel();if(req!==activeRequest)return;
-  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint('Faça uma pinça para mostrar o objeto');startTracking();
+  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint(effectHint());startTracking();if(effectMode==='birds')loadSilhouette();
   s.getVideoTracks().forEach(t=>t.onended=()=>{if(stream===s)stopCamera()});
  }catch(err){
   if(req!==activeRequest)return;console.warn(err);stopCamera();
@@ -394,20 +396,21 @@ function decode(l,world,classification){
  const screenPalm=Math.max(.0001,dist(l[0],l[9]),dist(l[5],l[17])*.94);
  const modelRatio=md(q[4],q[8])/palm,screenRatio=dist(l[4],l[8])/screenPalm;
  const pinchRatio=validWorld?modelRatio*.58+screenRatio*.42:screenRatio;
- let extended=0,folded=0,indexFolded=false;
+ let extended=0,folded=0,indexFolded=false,indexExtended=false;
  for(const [m,p,d,t] of [[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]]){
   const pip=jointAngle(q[m],q[p],q[d],validWorld),dip=jointAngle(q[p],q[d],q[t],validWorld);
   const reach=md(q[0],q[t])-md(q[0],q[p]);
-  if(pip>2.15&&dip>2.0&&reach>palm*.04)extended++;
+  if(pip>2.15&&dip>2.0&&reach>palm*.04){extended++;if(m===5)indexExtended=true}
   const closed=(pip<1.98||dip<1.88||reach<palm*.035)&&md(q[m],q[t])<palm*.94;
   if(closed){folded++;if(m===5)indexFolded=true}
  }
+ const lShape=(indexExtended||(!indexFolded&&jointAngle(q[5],q[6],q[8],validWorld)>1.95))&&folded>=2&&extended<=2&&pinchRatio>.58&&md(q[2],q[4])>palm*.27;
  const open=extended>=3&&folded<=1&&pinchRatio>.52;
  const fist=extended<=1&&folded>=3&&indexFolded&&md(q[0],q[8])<md(q[0],q[6])+palm*.10;
  const palmPoint=screenPoint(l[9]),p1=screenPoint(l[4]),p2=screenPoint(l[8]),wrist=screenPoint(l[0]);
  const pt={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
  const label=classification?.score>.62?(classification.categoryName||classification.displayName||''):'';
- return {l,extended,folded,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+ return {l,extended,folded,lShape,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
 }
 // Match both detections together, not by array order or left-to-right position.
 // A hand that crosses the screen keeps its identity and retains ownership.
@@ -458,6 +461,7 @@ function drawHands(hands){
 function moveTo(p){targetX=clamp((p.x/w-.5)*worldW,-worldW*.50,worldW*.50);targetY=clamp((.5-p.y/h)*worldH,-worldH*.50,worldH*.50)}
 function handleTrackedHands(detections,t){
  const visibleHands=assignTracks(detections,t);
+ if(effectMode!=='objects'){handleEffectsHands(visibleHands,t);return}
  const priorOwner=ownerId;
  let owner=visibleHands.find(s=>s.id===ownerId&&s.pinch);
  // Bridge short detector dropouts but never move to the other hand during this grace period.
@@ -510,6 +514,258 @@ function detectHands(t){
   handleTrackedHands(raw.map((l,i)=>decode(l,world[i],labels[i]?.[0])),t);
  }catch(err){console.error(err);stopCamera();showError('O rastreamento encontrou um erro. Tente reativar a câmera ou atualizar o navegador.')}
 }
+// Camera effects. All camera processing stays local; no background photo is required.
+const fx=$('effects'), fxCtx=fx.getContext('2d');
+let effectMode='objects',fxW=0,fxH=0,fxRatio=1,portalQuad=null,portalTarget=null,portalSeen=-1e9,portalSince=-1e9,portalAlpha=0,portalPreview=false,portalTheme='cosmos';
+let birdHidden=false,birdProgress=0,birdFrom=0,birdStart=0,birdTransition=false,prayerSince=-1e9,prayerLatch=false,prayerLost=-1e9,birdSeeds=[];
+const FX_NAMES={objects:'Objetos 3D',portal:'Portal dimensional',birds:'Corvos'};
+const fxStars=Array.from({length:118},(_,i)=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,p:Math.random()*TAU,v:.007+Math.random()*.015}));
+function vsub(a,b){return {x:a.x-b.x,y:a.y-b.y}}
+function vadd(a,b){return {x:a.x+b.x,y:a.y+b.y}}
+function vmul(a,k){return {x:a.x*k,y:a.y*k}}
+function vdot(a,b){return a.x*b.x+a.y*b.y}
+function vcross(a,b){return a.x*b.y-a.y*b.x}
+function vlen(a){return Math.hypot(a.x,a.y)}
+function vunit(a){return vmul(a,1/Math.max(.0001,vlen(a)))}
+function lineMeet(a,u,b,v){const d=vcross(u,v);return Math.abs(d)<.14?null:vadd(a,vmul(u,vcross(vsub(b,a),v)/d))}
+function handCorner(hand){
+ if(!hand.lShape)return null;
+ const p=hand.l.map(screenPoint),i=vunit(vsub(p[8],p[5])),j=vunit(vsub(p[4],p[2]));
+ if(Math.abs(vdot(i,j))>.80)return null;
+ const c=lineMeet(p[5],i,p[2],j);if(!c)return null;
+ const size=Math.max(8,vlen(vsub(p[0],p[9])),vlen(vsub(p[5],p[17])));
+ if(vlen(vsub(c,p[5]))>size*1.4||vlen(vsub(c,p[2]))>size*1.5)return null;
+ return {c,i,j,size};
+}
+function frameFromCorners(a,b,minSide){
+ if(!a||!b)return null;
+ const d=vsub(b.c,a.c),len=vlen(d),u=vunit(d);
+ if(len<minSide*2||vdot(a.i,u)<.04||vdot(a.j,u)<.04||vdot(b.i,u)>-.04||vdot(b.j,u)>-.04)return null;
+ // Pair parallel sides, then intersect the complementary directions.
+ const straight=Math.abs(vdot(a.i,b.i))+Math.abs(vdot(a.j,b.j))>=Math.abs(vdot(a.i,b.j))+Math.abs(vdot(a.j,b.i));
+ const bi=straight?b.i:b.j,bj=straight?b.j:b.i;
+ if(vdot(a.i,bi)>-.32||vdot(a.j,bj)>-.32)return null;
+ // Average corresponding inward axes to make an elegant parallelogram even when fingers bend.
+ const x=vunit(vsub(a.i,bi)),y=vunit(vsub(a.j,bj));
+ const q=lineMeet(a.c,x,b.c,y),r=lineMeet(a.c,y,b.c,x);if(!q||!r)return null;
+ const pts=[a.c,q,b.c,r],sides=pts.map((p,i)=>vlen(vsub(pts[(i+1)%4],p)));
+ const area=Math.abs(vcross(vsub(q,a.c),vsub(r,a.c)));
+ if(Math.min(...sides)<minSide||Math.max(...sides)>len*1.55||area<minSide*minSide*1.3||Math.max(...sides)/Math.min(...sides)>4)return null;
+ return pts;
+}
+function getPortal(hands){
+ if(hands.length!==2)return null;
+ const [a,b]=hands.slice().sort((x,y)=>x.id-y.id).map(s=>handCorner(s.hand));
+ if(!a||!b)return null;
+ return frameFromCorners(a,b,Math.max(19,Math.min(w,h)*.065));
+}
+function prayerGesture(hands){
+ if(hands.length!==2)return false;
+ const [a,b]=hands.map(s=>s.hand);
+ if(!a||!b||a.folded>2||b.folded>2||a.extended<2||b.extended<2)return false;
+ const p=a.l.map(screenPoint),q=b.l.map(screenPoint);
+ const size=Math.max(12,(vlen(vsub(p[0],p[9]))+vlen(vsub(q[0],q[9])))/2);
+ const tipGap=(vlen(vsub(p[8],q[8]))+vlen(vsub(p[12],q[12])))/2;
+ const palmGap=vlen(vsub(p[9],q[9])),wristGap=vlen(vsub(p[0],q[0]));
+ const d1=vunit(vsub(p[12],p[0])),d2=vunit(vsub(q[12],q[0]));
+ return tipGap<size*.80&&palmGap<size*1.10&&wristGap<size*1.65&&vdot(d1,d2)>.73&&d1.y<-.30&&d2.y<-.30;
+}
+function cameraRect(){
+ const vw=video.videoWidth||w,vh=video.videoHeight||h,s=Math.min(w/vw,h/vh),sw=vw*s,sh=vh*s;
+ return {x:(w-sw)/2,y:(h-sh)/2,w:sw,h:sh};
+}
+function drawMirror(c,src,r){
+ c.save();c.translate(r.x+r.w,r.y);c.scale(-1,1);c.drawImage(src,0,0,r.w,r.h);c.restore();
+}
+function resizeEffects(){
+ const d=Math.min(devicePixelRatio||1,1.35),W=Math.max(1,Math.round(w*d)),H=Math.max(1,Math.round(h*d));
+ if(fxW!==W||fxH!==H){fxW=W;fxH=H;fxRatio=d;fx.width=W;fx.height=H;fxCtx.setTransform(d,0,0,d,0,0);portalQuad=null}
+}
+function clearEffects(){
+ portalQuad=portalTarget=null;portalAlpha=0;portalSeen=portalSince=-1e9;portalPreview=false;
+ birdHidden=false;birdProgress=birdFrom=0;birdStart=0;birdTransition=false;prayerSince=prayerLost=-1e9;prayerLatch=false;birdSeeds=[];
+ maskReady=false;maskPoints=[];lastSegTime=-1e9;lastSegVideo=-1;fxCtx.clearRect(0,0,w,h);if(fxLayer)fxLayer.width=fxLayer.height=1;
+ updateEffectButtons();
+}
+function effectHint(){
+ if(effectMode==='portal')return stream?'Faça um L com cada mão e forme uma moldura':'Ative a câmera e faça dois L com os dedos';
+ if(effectMode==='birds')return stream?(birdHidden?'Junte as mãos de novo para reaparecer':'Junte as palmas para se transformar em corvos'):'Ative a câmera ou teste o efeito de corvos';
+ return stream?'Faça uma pinça para mostrar o objeto':'Arraste o objeto ou ative a câmera';
+}
+function updateEffectButtons(){
+ $('portalPreview').textContent=portalPreview?'Fechar demonstração':'Demonstrar portal';
+ $('portalPreview').setAttribute('aria-pressed',String(portalPreview));
+ $('birdToggle').textContent=birdHidden?'Reaparecer':'Desaparecer em corvos';
+ $('birdToggle').setAttribute('aria-pressed',String(birdHidden));
+}
+function setEffectMode(mode){
+ if(!FX_NAMES[mode])return;
+ effectMode=mode;clearEffects();if(mode==='portal'&&!stream){portalPreview=true;updateEffectButtons()}ownerId=null;twoBase=null;ctx.clearRect(0,0,w,h);
+ root.visible=mode==='objects'&&!stream;
+ for(const b of document.querySelectorAll('[data-effect]')){const yes=b.dataset.effect===mode;b.setAttribute('aria-pressed',String(yes));b.classList.toggle('active',yes)}
+ $('objectPanel').hidden=$('gesturePanel').hidden=$('objectActions').hidden=mode!=='objects';
+ $('portalPanel').hidden=mode!=='portal';$('birdsPanel').hidden=mode!=='birds';
+ $('effectActions').hidden=mode==='objects';$('mouseHint').hidden=mode!=='objects';
+ $('portalPreview').hidden=mode!=='portal';$('birdToggle').hidden=mode!=='birds';
+ $('particleMetric').hidden=mode!=='objects';
+ $('objectLabel').textContent=mode==='objects'?(scatterTarget?'Nuvem de partículas':shapeNames[shape]+' / modelo 3D'):FX_NAMES[mode];
+ setHint(effectHint());if(mode==='birds'&&stream)loadSilhouette();
+}
+document.querySelectorAll('[data-effect]').forEach(b=>b.onclick=()=>setEffectMode(b.dataset.effect));
+$('portalPreview').onclick=()=>{portalPreview=!portalPreview;updateEffectButtons();setHint(portalPreview?'Demonstração · mova o portal com as mãos na câmera':effectHint())};
+$('dimension').onchange=e=>portalTheme=e.target.value;
+$('birdToggle').onclick=()=>toggleBirds(performance.now());
+function handleEffectsHands(visibleHands,t){
+ root.visible=false;ownerId=null;twoBase=null;ctx.clearRect(0,0,w,h);
+ $('handsCount').textContent=visibleHands.length+' '+(visibleHands.length===1?'mão':'mãos');
+ if(effectMode==='portal'){
+  const p=getPortal(visibleHands);
+  if(p){if(t-portalSeen>220)portalSince=t;portalSeen=t;if(t-portalSince>70){portalTarget=p;setHint('Portal aberto · mova ou redimensione a moldura')}}
+  else if(t-portalSeen>200&&!portalPreview){portalTarget=null;setHint(effectHint())}
+ }else{
+  const sign=prayerGesture(visibleHands);
+  if(sign){prayerLost=-1e9;if(prayerSince<0)prayerSince=t;if(t-prayerSince>=240&&!prayerLatch&&!birdTransition){prayerLatch=true;toggleBirds(t)}}
+  else{if(prayerLost<0)prayerLost=t;if(t-prayerLost>180){prayerSince=-1e9;prayerLatch=false}}
+  if(!birdTransition)setHint(effectHint());
+ }
+}
+const palettes={cosmos:{hue:245,filter:'grayscale(1) invert(1) sepia(.8) hue-rotate(217deg) saturate(2.7) contrast(1.28) brightness(.88)',a:'#131733',b:'#8654ff',c:'#7de9ff'},inferno:{hue:12,filter:'grayscale(1) sepia(1) saturate(5) hue-rotate(330deg) contrast(1.55) brightness(.9)',a:'#2d0b17',b:'#ff693e',c:'#ffce8a'},spectral:{hue:147,filter:'grayscale(1) invert(1) sepia(1) hue-rotate(105deg) saturate(3) contrast(1.4)',a:'#072c32',b:'#26dfb6',c:'#c3ffef'}};
+function pathQuad(c,q){c.beginPath();c.moveTo(q[0].x,q[0].y);for(let i=1;i<4;i++)c.lineTo(q[i].x,q[i].y);c.closePath()}
+function portalDemoQuad(){const s=Math.min(w*.68,h*.60),x=w*.5,y=h*.49;return [{x:x-s*.55,y:y-s*.48},{x:x+s*.53,y:y-s*.52},{x:x+s*.56,y:y+s*.47},{x:x-s*.52,y:y+s*.52}]}
+function renderPortal(now,dt){
+ let aim=portalTarget&&now-portalSeen<240?portalTarget:null;if(!aim&&portalPreview)aim=portalDemoQuad();
+ portalAlpha=lerp(portalAlpha,aim?1:0,damp(15,dt));
+ if(aim){if(!portalQuad)portalQuad=aim.map(p=>({...p}));else{ // keep corner order stable even when tracking IDs recover
+   let best=aim,bestD=Infinity;for(let i=0;i<4;i++)for(const rev of [false,true]){const p=Array.from({length:4},(_,j)=>aim[(i+(rev?-j:j)+8)%4]);const d=p.reduce((v,x,j)=>v+vlen(vsub(x,portalQuad[j])),0);if(d<bestD){bestD=d;best=p}}
+   for(let i=0;i<4;i++){const p=portalQuad[i],a=best[i],f=damp(17+Math.min(20,vlen(vsub(a,p))*.20),dt);p.x=lerp(p.x,a.x,f);p.y=lerp(p.y,a.y,f)}
+ }}
+ if(portalAlpha<.008||!portalQuad){portalQuad=null;return}
+ const center=portalQuad.reduce((p,q)=>vadd(p,vmul(q,.25)),{x:0,y:0}),scale=.91+.09*portalAlpha;
+ const q=portalQuad.map(p=>vadd(center,vmul(vsub(p,center),scale))),c=fxCtx,T=now*.001,pal=palettes[portalTheme],r=cameraRect();
+ const left=Math.min(...q.map(p=>p.x)),right=Math.max(...q.map(p=>p.x)),top=Math.min(...q.map(p=>p.y)),bottom=Math.max(...q.map(p=>p.y)),pw=right-left,ph=bottom-top;
+ c.save();c.globalAlpha=portalAlpha;pathQuad(c,q);c.clip();
+ c.fillStyle=pal.a;c.fillRect(left,top,pw,ph);
+ if(stream&&video.readyState>=2){
+  // Keep the selfie perfectly aligned with the world outside the portal.
+  c.save();c.filter=pal.filter;drawMirror(c,video,r);c.restore();
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha=portalAlpha*.13;c.translate(Math.sin(T*2.1)*3.2,Math.cos(T*2)*1.5);c.filter='grayscale(1) contrast(2) brightness(.85) sepia(1) hue-rotate('+pal.hue+'deg)';drawMirror(c,video,r);c.restore();
+ }
+ let g=c.createRadialGradient(center.x+Math.sin(T*.52)*pw*.23,center.y-ph*.08,1,center.x,center.y,Math.max(pw,ph)*.78);
+ g.addColorStop(0,pal.b+'58');g.addColorStop(.48,pal.a+'16');g.addColorStop(1,'#01020bcc');c.fillStyle=g;c.fillRect(left,top,pw,ph);
+ c.globalCompositeOperation='screen';
+ for(let k=0;k<4;k++){let x=center.x+Math.sin(T*.31+k*1.8)*pw*.35,y=center.y+Math.cos(T*.29+k*1.9)*ph*.37,rad=Math.max(pw,ph)*(.34+k*.035);let f=c.createRadialGradient(x,y,0,x,y,rad);f.addColorStop(0,(k%2?pal.b:pal.c)+'2b');f.addColorStop(1,pal.a+'00');c.fillStyle=f;c.fillRect(left,top,pw,ph)}
+ for(const s of fxStars){let x=left+((s.x+T*s.v)%1)*pw,y=top+s.y*ph;c.globalAlpha=portalAlpha*(.30+.55*(.5+.5*Math.sin(T*1.5+s.p)));c.fillStyle=pal.c;c.beginPath();c.arc(x,y,s.r,0,TAU);c.fill()}
+ c.globalAlpha=portalAlpha*.15;c.strokeStyle=pal.c;c.lineWidth=.65;
+ for(let i=0;i<8;i++){const yy=top+ph*(i/7);c.beginPath();for(let j=0;j<=16;j++){const x=left+pw*j/16,y=yy+Math.sin(j*.42+T*.75+i)*ph*.017;j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+ c.restore();
+ c.save();c.globalAlpha=portalAlpha;c.lineJoin='round';pathQuad(c,q);c.shadowColor=pal.b;c.shadowBlur=30;c.strokeStyle=pal.b+'b0';c.lineWidth=9;c.stroke();c.shadowBlur=12;c.strokeStyle=pal.c;c.lineWidth=2.0;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=.65;c.stroke();
+ for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],l=vlen(vsub(b,a));if(l<1)continue;for(let j=0;j<12;j++){const t=((j/12+T*(.12+i*.018))%1),p=vadd(a,vmul(vsub(b,a),t));const jitter=Math.sin(T*4+j*13)*3;c.fillStyle=pal.c;c.globalAlpha=portalAlpha*(.28+.6*Math.sin(j*.76+T*2)**2);c.beginPath();c.arc(p.x+jitter,p.y-jitter,j%3===0?2.1:1.0,0,TAU);c.fill()}}
+ c.restore();
+}
+// Selfie segmentation with fast, low-resolution, nearest-background fill.
+// The missing pixels are estimated from neighboring visible areas, not captured or stored.
+const fxInput=document.createElement('canvas'),fxInputCtx=fxInput.getContext('2d',{willReadFrequently:true});
+const segInput=document.createElement('canvas'),segCtx=segInput.getContext('2d');
+const fxLayer=document.createElement('canvas'),fxLayerCtx=fxLayer.getContext('2d');
+let silhouette=null,silhouettePromise=null,silhouetteFailed=false,maskReady=false,lastSegTime=-1e9,lastSegVideo=-1,maskPoints=[];
+async function loadSilhouette(){
+ if(silhouette||silhouettePromise||silhouetteFailed)return;
+ $('birdStatus').textContent='Preparando o recorte da silhueta…';
+ silhouettePromise=(async()=>{const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'),resolver=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  const opt={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',delegate:isCanvasFallback?'CPU':'GPU'},runningMode:'VIDEO',outputCategoryMask:false,outputConfidenceMasks:true};
+  try{return await mp.ImageSegmenter.createFromOptions(resolver,opt)}catch(e){if(opt.baseOptions.delegate==='CPU')throw e;opt.baseOptions.delegate='CPU';return await mp.ImageSegmenter.createFromOptions(resolver,opt)}
+ })();
+ try{silhouette=await silhouettePromise;$('birdStatus').textContent='Recorte da silhueta pronto · sem captura do fundo'}
+ catch(e){silhouetteFailed=true;console.warn('Recorte indisponível; usando névoa dimensional.',e);$('birdStatus').textContent='Modo névoa dimensional · sem captura do fundo'}
+ finally{silhouettePromise=null}
+}
+function estimateBackground(source,mask,W,H){
+ const n=W*H,dilated=new Uint8Array(n),nearest=new Int32Array(n).fill(-1),queue=new Int32Array(n);let head=0,tail=0,count=0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let found=0;for(let dy=-2;dy<=2&&!found;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&mask[yy*W+xx]){found=1;break}}dilated[y*W+x]=found}
+ for(let i=0;i<n;i++)if(!dilated[i]){nearest[i]=i;queue[tail++]=i}else count++;
+ if(!tail||count<n*.003)return {data:null,mask:dilated,count};
+ while(head<tail){const i=queue[head++],x=i%W,y=(i/W)|0;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(j>=0&&nearest[j]<0){nearest[j]=nearest[i];queue[tail++]=j}}
+ let result=new Uint8ClampedArray(source.length),smoothBuf=new Uint8ClampedArray(source.length);
+ for(let i=0;i<n;i++){const q=nearest[i]*4,k=i*4;result[k]=source[q];result[k+1]=source[q+1];result[k+2]=source[q+2];result[k+3]=255}
+ for(let pass=0;pass<5;pass++){smoothBuf.set(result);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!dilated[i])continue;const k=i*4;for(let ch=0;ch<3;ch++)smoothBuf[k+ch]=(result[k+ch]*2+result[k-4+ch]+result[k+4+ch]+result[k-W*4+ch]+result[k+W*4+ch])/6}const temp=result;result=smoothBuf;smoothBuf=temp}
+ for(let i=0;i<n;i++){const k=i*4;result[k+3]=dilated[i]?255:0;if(dilated[i]){result[k]=result[k]*.90+5;result[k+1]=result[k+1]*.90+6;result[k+2]=result[k+2]*.91+9}}
+ return {data:result,mask:dilated,count};
+}
+function sampleSilhouette(result){
+ const cm=result.confidenceMasks?.[1]||result.confidenceMasks?.[0];if(!cm||!stream||effectMode!=='birds')return;
+ const W=128,H=Math.max(64,Math.min(180,Math.round(W*video.videoHeight/video.videoWidth)));
+ if(fxInput.width!==W||fxInput.height!==H){fxInput.width=W;fxInput.height=H;fxLayer.width=W;fxLayer.height=H}
+ // Size may also have been reset after stopping the camera.
+ if(fxLayer.width!==W||fxLayer.height!==H){fxLayer.width=W;fxLayer.height=H}
+ const maskRaw=cm.getAsFloat32Array(),mask=new Uint8Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const sx=Math.min(cm.width-1,Math.floor((x+.5)*cm.width/W)),sy=Math.min(cm.height-1,Math.floor((y+.5)*cm.height/H));mask[y*W+x]=maskRaw[sy*cm.width+sx]>.32?1:0}
+ fxInputCtx.drawImage(segInput,0,0,W,H);const input=fxInputCtx.getImageData(0,0,W,H),res=estimateBackground(input.data,mask,W,H);
+ if(!res.data){fxLayerCtx.clearRect(0,0,W,H);maskReady=res.count<W*H*.003;maskPoints=[];return}
+ const points=[];for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2)if(mask[y*W+x])points.push({x:1-(x+.5)/W,y:(y+.5)/H});
+ maskPoints=points;fxLayerCtx.putImageData(new ImageData(res.data,W,H),0,0);maskReady=true;
+}
+function maybeSegment(now){
+ if(!stream||effectMode!=='birds'||video.readyState<2||!silhouette||video.currentTime===lastSegVideo||now-lastSegTime<(birdHidden||birdTransition?125:360))return;
+ lastSegTime=now;lastSegVideo=video.currentTime;
+ try{const scale=256/Math.max(video.videoWidth,video.videoHeight),W=Math.max(96,Math.round(video.videoWidth*scale)),H=Math.max(96,Math.round(video.videoHeight*scale));if(segInput.width!==W||segInput.height!==H){segInput.width=W;segInput.height=H}segCtx.drawImage(video,0,0,W,H);silhouette.segmentForVideo(segInput,now,sampleSilhouette)}catch(e){silhouetteFailed=true;maskReady=false;try{silhouette.close()}catch{}silhouette=null;$('birdStatus').textContent='Modo névoa dimensional · sem captura do fundo';console.warn(e)}
+}
+function takeBirdSeeds(){
+ const r=cameraRect(),count=isMobile?40:58;birdSeeds=Array.from({length:count},(_,i)=>{
+   const p=maskPoints.length?maskPoints[Math.floor(Math.random()*maskPoints.length)]:{x:.5+(Math.random()-.5)*.34,y:.38+Math.random()*.47};
+   const a=-Math.PI*.5+(Math.random()-.5)*Math.PI*1.55;
+   return {x:r.x+p.x*r.w,y:r.y+p.y*r.h,angle:a,speed:.38+Math.random()*.88,size:(i<8?22:8)+Math.random()*13,phase:Math.random()*TAU,delay:Math.random()*.27,spin:(Math.random()-.5)*1.5};
+ });
+}
+function toggleBirds(now){
+ if(birdTransition)return;
+ birdHidden=!birdHidden;birdFrom=birdProgress;birdStart=now;birdTransition=true;takeBirdSeeds();updateEffectButtons();
+ setHint(birdHidden?'Transformando em corvos…':'Os corvos estão voltando…');
+ if(stream)loadSilhouette();
+}
+function drawBird(c,x,y,size,rotation,phase,alpha){
+ c.save();c.translate(x,y);c.rotate(rotation);c.scale(size/30,size/30);c.globalAlpha=alpha;
+ const flap=Math.sin(phase),tip=-8+flap*15,elbow=-5+flap*8;
+ c.fillStyle='#080912';c.strokeStyle='#34304b';c.lineWidth=.7;
+ c.beginPath();c.moveTo(-2,-5);c.bezierCurveTo(-7,-8,-10,elbow-4,-15,tip);c.quadraticCurveTo(-18,tip-1,-30,tip-4);c.lineTo(-24,tip+3);c.lineTo(-29,tip+2);c.lineTo(-20,tip+8);c.lineTo(-24,tip+9);c.quadraticCurveTo(-12,elbow+10,-3,5);c.lineTo(0,11);c.lineTo(3,5);c.quadraticCurveTo(12,elbow+10,24,tip+9);c.lineTo(20,tip+8);c.lineTo(29,tip+2);c.lineTo(24,tip+3);c.lineTo(30,tip-4);c.quadraticCurveTo(18,tip-1,15,tip);c.bezierCurveTo(10,elbow-4,7,-8,2,-5);c.lineTo(1.6,-12);c.lineTo(0,-15);c.lineTo(-1.8,-11);c.closePath();c.fill();c.stroke();
+ c.restore();
+}
+function shadowRealm(c,r,a,now){
+ c.save();c.globalAlpha=a;c.fillStyle='#101019';c.fillRect(r.x,r.y,r.w,r.h);const time=now*.001;
+ for(let i=0;i<5;i++){let x=r.x+r.w*(.5+.28*Math.sin(i*2+time*.4)),y=r.y+r.h*(.5+.30*Math.cos(i*1.6+time*.35)),radius=Math.max(r.w,r.h)*.55;let g=c.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,'#40335699');g.addColorStop(.46,'#24203544');g.addColorStop(1,'#0a0a1300');c.fillStyle=g;c.fillRect(r.x,r.y,r.w,r.h)}
+ c.restore();
+}
+function demoPerson(c,r,a){
+ c.save();c.globalAlpha=a;const x=r.x+r.w*.5,y=r.y+r.h*.47,sz=Math.min(r.w,r.h);let g=c.createLinearGradient(x,y-sz*.22,x,y+sz*.40);g.addColorStop(0,'#b9cbd0');g.addColorStop(1,'#354451');c.fillStyle=g;c.beginPath();c.ellipse(x,y-sz*.16,sz*.101,sz*.13,0,0,TAU);c.fill();c.beginPath();c.moveTo(x-sz*.06,y-sz*.055);c.lineTo(x-sz*.15,y+sz*.035);c.quadraticCurveTo(x-sz*.27,y+sz*.09,x-sz*.29,y+sz*.40);c.lineTo(x+sz*.29,y+sz*.40);c.quadraticCurveTo(x+sz*.27,y+sz*.09,x+sz*.15,y+sz*.035);c.lineTo(x+sz*.06,y-sz*.055);c.closePath();c.fill();c.restore()
+}
+function renderBirds(now){
+ const c=fxCtx,r=cameraRect();
+ if(stream&&silhouette)maybeSegment(now);
+ let progress=birdProgress,t=0;
+ if(birdTransition){t=clamp((now-birdStart)/1550,0,1);progress=birdProgress=lerp(birdFrom,birdHidden?1:0,ease5(clamp(t/.79,0,1)));if(t>=1){birdTransition=false;setHint(effectHint())}}
+ if(!stream)demoPerson(c,r,1-progress);
+ if(progress>.001&&stream){
+  if(maskReady){c.save();c.globalAlpha=progress;c.imageSmoothingEnabled=true;drawMirror(c,fxLayer,r);c.restore()}
+  else shadowRealm(c,r,progress,now);
+ }
+ if(!birdTransition)return;
+ const travel=birdHidden?t:1-t,burst=Math.sin(Math.PI*clamp(t,0,1));
+ c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();
+ for(let i=0;i<11;i++){const a=i*2.39996,rr=Math.min(r.w,r.h)*(.15+travel*.37),x=r.x+r.w*.5+Math.cos(a+travel)*rr*.8,y=r.y+r.h*.52+Math.sin(a+travel)*rr*.9,rad=Math.min(r.w,r.h)*(.10+.13*burst);
+  const g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'#080810b8');g.addColorStop(.48,'#17132370');g.addColorStop(1,'#0a0a1300');c.globalAlpha=burst*.77;c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2)
+ }
+ c.globalAlpha=1;
+ for(const b of birdSeeds){const k=clamp((travel-b.delay)/(1-b.delay),0,1),e=ease5(k),d=Math.max(r.w,r.h)*b.speed*e,x=b.x+Math.cos(b.angle)*d+Math.sin(k*7+b.phase)*d*.09,y=b.y+Math.sin(b.angle)*d+Math.cos(k*5+b.phase)*d*.07;
+  const alpha=smooth(k*8)*smooth((1-k)*5.5)*Math.min(1,burst*2.7);if(alpha>.008)drawBird(c,x,y,b.size*(.65+e*.55),b.angle+Math.PI*.5+b.spin*e,now*.014+b.phase,alpha)
+ }
+ for(let i=0;i<70;i++){const b=birdSeeds[i%birdSeeds.length];if(!b)continue;let k=travel,dist=Math.min(r.w,r.h)*k*(.15+(i%11)*.027);let a=b.angle+Math.sin(i*13)*.9,x=b.x+Math.cos(a)*dist,y=b.y+Math.sin(a)*dist; c.save();c.translate(x,y);c.rotate(a+now*.001+i*.15);c.globalAlpha=burst*.72;c.fillStyle=i%3?'#15141c':'#62556f';c.beginPath();c.ellipse(0,0,2+i%4,1,0,0,TAU);c.fill();c.restore()}
+ c.restore();
+}
+function renderEffects(now,dt){
+ if(effectMode==='objects'){if(fxW&&fxH){fxCtx.clearRect(0,0,w,h);fxW=fxH=0}return}
+ resizeEffects();fxCtx.clearRect(0,0,w,h);
+ if(effectMode==='portal')renderPortal(now,dt);else renderBirds(now);
+}
+
 let lastFrame=performance.now(),fpsTime=lastFrame,frames=0;
 function animate(now){
  requestAnimationFrame(animate);const dt=Math.min((now-lastFrame)/1000,.3);lastFrame=now;uniforms.time.value=now/1000;
@@ -524,7 +780,7 @@ function animate(now){
  const follow=damp(stream?16+22*clamp(distance/.65,0,1):10,dt);
  root.position.x=lerp(root.position.x,targetX,follow);root.position.y=lerp(root.position.y,targetY,follow);
  root.rotation.x=lerp(root.rotation.x,rotX,ease);root.rotation.y=lerp(root.rotation.y,rotY+(!stream?Math.sin(now*.0007)*.28:0),ease);root.rotation.z=lerp(root.rotation.z,rotZ,ease);
- edgeMat.opacity=.16+scatter*.10;renderer.render(scene,camera);
+ edgeMat.opacity=.16+scatter*.10;renderer.render(scene,camera);renderEffects(now,dt);
 }
 requestAnimationFrame(animate);
 </script>

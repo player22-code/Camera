@@ -1,30 +1,33 @@
-# forma. — Laboratório de gestos 3D
+# forma. — Objetos vivos em 3D
 
-Experimento de realidade aumentada no navegador, com Three.js/WebGL e MediaPipe Hand Landmarker. As formas são geradas proceduralmente: flora, orbe, órbita e cristal. Entre 5.500 e 21.000 partículas, conforme a tela e o renderizador. WebGL quando disponível ou Canvas como alternativa.
+Realidade aumentada no navegador com Three.js/WebGL, modelos 3D texturizados e MediaPipe Hand Landmarker. Cada superfície possui amostras de posição, cor e normal pré-calculadas: no modo de partículas, o mesmo objeto pode ser desintegrado e recomposto. O modo Canvas é uma alternativa por amostras de superfície quando WebGL não está disponível.
 
 ## Como usar
 
-- No modo demonstração, arraste para mover e use a roda do mouse ou uma pinça com dois dedos na tela para ampliar.
-- Pressione **Ativar câmera**, conceda a permissão e aguarde o modelo inicializar.
-- Junte polegar e indicador para mostrar a forma e mover o objeto. Solte para escondê-lo; a pinça que iniciou o movimento permanece como âncora.
-- Faça uma segunda pinça para ajustar escala e rotação sem mover o objeto da primeira mão.
-- Abra e feche a mão livre para trocar entre Flora, Orbe, Órbita e Cristal. Com uma só mão, faça a troca e volte a fazer pinça para ver o novo objeto. As transições duram 280 ms. Os botões de desintegração e reconstrução continuam disponíveis.
-- Também é possível usar os controles visuais para mudar de objeto, paleta, brilho e tamanho.
+- Ative a câmera e conceda a permissão. Faça uma pinça com polegar e indicador para segurar o objeto. Ele permanece nessa mão; solte para escondê-lo. Uma segunda pinça pode ajustar a escala e a rotação.
+- Feche a mão livre para desintegrar o objeto. Mantenha o punho fechado para conservar a nuvem de partículas.
+- Abra a mesma mão livre para formar o próximo objeto: **flores → carro → lanterna → abacate → flores**. Repita em looping.
+- Sem câmera, os botões Desintegrar e Próximo objeto permitem testar a transformação.
 
-A câmera só é ligada mediante ação explícita e permissão do navegador. A aplicação não grava, armazena nem transmite as imagens; as dependências e o modelo de visão são baixados pela internet e a inferência acontece localmente.
+A câmera só é ligada com autorização. Os frames são processados no dispositivo e não são gravados ou transmitidos.
+
+## Modelos 3D
+
+Os modelos abaixo foram obtidos do repositório público [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) sob licença [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). As texturas foram compactadas, partes não utilizadas foram removidas da cena, a malha do carro foi simplificada e as partículas foram extraídas das superfícies dos modelos para viabilizar o desempenho no navegador.
+
+- [Glass Vase with Flowers](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassVaseFlowers)
+- [Toy Car](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar)
+- [Lantern](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern)
+- [Avocado](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado)
 
 ## Executar
 
-Abra o site publicado por GitHub Pages através de HTTPS. Para desenvolvimento local:
+Site: https://player22-code.github.io/Camera/
+
+Para execução local:
 
 ```sh
 python -m http.server 8080
 ```
 
-Acesse http://localhost:8080.
-
-## Publicar no GitHub Pages
-
-Em **Settings → Pages → Build and deployment**, escolha **Deploy from a branch**, selecione **main** e **/(root)**, e clique **Save**. Após a publicação, o endereço será https://player22-code.github.io/Camera/.
-
-A qualidade e responsividade do rastreamento dependem da iluminação, posição das mãos, desempenho do dispositivo e compatibilidade com WebGL/câmera. É necessário acesso à internet para baixar as bibliotecas e o modelo.
+Abra http://localhost:8080. É necessário internet para carregar as bibliotecas e o modelo de rastreamento. A precisão e o desempenho dependem do dispositivo e da iluminação.

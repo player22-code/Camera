@@ -8,7 +8,8 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0b0e14;--panel:#11161f;--line:#252d38;--muted:#8995a4;--text:#edf2f6;--cyan:#9effdc;--accent:#b1ffdc;--orange:#ffb795;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;transition:background .2s,border-color .2s,transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1600px;margin:auto;padding:20px 28px 18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:41px;height:41px;display:grid;place-items:center;border:1px solid #3b5b54;background:#1b302b;color:#abffe0;border-radius:12px}.mark svg{width:25px;height:25px}.brand h1{font-size:20px;letter-spacing:-.07em;margin:0;line-height:1}.brand small{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.03em}.header-actions{display:flex;align-items:center;gap:14px}.privacy{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.privacy svg{width:15px;height:15px;stroke:var(--cyan)}.primary{border:0;border-radius:8px;background:var(--accent);color:#09271f;padding:12px 16px;font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}.primary:hover{background:#dcffed}.primary svg,.action svg{width:17px;height:17px}.main{max-width:1600px;margin:auto;padding:22px 28px;display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px}.stagewrap{min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.stage-top h2{margin:0;font-size:13px;font-weight:650}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.led{height:7px;width:7px;background:#738091;border-radius:50%}.live .led{background:#a4ffd7;box-shadow:0 0 12px #9effd0}.stage{position:relative;min-height:410px;height:min(67vh,800px);overflow:hidden;isolation:isolate;border:1px solid #293a3c;border-radius:12px;background:radial-gradient(ellipse at 52% 47%,#263d40 0%,#121e25 37%,#0b1119 68%,#070a0f 100%);touch-action:none}.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#abbcc908 1px,transparent 1px),linear-gradient(90deg,#abbcc908 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);z-index:0}.stage.camera-on::before{display:none}.preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);opacity:0;transition:opacity .35s;z-index:0}.camera-on .preview{opacity:1}.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#050a13a8 100%);pointer-events:none;z-index:1}.canvas3d,#tracking{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#tracking{z-index:3}.stage-ui{position:absolute;inset:0;pointer-events:none;z-index:4}.tag{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:7px;padding:8px 10px;background:#0a131ccc;border:1px solid #54706c80;border-radius:6px;color:#d8f4eb;font-size:10px;font-weight:700;letter-spacing:.08em}.tag i{width:7px;height:7px;background:#9effdc;border-radius:50%;box-shadow:0 0 10px #9effdc}.metrics{position:absolute;top:15px;right:15px;text-align:right;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:#c8e1de;background:#08121b93;padding:7px 9px;border-radius:5px}.hint{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#0b141de8;border:1px solid #405251;color:#d0e4df;padding:10px 13px;border-radius:7px;font-size:12px;text-align:center;max-width:94%;width:max-content}.hint svg{width:16px;height:16px;flex-shrink:0;stroke:var(--cyan)}.stage-caption{position:absolute;left:15px;bottom:18px;font-size:10px;letter-spacing:.11em;color:#b2cec6;text-transform:uppercase}.corner{width:19px;height:19px;border:solid #b1ffdc70;position:absolute}.tl{top:63px;left:15px;border-width:1px 0 0 1px}.tr{top:63px;right:15px;border-width:1px 1px 0 0}.bl{bottom:55px;left:15px;border-width:0 0 1px 1px}.br{bottom:55px;right:15px;border-width:0 1px 1px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#151b24;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:600}.action:hover,.tile:hover,.swatch:hover{border-color:#6aab9b;background:#20322f}.action.active{background:#234338;border-color:#6cbe9f;color:var(--cyan)}.action svg{stroke:#b8cacb}.action.active svg{stroke:var(--cyan)}.toolbar small{color:var(--muted);font-size:11px}.side{display:flex;flex-direction:column;gap:12px}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:11px}.card h2{margin:0 0 13px;font-size:13px;font-weight:700;letter-spacing:.01em}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1px solid #2b3641;background:#171e28;border-radius:8px;color:#c2cbd7;font-size:11px}.tile svg{width:29px;height:29px;stroke:currentColor}.tile.selected{border-color:#76c8ab;background:linear-gradient(145deg,#233d34,#192c29);color:var(--cyan)}.labelrow{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.labelrow output{color:#d5e7e1;font-variant-numeric:tabular-nums}.range{width:100%;margin:8px 0 0;height:4px;accent-color:#a7ffdb;cursor:pointer}.swatches{display:flex;gap:8px;margin-top:8px}.swatch{width:28px;height:28px;border:1px solid #56636c;border-radius:50%;padding:3px;background:none}.swatch span{display:block;width:100%;height:100%;border-radius:50%}.swatch.selected{border:2px solid #d4fff1}.gestures{display:grid;gap:13px}.gesture{display:flex;gap:10px;align-items:center}.gicon{flex:0 0 36px;height:36px;display:grid;place-items:center;border:1px solid #344344;border-radius:8px;background:#172726;color:#b9efde}.gicon svg{width:23px;height:23px;stroke:currentColor}.gesture b{display:block;font-size:12px;margin-bottom:3px}.gesture p{font-size:11px;color:var(--muted);margin:0;line-height:1.35}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0;padding:0 4px}.notice strong{color:#bdccc9}.banner{margin:10px 0 0;border:1px solid #725648;background:#372923;color:#ffd1b4;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:8px}.banner[hidden]{display:none}.muted{font-size:12px;color:var(--muted)}.main.fullscreen{grid-template-columns:1fr}.stage:fullscreen{height:100%;width:100%;border-radius:0}.stage:fullscreen .stage-caption{display:none}.stage:fullscreen .hint{bottom:24px}.fallback{display:none;position:absolute;inset:0;z-index:4;place-items:center;text-align:center;padding:32px;color:#ddd}.no-webgl .fallback{display:grid}.no-webgl .stage-ui{display:none}@media(max-width:850px){.main{grid-template-columns:1fr;padding:15px 16px;gap:12px}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.notice{grid-column:1/-1}.stage{height:min(59vh,660px);min-height:350px}header{padding:16px}.privacy{display:none}.stage-caption{display:none}}@media(max-width:520px){.side{display:flex}.card{padding:14px}.main{padding:12px}.stage{height:58vh;min-height:330px;max-height:530px}.brand small{font-size:10px}.header-actions{gap:4px}.primary{padding:11px;font-size:12px}.toolbar{justify-content:start;flex-wrap:wrap}.toolbar small{display:none}.action{padding:9px 10px;font-size:11px}.tag{font-size:9px;top:10px;left:10px}.metrics{top:10px;right:10px;font-size:10px}.hint{font-size:11px;bottom:12px;padding:9px}.tile{height:62px}.tiles{grid-template-columns:repeat(4,1fr)}.tile svg{width:25px;height:25px}.gestures{gap:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.tile{height:88px;gap:1px;overflow:hidden}.tile img{width:100%;height:59px;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}.tile.selected img{filter:drop-shadow(0 3px 8px #8bffcf2b)}@media(max-width:520px){.tile{height:73px;font-size:10px}.tile img{height:47px}}[hidden]{display:none!important}#effects{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.effectbar{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.effectbar .action{flex:1;min-width:96px;justify-content:center;padding:10px 12px}.effectbar .active{background:#203831;border-color:#64b99c;color:#b6ffe1}.effectbar svg{width:17px;height:17px}.effectpanel p{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 12px}.effectpanel select{background:#171e28;border:1px solid #34434c;color:var(--text);border-radius:7px;width:100%;padding:9px 10px;font:inherit;font-size:12px}.effectpanel .guide{display:flex;align-items:center;gap:10px;background:#181b29;border:1px solid #3e3756;border-radius:8px;padding:12px;margin:12px 0}.guide svg{width:74px;height:68px;flex:none}.guide p{margin:0}.effectpanel .sub{font-size:11px;color:#aab7c3;line-height:1.45}.effectpanel h2{font-size:14px}.effectpanel .hintline{font-size:11px;color:var(--cyan)}@media(max-width:520px){.effectbar{gap:5px}.effectbar .action{font-size:10px;min-width:0;padding:9px 7px;gap:5px}.effectbar svg{width:14px;height:14px}}.settings-title{margin:0 0 9px;color:#aebac6;font-size:11px;font-weight:650}.portal-setting{margin-bottom:7px}.gesture-divider{height:1px;background:var(--line);margin:20px 0 16px}.toolbar{flex-wrap:wrap}.toolbar .actions{gap:7px}.toolbar #portalPreview{margin-left:auto}@media(max-width:520px){.toolbar #portalPreview{margin-left:0}.toolbar .actions{gap:5px}.toolbar{gap:6px}.main .side{width:100%}}#ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}#tracking{z-index:3}.clear-ink{width:100%;margin-top:12px}.effectpanel input[type=color]{width:33px;height:25px;border:1px solid #4d6265;border-radius:5px;padding:2px;background:#151c25;cursor:pointer}@media(max-width:520px){#drawPreview{font-size:10px}.toolbar #portalPreview{margin-left:0}}</style>
+.tile{height:88px;gap:1px;overflow:hidden}.tile img{width:100%;height:59px;object-fit:contain;filter:drop-shadow(0 3px 6px #0006)}.tile.selected img{filter:drop-shadow(0 3px 8px #8bffcf2b)}@media(max-width:520px){.tile{height:73px;font-size:10px}.tile img{height:47px}}[hidden]{display:none!important}#effects{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.effectbar{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.effectbar .action{flex:1;min-width:96px;justify-content:center;padding:10px 12px}.effectbar .active{background:#203831;border-color:#64b99c;color:#b6ffe1}.effectbar svg{width:17px;height:17px}.effectpanel p{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 12px}.effectpanel select{background:#171e28;border:1px solid #34434c;color:var(--text);border-radius:7px;width:100%;padding:9px 10px;font:inherit;font-size:12px}.effectpanel .guide{display:flex;align-items:center;gap:10px;background:#181b29;border:1px solid #3e3756;border-radius:8px;padding:12px;margin:12px 0}.guide svg{width:74px;height:68px;flex:none}.guide p{margin:0}.effectpanel .sub{font-size:11px;color:#aab7c3;line-height:1.45}.effectpanel h2{font-size:14px}.effectpanel .hintline{font-size:11px;color:var(--cyan)}@media(max-width:520px){.effectbar{gap:5px}.effectbar .action{font-size:10px;min-width:0;padding:9px 7px;gap:5px}.effectbar svg{width:14px;height:14px}}.settings-title{margin:0 0 9px;color:#aebac6;font-size:11px;font-weight:650}.portal-setting{margin-bottom:7px}.gesture-divider{height:1px;background:var(--line);margin:20px 0 16px}.toolbar{flex-wrap:wrap}.toolbar .actions{gap:7px}.toolbar #portalPreview{margin-left:auto}@media(max-width:520px){.toolbar #portalPreview{margin-left:0}.toolbar .actions{gap:5px}.toolbar{gap:6px}.main .side{width:100%}}#ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}#tracking{z-index:3}.clear-ink{width:100%;margin-top:12px}.effectpanel input[type=color]{width:33px;height:25px;border:1px solid #4d6265;border-radius:5px;padding:2px;background:#151c25;cursor:pointer}@media(max-width:520px){#drawPreview{font-size:10px}.toolbar #portalPreview{margin-left:0}}#filterName{position:absolute;right:14px;bottom:15px;z-index:8;pointer-events:auto;border:0;background:transparent;color:#f2f9f6;padding:5px 7px;font-size:10px;font-weight:500;letter-spacing:.02em;opacity:.78;text-shadow:0 1px 5px #000,0 0 5px #000;transition:opacity .22s,background .2s;white-space:nowrap}#filterName.changed{opacity:1;animation:filter-flash .34s ease-out}#filterName:hover{opacity:1;background:#0003;border-radius:4px}@keyframes filter-flash{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}.stage[data-filter="portal"] .stage-caption,.stage[data-filter="drawing"] .stage-caption,.stage:not([data-filter="objects"]) #particleMetric{display:none}#snapMic{font-size:11px;gap:5px}#snapMic svg{width:15px;height:15px}@media(max-width:520px){#filterName{font-size:9px;right:9px;bottom:10px}#snapMic{font-size:10px}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -32,15 +33,15 @@
 <main class="main">
 <section class="stagewrap">
 <div class="stage-top"><h2>Área de interação</h2><div class="status" id="status"><span class="led"></span><span id="statusText">Modo demonstração</span></div></div>
-<div class="stage" id="stage" aria-label="Área de interação com os efeitos">
+<div class="stage" id="stage" data-filter="objects" aria-label="Área de interação com os efeitos">
 <video id="video" class="preview" autoplay playsinline muted></video>
 <div class="vignette"></div><canvas id="effects" aria-hidden="true"></canvas><canvas id="ink" aria-label="Desenhos feitos no ar"></canvas><canvas id="tracking"></canvas>
 <div class="stage-ui"><div class="tag"><i></i><span id="modeLabel">DEMONSTRAÇÃO</span></div><div class="metrics"><div id="particleMetric"><span id="particleCount">—</span> partículas</div><div id="fps">— FPS</div><div id="handsCount">Câmera desligada</div></div>
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><span class="stage-caption" id="objectLabel">Vaso de flores / modelo 3D</span><div class="hint"><svg fill="none" stroke-width="1.6"><use href="#i-help"/></svg><span id="hint">Arraste o objeto ou ative a câmera</span></div></div>
-<div class="fallback">Seu navegador não conseguiu inicializar o renderizador 3D. Tente Chrome, Edge ou Safari com aceleração gráfica.</div>
+<button id="filterName" type="button" aria-label="Filtro atual: Objetos 3D. Toque para o próximo filtro." title="Estale os dedos ou toque para trocar de filtro">Objetos 3D</button><div class="fallback">Seu navegador não conseguiu inicializar o renderizador 3D. Tente Chrome, Edge ou Safari com aceleração gráfica.</div>
 </div>
 <div id="banner" class="banner" role="alert" hidden></div>
-<div class="toolbar"><div class="actions" id="objectActions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button></div><button id="drawPreview" class="action" aria-pressed="false">Desenhar com mouse</button><button id="portalPreview" class="action" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-portal"/></svg><span>Demonstrar portal</span></button><div class="actions"><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small id="mouseHint">Arraste para mover · scroll para ampliar</small></div>
+<div class="toolbar"><div class="actions" id="objectActions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button></div><button id="drawPreview" class="action" aria-pressed="false">Desenhar com mouse</button><button id="portalPreview" class="action" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-portal"/></svg><span>Demonstrar portal</span></button><div class="actions"><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><button class="action" id="snapMic" type="button" aria-pressed="false" hidden><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span>Estalos: ativar som</span></button><small id="mouseHint">Arraste para mover · scroll para ampliar</small></div>
 </section>
 <aside class="side">
 <section class="card effectpanel" id="objectPanel"><h2>Efeitos</h2><div class="settings-title">Objeto 3D</div><div class="tiles">
@@ -55,13 +56,13 @@
 <div class="labelrow"><label for="frame">Contorno holográfico</label><input id="frame" type="checkbox" checked/></div>
 <div class="labelrow portal-setting"><label for="dimension">Cor do portal</label></div><select id="dimension"><option value="cosmos">Cósmica · violeta</option><option value="inferno">Ígnea · vermelha</option><option value="spectral">Espectral · verde</option></select>
 <div class="labelrow"><label for="inkColor">Cor do desenho</label><input type="color" id="inkColor" value="#72ffdf" aria-label="Cor do desenho"></div><div class="labelrow"><label for="inkSize">Espessura</label><output id="inkValue">4 px</output></div><input class="range" id="inkSize" type="range" min="2" max="14" value="4"><button id="clearInk" class="action clear-ink">Limpar desenho</button><div class="gesture-divider"></div><h2>Como usar as mãos</h2><div class="gestures" id="gesturePanel">
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-pinch"/></svg></div><div><b>Pinça</b><p>Pegue com a pinça e mova. Ao soltar, ele permanece flutuando onde estava.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4" viewBox="0 0 24 24"><path d="m10 3 1 4m6-3-2 4m5 2-4 1M5 19l3-4 3 1 5-8m-4 12 4-5"/></svg></div><div><b>Estalo de dedos</b><p>Troque de filtro com polegar e dedo médio. Para reforçar o reconhecimento, ative o som opcional.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-pinch"/></svg></div><div><b>Pinça</b><p>Pegue com a pinça e mova. Ao soltar, ele permanece flutuando onde estava.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-scale"/></svg></div><div><b>Duas pinças</b><p>A segunda mão ajusta o tamanho e a rotação sem puxar o objeto.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Abra a mão livre</b><p>O objeto se desfaz em partículas. Quando flutuando, faça o gesto perto dele.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Feche a mão livre</b><p>As partículas se juntam e formam o próximo objeto do ciclo.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><path d="m6 17 1-4L17 3l4 4-10 10-5 1Z"/><path d="m15 5 4 4"/></svg></div><div><b>Indicador estendido</b><p>Desenhe no ar como se o dedo fosse um lápis.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Palma aberta</b><p>Passe a mão sobre o desenho para apagar apenas aquela parte.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-portal"/></svg></div><div><b>Portal dimensional</b><p>Faça um L com cada mão, em cantos opostos. Estique, incline e vire as mãos para torcer o portal.</p></div></div>
 </div></section>
-<p class="notice"><strong>Privacidade:</strong> a câmera só abre com sua autorização. Os frames são processados no dispositivo e não são gravados nem enviados a um servidor.</p>
+<p class="notice"><strong>Privacidade:</strong> a câmera e o microfone opcional só são ativados com sua autorização. Imagem e som são processados localmente, sem gravação ou envio.</p>
 </aside>
 </main>
 <script type="module">
@@ -301,17 +302,17 @@ const setScale=v=>{targetScale=clamp(v,.5,1.8);$('scale').value=Math.round(targe
 let scatterFrom=0,scatterStart=0,scatterDuration=420;
 function setScatter(on){const next=on?1:0;if(next!==scatterTarget){scatterFrom=scatter;scatterStart=performance.now();scatterDuration=on?390:520;scatterTarget=next;}if(!on)cloudHandId=null;$('objectLabel').textContent=on?'Nuvem de partículas':shapeNames[shape]+' / modelo 3D';$('scatter').classList.toggle('active',on);$('scatter').setAttribute('aria-pressed',on);$('restore').classList.toggle('active',!on);$('restore').setAttribute('aria-pressed',!on)}
 function reset(){targetX=targetY=rotX=rotZ=0;rotY=.08;setScale(1);setScatter(false);if(stream){objectPlaced=true;ownerId=null;twoBase=null;grabOffset={x:0,y:0};root.visible=true}}
-$('scatter').onclick=()=>setScatter(true);$('restore').onclick=()=>nextShape();$('reset').onclick=reset;
+$('scatter').onclick=()=>{if(activeFilter!=='objects')selectFilter('objects');setScatter(true)};$('restore').onclick=()=>{if(activeFilter!=='objects')selectFilter('objects');nextShape()};$('reset').onclick=()=>{if(activeFilter!=='objects')selectFilter('objects');reset()};
 $('scale').oninput=e=>setScale(+e.target.value/100);
 $('glow').oninput=e=>{uniforms.glow.value=+e.target.value/100;$('glowValue').textContent=e.target.value+'%'};
 $('frame').onchange=e=>frame.visible=e.target.checked;
-document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{setShape(b.dataset.shape);setScatter(false)});
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(activeFilter!=='objects')selectFilter('objects');setShape(b.dataset.shape);setScatter(false)});
 document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{palette=+b.dataset.palette;document.querySelectorAll('.swatch').forEach(s=>{let selected=s===b;s.classList.toggle('selected',selected);s.setAttribute('aria-pressed',selected)});$('paletteName').textContent=['Original','Aurora','Solar','Cosmos'][palette];paint()});
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();else showError('A tela cheia não está disponível neste navegador.')}catch(e){showError('A tela cheia não está disponível neste navegador.')}};
 const pointerMap=new Map();let dragBase=null;
 function point(e){let r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)/w,y:(e.clientY-r.top)/h}}
-stage.addEventListener('pointerdown',e=>{if(stream)return;stage.setPointerCapture(e.pointerId);let p=point(e);if(inkMouse){const q={x:p.x*w,y:p.y*h};mouseInkPoints.set(e.pointerId,q);brushSegment(q,q,inkSize*.5);return}pointerMap.set(e.pointerId,p);dragBase=null;});
-stage.addEventListener('pointermove',e=>{if(stream)return;if(mouseInkPoints.has(e.pointerId)){const p=point(e),q={x:p.x*w,y:p.y*h};brushSegment(mouseInkPoints.get(e.pointerId),q,inkSize*.5);mouseInkPoints.set(e.pointerId,q);return}if(!pointerMap.has(e.pointerId))return;let old=pointerMap.get(e.pointerId),p=point(e);pointerMap.set(e.pointerId,p);
+stage.addEventListener('pointerdown',e=>{if(stream||activeFilter==='portal')return;stage.setPointerCapture(e.pointerId);let p=point(e);if(inkMouse){const q={x:p.x*w,y:p.y*h};mouseInkPoints.set(e.pointerId,q);brushSegment(q,q,inkSize*.5);return}pointerMap.set(e.pointerId,p);dragBase=null;});
+stage.addEventListener('pointermove',e=>{if(stream||activeFilter==='portal')return;if(mouseInkPoints.has(e.pointerId)){const p=point(e),q={x:p.x*w,y:p.y*h};brushSegment(mouseInkPoints.get(e.pointerId),q,inkSize*.5);mouseInkPoints.set(e.pointerId,q);return}if(!pointerMap.has(e.pointerId))return;let old=pointerMap.get(e.pointerId),p=point(e);pointerMap.set(e.pointerId,p);
  if(pointerMap.size===2){const [a,b]=[...pointerMap.values()];const d=Math.hypot((a.x-b.x)*w,(a.y-b.y)*h),ang=Math.atan2((a.y-b.y)*h,(a.x-b.x)*w);
  if(!dragBase)dragBase={d,ang,scale:targetScale,rot:rotZ};else{setScale(d/Math.max(10,dragBase.d)*dragBase.scale);rotZ=dragBase.rot-(ang-dragBase.ang)}}
  else{targetX=clamp(targetX+(p.x-old.x)*worldW,-worldW*.42,worldW*.42);targetY=clamp(targetY-(p.y-old.y)*worldH,-worldH*.42,worldH*.42);rotY+=(p.x-old.x)*1.5;rotX+=(p.y-old.y)*.8}
@@ -324,7 +325,7 @@ let tracks=[],ownerId=null,trackCounter=0,twoBase=null,lastCycleAt=-1e9,cycleHin
 let objectPlaced=false,grabOffset={x:0,y:0},releaseBlockId=null,releaseBlockUntil=-1e9;
 let frameCallback=null,trackingByVideo=false;
 const TRACK_GRACE_MS=130,TRACK_KEEP_MS=600,POSE_MS=65;
-function clearHandTracking(){tracks=[];ownerId=null;twoBase=null;objectPlaced=false;grabOffset={x:0,y:0};releaseBlockId=null;releaseBlockUntil=-1e9;inkStates.clear();lastCycleAt=-1e9;cycleHint='';cycleHintUntil=0;cloudHandId=null;lastVideoTime=-1;lastDetect=0;ctx.clearRect(0,0,w,h)}
+function clearHandTracking(){snapArms.clear();lastSnapAt=lastSnapReadyAt=snapGuardUntil=-1e9;tracks=[];ownerId=null;twoBase=null;objectPlaced=false;grabOffset={x:0,y:0};releaseBlockId=null;releaseBlockUntil=-1e9;inkStates.clear();lastCycleAt=-1e9;cycleHint='';cycleHintUntil=0;cloudHandId=null;lastVideoTime=-1;lastDetect=0;ctx.clearRect(0,0,w,h)}
 function cancelTracking(){
  if(frameCallback!==null&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(frameCallback);
  frameCallback=null;trackingByVideo=false;
@@ -351,8 +352,8 @@ async function loadHandModel(){
  try{handLandmarker=await loadingPromise;return handLandmarker}catch(e){loadingPromise=null;throw e}
 }
 function stopCamera(){
- activeRequest++;cancelTracking();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('camera-on');$('cameraButton').querySelector('span').textContent='Ativar câmera';$('cameraButton').disabled=false;loading=false;
- $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');clearHandTracking();clearEffects();setHint(effectHint());root.visible=true;targetX=targetY=0;pointerMap.clear();dragBase=null;
+ activeRequest++;cancelTracking();stopSnapAudio();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('camera-on');$('cameraButton').querySelector('span').textContent='Ativar câmera';$('cameraButton').disabled=false;loading=false;
+ $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');clearHandTracking();clearEffects();selectFilter('objects',false);targetX=targetY=0;pointerMap.clear();dragBase=null;
 }
 async function startCamera(){
  if(stream){stopCamera();return}if(loading)return;
@@ -361,7 +362,7 @@ async function startCamera(){
  try{
   const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:isMobile?720:1280},height:{ideal:isMobile?1280:720},frameRate:{ideal:30,max:30}},audio:false});
   if(req!==activeRequest){s.getTracks().forEach(t=>t.stop());return}
-  stream=s;inkMouse=false;mouseInkPoints.clear();clearHandTracking();clearEffects();root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
+  stream=s;inkMouse=false;mouseInkPoints.clear();clearHandTracking();clearEffects();selectFilter(activeFilter,false);root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
   stage.classList.add('camera-on');$('modeLabel').textContent='CÂMERA ATIVA';$('handsCount').textContent='Carregando IA';setStatus('Preparando rastreamento',true);setHint('Carregando reconhecimento de mãos…');
   // Allow stopping the camera while the model downloads.
   $('cameraButton').disabled=false;$('cameraButton').querySelector('span').textContent='Desativar câmera';loading=false;
@@ -411,10 +412,13 @@ function decode(l,world,classification){
  const pointing=indexExtended&&extended===1&&folded>=2&&!thumbSpread;
  const open=extended>=3&&folded<=1&&pinchRatio>.52;
  const fist=extended<=1&&folded>=3&&indexFolded&&md(q[0],q[8])<md(q[0],q[6])+palm*.10;
+ const middleContact=md(q[4],q[12])/palm,middleReach=md(q[9],q[12])/palm,middleWrist=md(q[0],q[12])/palm;
+ const middleFolded=jointAngle(q[9],q[10],q[11],validWorld)<1.95;
+ const snap={contact:middleContact,reach:middleReach,wrist:middleWrist,middleFolded,ready:middleContact<.29&&pinchRatio>.36&&middleReach>.46&&middleWrist>.85&&!open&&!fist&&folded>=1};
  const palmPoint=screenPoint(l[9]),p1=screenPoint(l[4]),p2=screenPoint(l[8]),wrist=screenPoint(l[0]);
  const pt={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
  const label=classification?.score>.62?(classification.categoryName||classification.displayName||''):'';
- return {l,extended,folded,lShape,pointing,indexFolded,indexExtended,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+ return {l,extended,folded,lShape,pointing,snap,indexFolded,indexExtended,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
 }
 // Match both detections together, not by array order or left-to-right position.
 // A hand that crosses the screen keeps its identity and retains ownership.
@@ -530,8 +534,21 @@ function grabObject(st){
 }
 
 function handleTrackedHands(detections,t){
- const visibleHands=assignTracks(detections,t);
- if(handlePortalHands(visibleHands,t)){inkStates.clear();return}
+ const allHands=assignTracks(detections,t);
+ const snapResult=readFingerSnaps(allHands,t);
+ const visibleHands=allHands.filter(st=>!snapResult.busy.has(st.id));
+ if(snapResult.snapped||t<snapGuardUntil){inkStates.clear();drawHands(allHands);return}
+ if(activeFilter==='portal'){
+  root.visible=false;inkStates.clear();
+  if(handlePortalHands(visibleHands,t))return;
+  drawHands(allHands);$('handsCount').textContent=allHands.length+' '+(allHands.length===1?'mão':'mãos');
+  setHint('Faça um L com cada mão para abrir o portal');return;
+ }
+ if(activeFilter==='drawing'){
+  root.visible=false;const result=drawWithHands(visibleHands,t);drawHands(allHands);
+  $('handsCount').textContent=allHands.length+' '+(allHands.length===1?'mão':'mãos');
+  setHint(result.drawing?'Desenhando · abra a palma para apagar':result.erasing.size?'Apagando apenas onde a palma passar':'Indicador: desenhar · palma aberta: apagar');return;
+ }
  let owner=visibleHands.find(s=>s.id===ownerId&&s.pinch);
  const ownerSeen=visibleHands.some(s=>s.id===ownerId);
  const dropped=tracks.find(s=>s.id===ownerId&&s.pinch&&t-s.lastSeen<=TRACK_GRACE_MS);
@@ -542,7 +559,7 @@ function handleTrackedHands(detections,t){
   const pinches=visibleHands.filter(s=>s.pinch&&nearObject(s.pt)).sort((a,b)=>a.pinchSince-b.pinchSince||a.id-b.id);
   if(pinches.length){owner=grabObject(pinches[0]);newGrab=true}
  }
- const inkResult=drawWithHands(visibleHands,t);
+ const inkResult={drawing:false,erasing:new Set()};
  // The free hand opens to scatter, closes to assemble the next solid object.
  // An open palm actively erasing ink is reserved for erasing, not morphing.
  for(const st of visibleHands){
@@ -574,7 +591,7 @@ function handleTrackedHands(detections,t){
  else if(scatterTarget===1&&objectPlaced)setHint(owner?'Nuvem de partículas · feche a mão livre':'Nuvem flutuando · feche a mão perto dela');
  else if(owner)setHint(twoBase?'Duas pinças · escala e rotação':'Objeto preso à pinça · abra a mão livre para desintegrar');
  else if(objectPlaced)setHint('Objeto flutuando · faça uma pinça nele para mover');
- else if(visibleHands.length)setHint('Pinça: objeto · indicador: desenhar · dois L: portal');
+ else if(visibleHands.length)setHint('Faça uma pinça para pegar o objeto');
  else setHint('Mostre as mãos para a câmera');
 }
 function detectHands(t){
@@ -734,21 +751,18 @@ function clearEffects(){
  cancelPortal();portalTextureStamp=-1;portalQuad=null;portalAlpha=0;portalPreview=false;fxCtx.clearRect(0,0,w,h);portalTexture.width=portalTexture.height=1;restoreObjectCaption();
  updateEffectButtons();
 }
-function effectHint(){return stream?'Pinça: objeto · indicador: desenhar · dois L: portal':'Arraste o objeto, desenhe ou demonstre o portal'}
+function effectHint(){
+ if(activeFilter==='portal')return stream?'Faça dois L para abrir o portal':'Portal · estale os dedos ou toque no nome';
+ if(activeFilter==='drawing')return stream?'Indicador: desenhar · palma aberta: apagar':'Arraste o dedo ou mouse para desenhar';
+ return stream?'Pinça: pegar objeto · estale para trocar filtro':'Arraste o objeto · toque no nome para trocar filtro';
+}
 function updateEffectButtons(){
- const b=$('portalPreview');b.hidden=!!stream;b.querySelector('span').textContent=portalPreview?'Fechar portal':'Demonstrar portal';b.setAttribute('aria-pressed',String(portalPreview));b.classList.toggle('active',portalPreview);const d=$('drawPreview');d.hidden=!!stream;d.textContent=inkMouse?'Parar desenho com mouse':'Desenhar com mouse';d.setAttribute('aria-pressed',String(inkMouse));d.classList.toggle('active',inkMouse);
+ const b=$('portalPreview');b.hidden=!!stream;b.querySelector('span').textContent=portalPreview?'Fechar portal':'Demonstrar portal';b.setAttribute('aria-pressed',String(portalPreview));b.classList.toggle('active',portalPreview);const d=$('drawPreview');d.hidden=!!stream;d.textContent=inkMouse?'Parar desenho com mouse':'Desenhar com mouse';d.setAttribute('aria-pressed',String(inkMouse));d.classList.toggle('active',inkMouse);updateSnapMicButton();
 }
-function closePortalPreview(){
- if(!portalPreview)return;portalPreview=false;cancelPortal();root.visible=!stream;restoreObjectCaption();updateEffectButtons();setHint(effectHint());
-}
-$('portalPreview').onclick=()=>{
- if(stream)return;
- if(portalPreview){closePortalPreview();return}
- portalPreview=true;portalQuad=null;root.visible=true;$('objectLabel').textContent='Portal dimensional';updateEffectButtons();setHint('Demonstração · faça dois L com as mãos na câmera');
-};
+$('portalPreview').onclick=()=>{if(!stream)selectFilter(activeFilter==='portal'?'objects':'portal')};
 $('dimension').onchange=e=>portalTheme=e.target.value;
 $('inkColor').oninput=e=>inkColor=e.target.value;$('inkSize').oninput=e=>{inkSize=+e.target.value;$('inkValue').textContent=inkSize+' px'};$('clearInk').onclick=clearInk;
-$('drawPreview').onclick=()=>{if(stream)return;inkMouse=!inkMouse;mouseInkPoints.clear();pointerMap.clear();updateEffectButtons();setHint(inkMouse?'Arraste o dedo ou o mouse para desenhar':effectHint())};
+$('drawPreview').onclick=()=>{if(!stream)selectFilter(activeFilter==='drawing'?'objects':'drawing')};
 function handlePortalHands(visibleHands,t){
  // A deliberate pinch always takes precedence, so a held object never jumps
  // to portal mode and the portal yields immediately when you pinch again.
@@ -759,7 +773,7 @@ function handlePortalHands(visibleHands,t){
   if(t-portalSince>45||portalTarget){portalTarget=sheet;portalGestureActive=true}
  }else if(t-portalSeen>300){cancelPortal();return false}
  if(!portalGestureActive)return false;
- releaseObject(visibleHands.find(s=>s.id===ownerId)||null,t);root.visible=objectPlaced;ctx.clearRect(0,0,w,h);
+ releaseObject(visibleHands.find(s=>s.id===ownerId)||null,t);root.visible=false;ctx.clearRect(0,0,w,h);
  $('handsCount').textContent=visibleHands.length+' '+(visibleHands.length===1?'mão':'mãos')+' · portal ativo';
  $('objectLabel').textContent='Portal dimensional';setHint('Portal aberto · estique, incline ou torça com as mãos');
  return true;
@@ -826,6 +840,128 @@ function renderEffects(now,dt){
  resizeEffects();fxCtx.clearRect(0,0,w,h);renderPortal(now,dt);
 }
 
+// The effect name doubles as a small tap fallback; a snap selects the next one.
+const FILTER_ORDER=['objects','portal','drawing'],FILTER_NAMES={objects:'Objetos 3D',portal:'Portal dimensional',drawing:'Desenho no ar'};
+let activeFilter='objects',lastSnapAt=-1e9,snapGuardUntil=-1e9,lastSnapReadyAt=-1e9,filterBadgeTimer=0;
+const snapArms=new Map();
+function selectFilter(next,announce=true){
+ if(!FILTER_ORDER.includes(next))return;
+ if(ownerId!==null)releaseObject(null);
+ activeFilter=next;stage.dataset.filter=next;inkStates.clear();mouseInkPoints.clear();pointerMap.clear();dragBase=null;
+ for(const st of tracks){st.poseCandidate='';st.stablePose='';st.poseSince=performance.now()}
+ cancelPortal();portalQuad=null;portalAlpha=0;fxCtx.clearRect(0,0,w,h);portalPreview=!stream&&next==='portal';
+ inkMouse=!stream&&next==='drawing';ink.style.visibility=next==='drawing'?'visible':'hidden';
+ root.visible=next==='objects'&&(!stream||objectPlaced);restoreObjectCaption();
+ const badge=$('filterName');badge.textContent=FILTER_NAMES[next];badge.setAttribute('aria-label','Filtro atual: '+FILTER_NAMES[next]+'. Toque para o próximo filtro.');
+ if(announce){badge.classList.remove('changed');void badge.offsetWidth;badge.classList.add('changed');clearTimeout(filterBadgeTimer);filterBadgeTimer=setTimeout(()=>badge.classList.remove('changed'),1550)}
+ updateEffectButtons();setHint(effectHint());
+}
+function nextFilter(){selectFilter(FILTER_ORDER[(FILTER_ORDER.indexOf(activeFilter)+1)%FILTER_ORDER.length])}
+function triggerSnap(t=performance.now()){
+ // A visual and an acoustic observation of the same snap count as one.
+ if(t-lastSnapAt<270)return false;
+ lastSnapAt=t;snapGuardUntil=t+130;lastSnapReadyAt=-1e9;snapArms.clear();nextFilter();return true;
+}
+function readFingerSnaps(hands,t){
+ let snapped=false;const busy=new Set(),visible=new Set();
+ for(const st of hands){
+  visible.add(st.id);const h=st.hand,m=h.snap;
+  if(!m)continue;
+  let a=snapArms.get(st.id);
+  if(m.ready&&!st.pinch){
+   if(!a||t-a.last>160)a={start:t,last:t,reach:m.reach,wrist:m.wrist};else{a.last=t;a.reach=Math.max(a.reach,m.reach);a.wrist=Math.max(a.wrist,m.wrist)}
+   snapArms.set(st.id,a);lastSnapReadyAt=t;busy.add(st.id);
+  }else if(a){
+   // The middle finger must slip from the thumb toward the palm, rather
+   // than simply separating slowly or releasing an ordinary index pinch.
+   const fast=t-a.last<=180,fold=m.reach<a.reach-.13||m.wrist<a.wrist-.16;
+   const released=m.contact>.32||m.middleFolded;
+   if(!st.pinch&&fast&&released&&fold){snapped=triggerSnap(t)||snapped;busy.add(st.id)}
+   if(released||!fast||st.pinch)snapArms.delete(st.id);
+  }
+ }
+ for(const [id,a] of snapArms)if(!visible.has(id)&&t-a.last>180)snapArms.delete(id);
+ return {snapped,busy};
+}
+// Local acoustic transient detector. Audio is neither stored nor played back.
+// It looks for a sharp, broadband, fast-decaying impulse above the ambient floor.
+function makeSnapDetector(rate,emit){
+ let low=0,noise=.001,prev=.001,candidate=null,samples=0,last=-rate;
+ const lp=1-Math.exp(-2*Math.PI*1800/rate);
+ return function process(input){
+  if(!input?.length)return;
+  let sum=0,high=0,peak=0;for(let i=0;i<input.length;i++){
+   const x=input[i];low+=(x-low)*lp;const y=x-low;sum+=x*x;high+=y*y;peak=Math.max(peak,Math.abs(x));
+  }
+  samples+=input.length;const rms=Math.sqrt(sum/input.length),hf=Math.sqrt(high/Math.max(sum,1e-12)),crest=peak/Math.max(rms,1e-6);
+  if(candidate){
+   candidate.peak=Math.max(candidate.peak,peak);candidate.hf=Math.max(candidate.hf,hf);candidate.crest=Math.max(candidate.crest,crest);
+   const age=(samples-candidate.start)/rate;
+   if(age>=.006&&rms<Math.max(candidate.floor*2.8,candidate.rms*.25)){
+    if(age<.060){last=samples;emit({peak:candidate.peak,hf:candidate.hf,crest:candidate.crest,age,ratio:candidate.peak/Math.max(candidate.floor,.0007)})}
+    candidate=null;
+   }else if(age>.065)candidate=null;
+  }else if(samples-last>rate*.20&&rms>Math.max(.004,noise*3.4)&&peak>Math.max(.018,noise*8.5)&&rms>prev*1.65&&hf>.39&&crest>2.15){
+   candidate={start:samples,peak,hf,crest,rms,floor:noise};
+  }
+  if(!candidate){const alpha=rms<noise?.08:.0015;noise=Math.max(.00045,noise+(rms-noise)*alpha)}
+  prev=rms;
+ };
+}
+let snapMic=null,snapAudioCtx=null,snapAudioNode=null,snapAudioSource=null,snapAudioGain=null,snapMicPending=false,snapMicGeneration=0;
+function updateSnapMicButton(){
+ const b=$('snapMic');b.hidden=!stream;b.disabled=snapMicPending;
+ b.setAttribute('aria-pressed',String(!!snapMic));b.classList.toggle('active',!!snapMic);
+ b.querySelector('span').textContent=snapMicPending?'Conectando…':snapMic?'Estalos: som ativo':'Estalos: ativar som';
+ b.title=snapMic?'Desativar o microfone':'Ajudar o reconhecimento do estalo com o microfone (opcional)';
+}
+function acousticSnap(event){
+ if(!stream||!snapMic)return;
+ const t=performance.now(),visual=t-lastSnapReadyAt<460;
+ // A recent snap posture allows quieter impulses; without it require
+ // a considerably sharper transient to reduce speech/background triggers.
+ const strong=event.hf>.53&&event.crest>2.55&&event.ratio>15&&event.peak>.028&&event.age<.040;
+ if(visual||strong)triggerSnap(t);
+}
+function stopSnapAudio(){
+ snapMicGeneration++;snapMicPending=false;
+ if(snapMic)snapMic.getTracks().forEach(t=>t.stop());snapMic=null;
+ try{snapAudioSource?.disconnect();snapAudioNode?.disconnect();snapAudioGain?.disconnect()}catch{}
+ if(snapAudioCtx)snapAudioCtx.close().catch(()=>{});snapAudioCtx=snapAudioNode=snapAudioSource=snapAudioGain=null;
+ updateSnapMicButton();
+}
+async function startSnapAudio(){
+ if(!stream||snapMicPending)return;
+ if(snapMic){stopSnapAudio();return}
+ if(!navigator.mediaDevices?.getUserMedia||!(window.AudioContext||window.webkitAudioContext)){setHint('Som indisponível · use o estalo visível ou toque no nome do filtro');return}
+ const ticket=++snapMicGeneration;snapMicPending=true;updateSnapMicButton();
+ let ac=null,ms=null;
+ try{
+  ac=new (window.AudioContext||window.webkitAudioContext)();snapAudioCtx=ac;await ac.resume();
+  ms=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+  if(ticket!==snapMicGeneration||!stream){ms.getTracks().forEach(t=>t.stop());if(ac.state!=='closed')ac.close().catch(()=>{});return}
+  snapMic=ms;snapAudioSource=ac.createMediaStreamSource(ms);snapAudioGain=ac.createGain();snapAudioGain.gain.value=0;
+  if(ac.audioWorklet&&window.AudioWorkletNode){
+   const code=makeSnapDetector.toString()+"\nclass S extends AudioWorkletProcessor{constructor(){super();this.detect=makeSnapDetector(sampleRate,e=>this.port.postMessage(e))}process(inputs){const ch=inputs[0]?.[0];if(ch)this.detect(ch);return true}}\nregisterProcessor('forma-snap',S);";
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   try{await ac.audioWorklet.addModule(url);if(ticket!==snapMicGeneration)return;snapAudioNode=new AudioWorkletNode(ac,'forma-snap');snapAudioNode.port.onmessage=e=>acousticSnap(e.data)}catch(e){if(ticket!==snapMicGeneration)return}finally{URL.revokeObjectURL(url)}
+  }
+  if(ticket!==snapMicGeneration||!stream)return;
+  if(!snapAudioNode){const detector=makeSnapDetector(ac.sampleRate,acousticSnap);snapAudioNode=ac.createScriptProcessor(512,1,1);snapAudioNode.onaudioprocess=e=>{const input=e.inputBuffer.getChannelData(0);for(let i=0;i<input.length;i+=128)detector(input.subarray(i,i+128));e.outputBuffer.getChannelData(0).fill(0)}}
+  snapAudioSource.connect(snapAudioNode);snapAudioNode.connect(snapAudioGain);snapAudioGain.connect(ac.destination);
+  ms.getAudioTracks().forEach(track=>track.onended=()=>{if(snapMic===ms)stopSnapAudio()});
+  setHint('Estale os dedos para trocar o filtro');
+ }catch(err){
+  if(ticket===snapMicGeneration){stopSnapAudio();setHint('Microfone indisponível · use o estalo visível ou toque no nome do filtro')}
+  else{ms?.getTracks().forEach(t=>t.stop());if(ac&&ac.state!=='closed')ac.close().catch(()=>{})}
+ }finally{if(ticket===snapMicGeneration){snapMicPending=false;updateSnapMicButton()}}
+}
+$('filterName').addEventListener('pointerdown',e=>e.stopPropagation());
+$('filterName').addEventListener('pointerup',e=>e.stopPropagation());
+$('filterName').onclick=e=>{e.stopPropagation();nextFilter()};
+$('snapMic').onclick=startSnapAudio;
+
+selectFilter('objects',false);
 let lastFrame=performance.now(),fpsTime=lastFrame,frames=0;
 function animate(now){
  requestAnimationFrame(animate);const dt=Math.min((now-lastFrame)/1000,.3);lastFrame=now;uniforms.time.value=now/1000;
@@ -833,7 +969,7 @@ function animate(now){
  if(morphT<1){morphT=clamp((now-morphStart)/MORPH_MS,0,1);const k=ease5(morphT);for(let i=0;i<positions.length;i++){positions[i]=lerp(fromPositions[i],destination[i],k);colors[i]=lerp(fromColors[i],toColors[i],k);surfaceNormals[i]=lerp(fromNormals[i],toNormals[i],k)}geometry.attributes.position.needsUpdate=true;updateParticleColors()}
  const ease=damp(stream?15:10,dt);
  if(!trackingByVideo)detectHands(now);
- if(stream&&ownerId!==null&&now-(tracks.find(s=>s.id===ownerId)?.lastSeen??0)>TRACK_GRACE_MS){releaseObject(null,now);} 
+ if(stream&&activeFilter==='objects'&&ownerId!==null&&now-(tracks.find(s=>s.id===ownerId)?.lastSeen??0)>TRACK_GRACE_MS){releaseObject(null,now);} 
  scatter=lerp(scatterFrom,scatterTarget,ease5((now-scatterStart)/scatterDuration));uniforms.scatter.value=Math.max(scatter,morphT<1?Math.sin(Math.PI*morphT)*.17:0);updateModel(dt);
  const base=Math.min(1,worldW/7.2);displayScale=lerp(displayScale,targetScale,ease);root.scale.setScalar(displayScale*base);
  const distance=Math.hypot(root.position.x-targetX,root.position.y-targetY);

@@ -60,7 +60,7 @@
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-scale"/></svg></div><div><b>Duas pinças</b><p>A segunda mão ajusta o tamanho e a rotação sem puxar o objeto.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Abra a mão livre</b><p>O objeto se desfaz em partículas. Quando flutuando, faça o gesto perto dele.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Feche a mão livre</b><p>As partículas se juntam e formam o próximo objeto do ciclo.</p></div></div>
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><path d="m6 17 1-4L17 3l4 4-10 10-5 1Z"/><path d="m15 5 4 4"/></svg></div><div><b>Indicador estendido</b><p>Desenhe no ar como se o dedo fosse um lápis.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Palma aberta</b><p>Passe a mão sobre o desenho para apagar apenas aquela parte.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-portal"/></svg></div><div><b>Portal dimensional</b><p>Faça um L com cada mão, em cantos opostos. Estique, incline e vire as mãos para torcer o portal.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><path d="m6 17 1-4L17 3l4 4-10 10-5 1Z"/><path d="m15 5 4 4"/></svg></div><div><b>Indicador estendido</b><p>Desenhe no ar como se o dedo fosse um lápis.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Palma aberta</b><p>Abra a mão e passe sobre o desenho. O contorno mostra a área que será apagada.</p></div></div><div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-portal"/></svg></div><div><b>Portal dimensional</b><p>Faça um L com cada mão, em cantos opostos. Estique, incline e vire as mãos para torcer o portal.</p></div></div>
 </div></section>
 <p class="notice"><strong>Privacidade:</strong> a câmera só é ativada com sua autorização. A imagem é processada localmente, sem gravação ou envio.</p>
 </aside>
@@ -71,7 +71,7 @@ let THREE;
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js')}
 catch(error){$('stage').classList.add('no-webgl');$('banner').textContent='Não foi possível carregar a biblioteca 3D. Confira a conexão e recarregue a página.';$('banner').hidden=false;$('cameraButton').disabled=true;throw error}
 const stage=$('stage'), video=$('video'), track=$('tracking'), ctx=track.getContext('2d');
-const ink=$('ink'),inkCtx=ink.getContext('2d',{willReadFrequently:true});
+const ink=$('ink'),inkCtx=ink.getContext('2d');
 let inkRatio=1,inkHasContent=false,inkColor='#72ffdf',inkSize=4,inkMouse=false;const inkStates=new Map(),mouseInkPoints=new Map();
 let renderer, isCanvasFallback=false;
 // Software projection retains 3D geometry and gesture controls without requiring a GPU.
@@ -400,24 +400,34 @@ function decode(l,world,classification){
  const modelRatio=md(q[4],q[8])/palm,screenRatio=dist(l[4],l[8])/screenPalm;
  const pinchRatio=validWorld?modelRatio*.58+screenRatio*.42:screenRatio;
  let extended=0,folded=0,indexFolded=false,indexExtended=false,middleExtended=false,ringFolded=false,pinkyFolded=false;
+ let looseCount=0,looseIndex=false,looseRing=false,loosePinky=false;
  for(const [m,p,d,t] of [[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]]){
   const pip=jointAngle(q[m],q[p],q[d],validWorld),dip=jointAngle(q[p],q[d],q[t],validWorld);
   const reach=md(q[0],q[t])-md(q[0],q[p]);
   if(pip>2.15&&dip>2.0&&reach>palm*.04){extended++;if(m===5)indexExtended=true;if(m===9)middleExtended=true}
   const closed=(pip<1.98||dip<1.88||reach<palm*.035)&&md(q[m],q[t])<palm*.94;
   if(closed){folded++;if(m===5)indexFolded=true;if(m===13)ringFolded=true;if(m===17)pinkyFolded=true}
+  // Drawing has its own relaxed finger test, robust to slightly bent
+  // fingers, foreshortening and moderate model-angle noise.
+  const straight=md(q[m],q[t])/Math.max(.0001,md(q[m],q[p])+md(q[p],q[d])+md(q[d],q[t]));
+  const screenReach=dist(l[0],l[t])-dist(l[0],l[p]),screenStraight=dist(l[m],l[t])/Math.max(.0001,dist(l[m],l[p])+dist(l[p],l[d])+dist(l[d],l[t]));
+  const looseWorld=(pip>1.63&&dip>1.48&&straight>.65&&(reach>palm*.012||md(q[m],q[t])>palm*.66));
+  const looseImage=(angle(l[m],l[p],l[d])>1.76&&screenStraight>.72&&screenReach>screenPalm*.025&&pip>1.25);
+  if(looseWorld||looseImage){looseCount++;if(m===5)looseIndex=true;if(m===13)looseRing=true;if(m===17)loosePinky=true}
  }
  const thumbSpread=md(q[4],q[9])>palm*.80&&md(q[4],q[5])>palm*.53;
- const vShape=indexExtended&&middleExtended&&ringFolded&&pinkyFolded&&extended===2&&pinchRatio>.40&&md(q[8],q[12])>palm*.16;
+ const vShape=indexExtended&&middleExtended&&ringFolded&&pinkyFolded&&!looseRing&&!loosePinky&&extended===2&&pinchRatio>.40&&md(q[8],q[12])>palm*.16;
  const lShape=!vShape&&(indexExtended||(!indexFolded&&jointAngle(q[5],q[6],q[8],validWorld)>1.95))&&folded>=2&&extended<=2&&pinchRatio>.58&&md(q[2],q[4])>palm*.27&&thumbSpread;
  const pointing=indexExtended&&extended===1&&folded>=2&&!thumbSpread;
  const open=extended>=3&&folded<=1&&pinchRatio>.52;
  const fist=extended<=1&&folded>=3&&indexFolded&&md(q[0],q[8])<md(q[0],q[6])+palm*.10;
+ const drawErase=!vShape&&!fist&&looseCount>=3&&(looseRing||loosePinky)&&(pinchRatio>.34||(looseCount===4&&indexExtended));
+ const drawPen=!vShape&&!drawErase&&!fist&&looseIndex&&!middleExtended&&looseCount<=2&&folded>=2&&pinchRatio>.32;
  const palmPoint=screenPoint(l[9]),p1=screenPoint(l[4]),p2=screenPoint(l[8]),wrist=screenPoint(l[0]);
  const pt={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
  const labelScore=classification?.score||0,label=labelScore>.60?(classification.categoryName||classification.displayName||''):'';
  const centerRaw={x:(l[0].x+l[5].x+l[9].x+l[13].x+l[17].x)/5,y:(l[0].y+l[5].y+l[9].y+l[13].y+l[17].y)/5};
- return {l,extended,folded,lShape,pointing,vShape,indexFolded,indexExtended,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},centerRaw,screenPalm,label,labelScore,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+ return {l,extended,folded,lShape,pointing,vShape,drawErase,drawPen,looseCount,indexFolded,indexExtended,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},centerRaw,screenPalm,label,labelScore,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
 }
 // Match both detections together, with adaptive landmark stabilization.
 // Stabilize individual hand landmarks in hand-relative units. The raw
@@ -451,12 +461,20 @@ function updateTrackPinch(st,hand,t){
  if(clear||t-st.pinchAt>=28){st.pinch=want;st.pinchCandidate=want;st.pinchAt=t;if(want)st.pinchSince=t}
 }
 function updateDrawPose(st,hand,t){
- const desired=st.pinch||hand.fist||hand.vShape?'':hand.pointing&&!hand.lShape?'pen':hand.open?'erase':'';
- if(!desired&&(st.pinch||hand.fist||hand.lShape||hand.vShape)){st.drawPose='';st.drawCandidate='';st.drawSince=t;return}
+ // Open palm in drawing mode is deliberately more forgiving than the
+ // open/closed gesture used for object particles. A clear eraser takes
+ // precedence over a transient thumb-index proximity estimate.
+ if(hand.vShape||hand.fist){st.drawPose='';st.drawCandidate='';st.drawSince=t;return}
+ const erase=hand.drawErase??hand.open,pen=hand.drawPen??(hand.pointing&&!hand.lShape);
+ const desired=erase?'erase':pen&&!st.pinch?'pen':'';
  if(desired!==st.drawCandidate){st.drawCandidate=desired;st.drawSince=t}
  if(desired===st.drawPose)return;
- // Reject a single uncertain frame but don't delay a clear finger stroke.
- if(t-st.drawSince>=(desired?20:65))st.drawPose=desired;
+ if(erase){st.drawPose='erase';return}
+ // Start drawing promptly when the indicator alone is extended; stop
+ // erasing immediately on a clear pen, pinch or deliberate closed hand.
+ if(desired==='pen'){if(st.drawPose==='erase'||t-st.drawSince>=16)st.drawPose='pen';return}
+ if(st.pinch||hand.lShape){st.drawPose='';return}
+ if(t-st.drawSince>=80)st.drawPose='';
 }
 function assignTracks(detections,t){
  const old=tracks.filter(s=>t-s.lastSeen<TRACK_KEEP_MS);let bestScore=Infinity,best=[];
@@ -523,33 +541,73 @@ function brushSegment(a,b,radius,erase=false){
  if(Math.hypot(a.x-b.x,a.y-b.y)<.25){inkCtx.beginPath();inkCtx.arc(b.x,b.y,radius,0,TAU);inkCtx.fill()}else{inkCtx.beginPath();inkCtx.moveTo(a.x,a.y);inkCtx.lineTo(b.x,b.y);inkCtx.stroke()}
  inkCtx.restore();if(!erase)inkHasContent=true;
 }
-function inkIntersects(a,b,r){
- if(!inkHasContent)return false;
- const x=Math.max(0,Math.floor((Math.min(a.x,b.x)-r)*inkRatio)),y=Math.max(0,Math.floor((Math.min(a.y,b.y)-r)*inkRatio)),X=Math.min(ink.width,Math.ceil((Math.max(a.x,b.x)+r)*inkRatio)),Y=Math.min(ink.height,Math.ceil((Math.max(a.y,b.y)+r)*inkRatio));
- if(X<=x||Y<=y)return false;
- try{const data=inkCtx.getImageData(x,y,X-x,Y-y).data;for(let i=3;i<data.length;i+=4*3)if(data[i]>30)return true}catch{}
- return false;
+// Geometry of the projected hand, in the same coordinates as the ink canvas.
+// The eraser covers the palm AND fingers, not a small point near the wrist.
+function inkHull(points){
+ const sorted=points.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)).slice().sort((a,b)=>a.x-b.x||a.y-b.y);
+ if(sorted.length<3)return sorted;
+ const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+ const half=arr=>{const out=[];for(const p of arr){while(out.length>1&&cross(out[out.length-2],out[out.length-1],p)<=0)out.pop();out.push(p)}return out};
+ const lo=half(sorted),hi=half(sorted.slice().reverse());lo.pop();hi.pop();return lo.concat(hi);
+}
+function handEraser(hand){
+ const p=hand.l.map(screenPoint),hull=inkHull(p);
+ const palmLength=Math.hypot(p[9].x-p[0].x,p[9].y-p[0].y),palmWidth=Math.hypot(p[5].x-p[17].x,p[5].y-p[17].y),size=Math.max(palmLength,palmWidth,16);
+ const center={x:(p[0].x+p[5].x+p[9].x+p[13].x+p[17].x+p[8].x+p[12].x+p[16].x+p[20].x)/9,y:(p[0].y+p[5].y+p[9].y+p[13].y+p[17].y+p[8].y+p[12].y+p[16].y+p[20].y)/9};
+ return {hull,center,size,pad:clamp(size*.19,7,Math.min(w,h)*.065)};
+}
+function inkHullPath(c,hull){
+ if(hull.length<3)return false;
+ c.beginPath();c.moveTo(hull[0].x,hull[0].y);for(let i=1;i<hull.length;i++)c.lineTo(hull[i].x,hull[i].y);c.closePath();return true;
+}
+function eraseHandFootprint(previous,current){
+ // Sweeping the previous and current hand hulls fills gaps between frames.
+ // The caller discards the old footprint on a tracking jump/reacquisition.
+ const hull=previous?inkHull([...previous.hull,...current.hull]):current.hull,pad=Math.max(current.pad,previous?.pad||0);
+ if(hull.length<3){brushSegment(previous?.center||current.center,current.center,Math.max(18,current.size*.58),true);return}
+ inkCtx.save();inkCtx.globalCompositeOperation='destination-out';inkCtx.fillStyle='#000';inkCtx.strokeStyle='#000';inkCtx.lineJoin='round';inkCtx.lineCap='round';inkCtx.lineWidth=pad*2;
+ inkHullPath(inkCtx,hull);inkCtx.fill();inkCtx.stroke();inkCtx.restore();
 }
 function drawWithHands(hands,t){
- const active=new Set(),erasing=new Set();let drawing=false;
+ const active=new Set(),erasing=new Set(),cursors=[];let drawing=false;
+ // First draw the pen(s), then erase, so the palm wins wherever they overlap.
+ const erasers=[];
  for(const st of hands){
-  const h=st.hand,pen=st.drawPose==='pen'&&!st.pinch&&!h.lShape,eraser=st.drawPose==='erase'&&!st.pinch;
+  const h=st.hand,pen=st.drawPose==='pen'&&!st.pinch&&!h.vShape,eraser=st.drawPose==='erase'&&!h.vShape&&(!st.pinch||h.drawErase);
   if(!pen&&!eraser){inkStates.delete(st.id);continue}
-  active.add(st.id);const kind=pen?'pen':'erase',p=pen?screenPoint(h.l[8]):{x:(h.palm.x+h.wrist.x)*.5,y:(h.palm.y+h.wrist.y)*.5};
-  if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;
-  let state=inkStates.get(st.id);if(!state||state.kind!==kind||t-state.last>150||(t-state.last>76&&Math.hypot(p.x-state.p.x,p.y-state.p.y)>Math.max(38,Math.hypot(h.palm.x-h.wrist.x,h.palm.y-h.wrist.y)*1.2))){state={kind,p:{...p},last:t,hit:false};inkStates.set(st.id,state)}
-  const last=state.p,d=Math.hypot(p.x-last.x,p.y-last.y),elapsed=Math.max(8,t-state.last),a=clamp(1-Math.exp(-elapsed*(.046+.060*clamp(d/Math.max(1,elapsed),0,1))),.59,.99);
+  active.add(st.id);
+  if(eraser){erasers.push(st);continue}
+  const p=screenPoint(h.l[8]);if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;
+  let state=inkStates.get(st.id),gap=t-(state?.last??t),size=Math.max(26,Math.hypot(h.palm.x-h.wrist.x,h.palm.y-h.wrist.y));
+  if(!state||state.kind!=='pen'||gap>145||(gap>70&&Math.hypot(p.x-state.p.x,p.y-state.p.y)>size*1.35)){state={kind:'pen',p:{...p},last:t};inkStates.set(st.id,state)}
+  const last=state.p,d=Math.hypot(p.x-last.x,p.y-last.y),elapsed=Math.max(8,t-state.last),a=clamp(1-Math.exp(-elapsed*(.052+.085*clamp(d/elapsed,0,1))),.62,.995);
   const next={x:lerp(last.x,p.x,a),y:lerp(last.y,p.y,a)};
-  if(pen){brushSegment(last,next,inkSize*.5);drawing=true}
-  else{
-   const palmWidth=Math.hypot(h.palm.x-h.wrist.x,h.palm.y-h.wrist.y),radius=clamp(palmWidth*.72,22,Math.min(w,h)*.19);
-   state.hit=state.hit||inkIntersects(last,next,radius);
-   if(state.hit){brushSegment(last,next,radius,true);erasing.add(st.id)}
-  }
-  state.p=next;state.last=t;
+  brushSegment(last,next,inkSize*.5);state.p=next;state.last=t;drawing=true;cursors.push({kind:'pen',p:next});
  }
- for(const [id,state] of inkStates)if(!active.has(id)&&t-state.last>100)inkStates.delete(id);
- return {drawing,erasing};
+ for(const st of erasers){
+  const footprint=handEraser(st.hand);if(!Number.isFinite(footprint.center.x)||!Number.isFinite(footprint.center.y))continue;
+  const prev=inkStates.get(st.id),gap=t-(prev?.last??t),movement=prev?.footprint?Math.hypot(footprint.center.x-prev.footprint.center.x,footprint.center.y-prev.footprint.center.y):0;
+  const safeSweep=prev?.kind==='erase'&&gap<=165&&movement<Math.max(footprint.size*2.4,65);
+  // No pixel-readback gate: the entire swept hand footprint always erases.
+  eraseHandFootprint(safeSweep?prev.footprint:null,footprint);
+  inkStates.set(st.id,{kind:'erase',footprint,last:t});erasing.add(st.id);cursors.push({kind:'erase',footprint});
+ }
+ for(const [id,state] of inkStates)if(!active.has(id)&&t-state.last>110)inkStates.delete(id);
+ return {drawing,erasing,cursors};
+}
+function drawInkCursors(cursors){
+ for(const cursor of cursors){
+  ctx.save();
+  if(cursor.kind==='erase'){
+   const f=cursor.footprint;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='rgba(238,255,248,.88)';ctx.lineWidth=1.35;
+   const outline=inkHull(f.hull.flatMap(p=>Array.from({length:8},(_,i)=>({x:p.x+Math.cos(i*TAU/8)*f.pad,y:p.y+Math.sin(i*TAU/8)*f.pad}))));
+   if(inkHullPath(ctx,outline)){ctx.fillStyle='rgba(210,255,238,.055)';ctx.fill();ctx.setLineDash([4,4]);ctx.stroke()}
+   else{ctx.beginPath();ctx.arc(f.center.x,f.center.y,Math.max(18,f.size*.58),0,TAU);ctx.stroke()}
+  }else{
+   ctx.beginPath();ctx.arc(cursor.p.x,cursor.p.y,Math.max(3.5,inkSize*.5+1.7),0,TAU);ctx.lineWidth=1.25;ctx.strokeStyle='#effff9';ctx.stroke();
+  }
+  ctx.restore();
+ }
 }
 function objectTarget(p){return {x:clamp((p.x/w-.5)*worldW,-worldW*.50,worldW*.50),y:clamp((.5-p.y/h)*worldH,-worldH*.50,worldH*.50)}}
 function moveHeldObject(p){const q=objectTarget(p);targetX=clamp(q.x+grabOffset.x,-worldW*.50,worldW*.50);targetY=clamp(q.y+grabOffset.y,-worldH*.50,worldH*.50)}
@@ -585,9 +643,9 @@ function handleTrackedHands(detections,t){
   setHint('Faça um L com cada mão para abrir o portal');return;
  }
  if(activeFilter==='drawing'){
-  root.visible=false;const result=drawWithHands(visibleHands,t);drawHands(allHands);
+  root.visible=false;const result=drawWithHands(visibleHands,t);drawHands(allHands);drawInkCursors(result.cursors);
   $('handsCount').textContent=allHands.length+' '+(allHands.length===1?'mão':'mãos');
-  setHint(result.drawing?'Desenhando · abra a palma para apagar':result.erasing.size?'Apagando apenas onde a palma passar':'Indicador: desenhar · palma aberta: apagar');return;
+  setHint(result.erasing.size?'Borracha ativa · passe a mão sobre os traços':result.drawing?'Desenhando · abra a palma para apagar':'Indicador: desenhar · palma aberta: apagar');return;
  }
  let owner=visibleHands.find(s=>s.id===ownerId&&s.pinch);
  const ownerSeen=visibleHands.some(s=>s.id===ownerId);

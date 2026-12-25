@@ -560,6 +560,14 @@ function getPortal(hands){
  return frameFromCorners(a,b,Math.max(19,Math.min(w,h)*.065));
 }
 function prayerGesture(hands){
+ // Palms pressed together can occlude one another. Recognize a narrow, upright
+ // hand with the fingers together as a deliberate secondary version of the sign.
+ if(hands.length===1){
+  const a=hands[0].hand;if(!a||a.extended<2||a.folded>2||a.lShape)return false;
+  const p=a.l.map(screenPoint),v=vsub(p[12],p[0]),len=vlen(v);
+  if(len<20||v.y>-len*.72)return false;
+  return vlen(vsub(p[8],p[12]))<len*.16&&vlen(vsub(p[5],p[17]))<len*.34&&vlen(vsub(p[4],p[9]))<len*.47;
+ }
  if(hands.length!==2)return false;
  const [a,b]=hands.map(s=>s.hand);
  if(!a||!b||a.folded>2||b.folded>2||a.extended<2||b.extended<2)return false;
@@ -624,7 +632,7 @@ function handleEffectsHands(visibleHands,t){
   else if(t-portalSeen>200&&!portalPreview){portalTarget=null;setHint(effectHint())}
  }else{
   const sign=prayerGesture(visibleHands);
-  if(sign){prayerLost=-1e9;if(prayerSince<0)prayerSince=t;if(t-prayerSince>=240&&!prayerLatch&&!birdTransition){prayerLatch=true;toggleBirds(t)}}
+  if(sign){prayerLost=-1e9;if(prayerSince<0)prayerSince=t;if(t-prayerSince>=(visibleHands.length===1?380:240)&&!prayerLatch&&!birdTransition){prayerLatch=true;toggleBirds(t)}}
   else{if(prayerLost<0)prayerLost=t;if(t-prayerLost>180){prayerSince=-1e9;prayerLatch=false}}
   if(!birdTransition)setHint(effectHint());
  }

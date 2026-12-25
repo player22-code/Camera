@@ -39,7 +39,7 @@
 <div class="fallback">Seu navegador não conseguiu inicializar o renderizador 3D. Tente Chrome, Edge ou Safari com aceleração gráfica.</div>
 </div>
 <div id="banner" class="banner" role="alert" hidden></div>
-<div class="toolbar"><div class="actions"><button class="action" id="scatter"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Reconstruir</button><button class="action" id="reset">Centralizar</button><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small>Arraste para mover · scroll para ampliar</small></div>
+<div class="toolbar"><div class="actions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Reconstruir</button><button class="action" id="reset">Centralizar</button><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small>Arraste para mover · scroll para ampliar</small></div>
 </section>
 <aside class="side">
 <section class="card"><h2>Objeto 3D</h2><div class="tiles">
@@ -60,8 +60,10 @@
 </aside>
 </main>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
 const $=id=>document.getElementById(id);
+let THREE;
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js')}
+catch(error){$('stage').classList.add('no-webgl');$('banner').textContent='Não foi possível carregar a biblioteca 3D. Confira a conexão e recarregue a página.';$('banner').hidden=false;$('cameraButton').disabled=true;throw error}
 const stage=$('stage'), video=$('video'), track=$('tracking'), ctx=track.getContext('2d');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.domElement.className='canvas3d';stage.insertBefore(renderer.domElement,track);}
@@ -237,7 +239,7 @@ function stopCamera(){
  $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');setHint('Arraste o objeto ou ative a câmera');lastResults=[];lastVideoTime=-1;primaryPrev=null;gestureTimer=0;lastGesture='';twoBase=null;ctx.clearRect(0,0,w,h);pointerMap.clear();dragBase=null;
 }
 async function startCamera(){
- if(loading)return;if(stream){stopCamera();return}
+ if(stream){stopCamera();return}if(loading)return;
  if(!navigator.mediaDevices?.getUserMedia){showError('O acesso à câmera exige HTTPS (ou localhost) e um navegador compatível.');return}
  loading=true;const req=++activeRequest;$('banner').hidden=true;$('cameraButton').disabled=true;$('cameraButton').querySelector('span').textContent='Abrindo…';setStatus('Aguardando autorização');setHint('Autorize a câmera no navegador');
  try{

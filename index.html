@@ -65,13 +65,56 @@ let THREE;
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js')}
 catch(error){$('stage').classList.add('no-webgl');$('banner').textContent='Não foi possível carregar a biblioteca 3D. Confira a conexão e recarregue a página.';$('banner').hidden=false;$('cameraButton').disabled=true;throw error}
 const stage=$('stage'), video=$('video'), track=$('tracking'), ctx=track.getContext('2d');
-let renderer;
-try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.domElement.className='canvas3d';stage.insertBefore(renderer.domElement,track);}
-catch(err){stage.classList.add('no-webgl');$('banner').textContent='Não foi possível iniciar WebGL. Verifique se a aceleração gráfica está habilitada.';$('banner').hidden=false;throw err}
+let renderer, isCanvasFallback=false;
+// Software projection retains 3D geometry and gesture controls without requiring a GPU.
+class CanvasParticleRenderer {
+ constructor(){this.domElement=document.createElement('canvas');this.ctx=this.domElement.getContext('2d',{alpha:true});if(!this.ctx)throw new Error('Canvas 2D indisponível');this.ratio=1}
+ setClearColor(){}
+ setPixelRatio(r){this.ratio=Math.min(1,r)}
+ getPixelRatio(){return this.ratio}
+ setSize(w,h){this.width=Math.max(1,Math.round(w*this.ratio));this.height=Math.max(1,Math.round(h*this.ratio));this.domElement.width=this.width;this.domElement.height=this.height;this.image=this.ctx.createImageData(this.width,this.height)}
+ render(scene,cam){
+  if(!this.image)return;
+  root.updateMatrixWorld(true);
+  const m=root.matrixWorld.elements,W=this.width,H=this.height,px=W/(cam.right-cam.left),py=H/(cam.top-cam.bottom),data=this.image.data;
+  const pos=geometry.attributes.position.array,col=geometry.attributes.color.array,ns=geometry.attributes.aNoise.array,sz=geometry.attributes.aSize.array;
+  const time=uniforms.time.value,S=uniforms.scatter.value,brightness=uniforms.glow.value,pointScale=uniforms.pointSize.value;
+  data.fill(0);
+  function dot(x,y,red,green,blue,alpha){
+   if(x<0||y<0||x>=W||y>=H)return;const k=(y*W+x)*4;
+   const oa=data[k+3]/255,na=alpha+oa*(1-alpha);if(na<.005)return;
+   const t=alpha/na;data[k]=red*t+data[k]*(1-t);data[k+1]=green*t+data[k+1]*(1-t);data[k+2]=blue*t+data[k+2]*(1-t);data[k+3]=na*255;
+  }
+  function project(x,y,z){return [(m[0]*x+m[4]*y+m[8]*z+m[12])*px+W/2,H/2-(m[1]*x+m[5]*y+m[9]*z+m[13])*py,(m[2]*x+m[6]*y+m[10]*z+m[14])]}
+  for(let i=0;i<N;i++){
+   const k=i*3,dx=ns[k],dy=ns[k+1],dz=ns[k+2],wave=0.8+0.2*Math.sin(time*.85+dx*3.2+dy*1.5);
+   const x=pos[k]+dx*S*wave+Math.sin(time*.8+dy*4)*S*.18;
+   const y=pos[k+1]+dy*S*wave+Math.cos(time*.65+dz*3)*S*.18;
+   const z=pos[k+2]+dz*S*wave+Math.sin(time*.7+dx*4)*S*.18;
+   const X=Math.round((m[0]*x+m[4]*y+m[8]*z+m[12])*px+W/2),Y=Math.round(H/2-(m[1]*x+m[5]*y+m[9]*z+m[13])*py);
+   if(X<0||Y<0||X>=W||Y>=H)continue;
+   const flicker=.9+.1*Math.sin(time*1.2+dx*5);
+   const R=Math.min(255,(Math.pow(Math.max(0,col[k]),.46)*.88+.12)*255*brightness*flicker),G=Math.min(255,(Math.pow(Math.max(0,col[k+1]),.46)*.88+.12)*255*brightness*flicker),B=Math.min(255,(Math.pow(Math.max(0,col[k+2]),.46)*.88+.12)*255*brightness*flicker);
+   const a=.83,rad=sz[i]*pointScale*(1+S*.28);
+   dot(X,Y,R,G,B,a);if(rad>1.5){dot(X-1,Y,R,G,B,.34);dot(X+1,Y,R,G,B,.34);dot(X,Y-1,R,G,B,.34);dot(X,Y+1,R,G,B,.34)}
+   if(rad>3){dot(X-1,Y-1,R,G,B,.16);dot(X+1,Y+1,R,G,B,.16);dot(X+1,Y-1,R,G,B,.16);dot(X-1,Y+1,R,G,B,.16)}
+  }
+  this.ctx.putImageData(this.image,0,0);
+  if(frame.visible){
+   const corners=[];for(const x of [-2.225,2.225])for(const y of [-2.5,2.5])for(const z of [-1.6,1.6])corners.push(project(x,y,z));
+   const c=this.ctx;c.beginPath();c.lineWidth=1;c.strokeStyle='rgba(184,255,240,'+(.26+S*.12)+')';
+   for(let i=0;i<8;i++)for(const mask of [1,2,4])if(i<(i^mask)){const a=corners[i],b=corners[i^mask];c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke();
+   for(const q of corners){const halo=c.createRadialGradient(q[0],q[1],.5,q[0],q[1],5);halo.addColorStop(0,'rgba(239,255,250,1)');halo.addColorStop(.4,'rgba(170,255,214,.75)');halo.addColorStop(1,'rgba(170,255,214,0)');c.fillStyle=halo;c.fillRect(q[0]-5,q[1]-5,10,10)}
+  }
+ }
+}
+try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})}
+catch(error){console.info('WebGL indisponível; usando projeção 3D por Canvas.',error);isCanvasFallback=true;try{renderer=new CanvasParticleRenderer()}catch(err){stage.classList.add('no-webgl');$('banner').textContent='Não foi possível iniciar a renderização. Tente outro navegador.';$('banner').hidden=false;$('cameraButton').disabled=true;throw err}}
+renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.domElement.className='canvas3d';stage.insertBefore(renderer.domElement,track);
 const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,100);camera.position.z=15;
 const root=new THREE.Group();scene.add(root);
 const isMobile=matchMedia('(max-width:700px)').matches;
-const N=isMobile?11500:21000;
+const N=isCanvasFallback?(isMobile?5500:8500):(isMobile?11500:21000);
 $('particleCount').textContent=N.toLocaleString('pt-BR');
 const positions=new Float32Array(N*3),colors=new Float32Array(N*3),noise=new Float32Array(N*3),size=new Float32Array(N);
 const baseColors=new Float32Array(N*3),fromPositions=new Float32Array(N*3),destination=new Float32Array(N*3);
@@ -229,8 +272,8 @@ async function loadHandModel(){
  loadingPromise=(async()=>{
  const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
  const resolver=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
- const opt={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.55};
- try{return await mp.HandLandmarker.createFromOptions(resolver,opt)}catch(e){opt.baseOptions.delegate='CPU';return await mp.HandLandmarker.createFromOptions(resolver,opt)}
+ const opt={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:isCanvasFallback?'CPU':'GPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.55};
+ try{return await mp.HandLandmarker.createFromOptions(resolver,opt)}catch(e){if(opt.baseOptions.delegate==='CPU')throw e;opt.baseOptions.delegate='CPU';return await mp.HandLandmarker.createFromOptions(resolver,opt)}
  })();
  try{handLandmarker=await loadingPromise;return handLandmarker}catch(e){loadingPromise=null;throw e}
 }

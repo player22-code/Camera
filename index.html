@@ -27,12 +27,12 @@
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M13 11 21 3m-5 0h5v5M11 13l-8 8m0-5v5h5M3 3l6 6m6 6 6 6"/></symbol>
 <symbol id="i-fist" viewBox="0 0 24 24"><path d="M5 16V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v7c0 3-3 5-7 5s-9-2-9-6zM9 8v5m4-5v5m4-3v3"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 0-1 1-1 2m0 3h.01"/></symbol>
-<symbol id="i-portal" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M8 8h8v8H8z" stroke-dasharray="2 2"/></symbol><symbol id="i-bird" viewBox="0 0 24 24"><path d="M12 10 8 5 1 4l5 7 4 3 2 6 2-6 4-3 5-7-7 1-4 5Z"/></symbol></defs></svg>
+<symbol id="i-portal" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M8 8h8v8H8z" stroke-dasharray="2 2"/></symbol></defs></svg>
 <header><div class="brand"><div class="mark"><svg fill="none" stroke="currentColor" stroke-width="1.3"><use href="#i-logo"/></svg></div><div><h1>forma.</h1><small>Laboratório de gestos 3D</small></div></div><div class="header-actions"><div class="privacy"><svg fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-lock"/></svg>Câmera processada localmente</div><button id="cameraButton" class="primary"><svg fill="none" stroke="currentColor" stroke-width="1.7"><use href="#i-camera"/></svg><span>Ativar câmera</span></button></div></header>
 <main class="main">
 <section class="stagewrap">
 <div class="stage-top"><h2>Área de interação</h2><div class="status" id="status"><span class="led"></span><span id="statusText">Modo demonstração</span></div></div>
-<div class="effectbar" aria-label="Efeitos"><button class="action active" data-effect="objects" aria-pressed="true"><svg fill="none" stroke-width="1.6"><use href="#i-logo"/></svg>Objetos 3D</button><button class="action" data-effect="portal" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-portal"/></svg>Portal</button><button class="action" data-effect="birds" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-bird"/></svg>Corvos</button></div><div class="stage" id="stage" aria-label="Área de interação com os efeitos">
+<div class="effectbar" aria-label="Efeitos"><button class="action active" data-effect="objects" aria-pressed="true"><svg fill="none" stroke-width="1.6"><use href="#i-logo"/></svg>Objetos 3D</button><button class="action" data-effect="portal" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-portal"/></svg>Portal</button></div><div class="stage" id="stage" aria-label="Área de interação com os efeitos">
 <video id="video" class="preview" autoplay playsinline muted></video>
 <div class="vignette"></div><canvas id="effects" aria-hidden="true"></canvas><canvas id="tracking"></canvas>
 <div class="stage-ui"><div class="tag"><i></i><span id="modeLabel">DEMONSTRAÇÃO</span></div><div class="metrics"><div id="particleMetric"><span id="particleCount">—</span> partículas</div><div id="fps">— FPS</div><div id="handsCount">Câmera desligada</div></div>
@@ -40,7 +40,7 @@
 <div class="fallback">Seu navegador não conseguiu inicializar o renderizador 3D. Tente Chrome, Edge ou Safari com aceleração gráfica.</div>
 </div>
 <div id="banner" class="banner" role="alert" hidden></div>
-<div class="toolbar"><div class="actions" id="objectActions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button></div><div id="effectActions" class="actions" hidden><button id="portalPreview" class="action" aria-pressed="false">Demonstrar portal</button><button id="birdToggle" class="action" aria-pressed="false" hidden>Desaparecer em corvos</button></div><div class="actions"><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small id="mouseHint">Arraste para mover · scroll para ampliar</small></div>
+<div class="toolbar"><div class="actions" id="objectActions"><button class="action" id="scatter" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-scatter"/></svg>Desintegrar</button><button class="action" id="restore" aria-pressed="false"><svg fill="none" stroke-width="1.6"><use href="#i-rebuild"/></svg>Próximo objeto</button><button class="action" id="reset">Centralizar</button></div><div id="effectActions" class="actions" hidden><button id="portalPreview" class="action" aria-pressed="false">Demonstrar portal</button></div><div class="actions"><button class="action" id="fullscreen" aria-label="Tela cheia" title="Tela cheia"><svg fill="none" stroke-width="1.6"><use href="#i-full"/></svg></button></div><small id="mouseHint">Arraste para mover · scroll para ampliar</small></div>
 </section>
 <aside class="side">
 <section class="card" id="objectPanel"><h2>Objeto 3D</h2><div class="tiles">
@@ -60,8 +60,7 @@
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Feche a mão livre</b><p>O objeto se desfaz em uma nuvem de partículas.</p></div></div>
 <div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Abra a mão livre</b><p>As partículas se juntam e formam o próximo objeto do ciclo.</p></div></div>
 </div></section>
-<section class="card effectpanel" id="portalPanel" hidden><h2>Portal dimensional</h2><div class="guide"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><rect x="18" y="18" width="64" height="52" rx="2" fill="#8051fa22" stroke="#9a86ef" stroke-dasharray="3 3"/><path d="M4 46v25h34M96 40V15H62" stroke="#e1c7b5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18h64v52H18z" stroke="#c0b0ff" stroke-width="1.6"/><path d="M50 28v5m-3-2h6m13 18v7m-3.5-3.5h7M33 47v5m-2.5-2.5h5" stroke="#c1ffff" stroke-linecap="round"/></svg><p>Faça um L com o polegar e o indicador de cada mão. Coloque os dois L em cantos opostos.</p></div><label class="labelrow" for="dimension">Dimensão</label><select id="dimension"><option value="cosmos">Cósmica · violeta</option><option value="inferno">Ígnea · vermelha</option><option value="spectral">Espectral · verde</option></select><p class="sub">O filtro modifica a imagem da câmera apenas dentro da moldura. Mova, aproxime ou afaste as mãos.</p></section>
-<section class="card effectpanel" id="birdsPanel" hidden><h2>Desaparecimento em corvos</h2><div class="guide"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><path d="M49 13 45 43 25 64 39 72 50 53 61 72 75 64 55 43 51 13" fill="#dcc0ae" stroke="#f1d5c3" stroke-width="2" stroke-linejoin="round"/><path d="M50 14v40" stroke="#786379" stroke-width="1.8"/><path d="m16 19 8 2 5 6 6-6 8-2-6 11-8 4-7-4zM66 9l6 1 4 4 4-4 7-1-5 8-6 3-6-3z" fill="#a38dbe"/></svg><p>Junte as palmas com os dedos apontados para cima. Separe e junte de novo para reaparecer.</p></div><p class="hintline" id="birdStatus">Não precisa capturar o fundo.</p><p class="sub">O recorte da silhueta estima o fundo visível ao redor do corpo. Onde a imagem não puder ser reconstruída, entra névoa dimensional. Também é possível usar o botão.</p></section>
+<section class="card effectpanel" id="portalPanel" hidden><h2>Portal dimensional</h2><div class="guide"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><rect x="18" y="18" width="64" height="52" rx="2" fill="#8051fa22" stroke="#9a86ef" stroke-dasharray="3 3"/><path d="M4 46v25h34M96 40V15H62" stroke="#e1c7b5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18h64v52H18z" stroke="#c0b0ff" stroke-width="1.6"/><path d="M50 28v5m-3-2h6m13 18v7m-3.5-3.5h7M33 47v5m-2.5-2.5h5" stroke="#c1ffff" stroke-linecap="round"/></svg><p>Faça um L com o polegar e o indicador de cada mão. Coloque os dois L em cantos opostos.</p></div><label class="labelrow" for="dimension">Dimensão</label><select id="dimension"><option value="cosmos">Cósmica · violeta</option><option value="inferno">Ígnea · vermelha</option><option value="spectral">Espectral · verde</option></select><p class="sub">A moldura é flexível: aproxime e afaste as mãos, incline os dedos ou vire uma palma para torcer a imagem dentro do portal.</p></section>
 <p class="notice"><strong>Privacidade:</strong> a câmera só abre com sua autorização. Os frames são processados no dispositivo e não são gravados nem enviados a um servidor.</p>
 </aside>
 </main>
@@ -364,7 +363,7 @@ async function startCamera(){
   // Allow stopping the camera while the model downloads.
   $('cameraButton').disabled=false;$('cameraButton').querySelector('span').textContent='Desativar câmera';loading=false;
   await loadHandModel();if(req!==activeRequest)return;
-  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint(effectHint());startTracking();if(effectMode==='birds')loadSilhouette();
+  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint(effectHint());startTracking();
   s.getVideoTracks().forEach(t=>t.onended=()=>{if(stream===s)stopCamera()});
  }catch(err){
   if(req!==activeRequest)return;console.warn(err);stopCamera();
@@ -410,7 +409,7 @@ function decode(l,world,classification){
  const palmPoint=screenPoint(l[9]),p1=screenPoint(l[4]),p2=screenPoint(l[8]),wrist=screenPoint(l[0]);
  const pt={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
  const label=classification?.score>.62?(classification.categoryName||classification.displayName||''):'';
- return {l,extended,folded,lShape,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+ return {l,extended,folded,lShape,indexFolded,indexExtended,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
 }
 // Match both detections together, not by array order or left-to-right position.
 // A hand that crosses the screen keeps its identity and retains ownership.
@@ -517,8 +516,8 @@ function detectHands(t){
 // Camera effects. All camera processing stays local; no background photo is required.
 const fx=$('effects'), fxCtx=fx.getContext('2d');
 let effectMode='objects',fxW=0,fxH=0,fxRatio=1,portalQuad=null,portalTarget=null,portalSeen=-1e9,portalSince=-1e9,portalAlpha=0,portalPreview=false,portalTheme='cosmos';
-let birdHidden=false,birdProgress=0,birdFrom=0,birdStart=0,birdTransition=false,prayerSince=-1e9,prayerLatch=false,prayerLost=-1e9,birdSeeds=[];
-const FX_NAMES={objects:'Objetos 3D',portal:'Portal dimensional',birds:'Corvos'};
+let portalBinding=null;
+const FX_NAMES={objects:'Objetos 3D',portal:'Portal dimensional'};
 const fxStars=Array.from({length:118},(_,i)=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,p:Math.random()*TAU,v:.007+Math.random()*.015}));
 function vsub(a,b){return {x:a.x-b.x,y:a.y-b.y}}
 function vadd(a,b){return {x:a.x+b.x,y:a.y+b.y}}
@@ -528,55 +527,120 @@ function vcross(a,b){return a.x*b.y-a.y*b.x}
 function vlen(a){return Math.hypot(a.x,a.y)}
 function vunit(a){return vmul(a,1/Math.max(.0001,vlen(a)))}
 function lineMeet(a,u,b,v){const d=vcross(u,v);return Math.abs(d)<.14?null:vadd(a,vmul(u,vcross(vsub(b,a),v)/d))}
-function handCorner(hand){
- if(!hand.lShape)return null;
- const p=hand.l.map(screenPoint),i=vunit(vsub(p[8],p[5])),j=vunit(vsub(p[4],p[2]));
- if(Math.abs(vdot(i,j))>.80)return null;
- const c=lineMeet(p[5],i,p[2],j);if(!c)return null;
- const size=Math.max(8,vlen(vsub(p[0],p[9])),vlen(vsub(p[5],p[17])));
- if(vlen(vsub(c,p[5]))>size*1.4||vlen(vsub(c,p[2]))>size*1.5)return null;
- return {c,i,j,size};
+function v3sub(a,b){return {x:a.x-b.x,y:a.y-b.y,z:a.z-b.z}}
+function v3dot(a,b){return a.x*b.x+a.y*b.y+a.z*b.z}
+function v3unit(a){const n=Math.max(.00001,Math.hypot(a.x,a.y,a.z));return {x:a.x/n,y:a.y/n,z:a.z/n}}
+function v3cross(a,b){return {x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x}}
+function handCorner(hand,relaxed=false){
+ if(!hand.lShape&&!(relaxed&&!hand.fist&&!hand.open&&!hand.indexFolded&&hand.folded>=1&&hand.extended<=2&&hand.pinchRatio>.30))return null;
+ const p=hand.l.map(screenPoint),size=Math.max(8,vlen(vsub(p[0],p[9])),vlen(vsub(p[5],p[17])));
+ const rect=cameraRect(),p3=p.map((v,k)=>({...v,z:(hand.l[k].z||0)*rect.w}));
+ const i3=v3unit(v3sub(p3[8],p3[5])),j3=v3unit(v3sub(p3[4],p3[2]));
+ const i=vunit(vsub(p[8],p[5])),j=vunit(vsub(p[4],p[2]));
+ // Use the palm plane in 3D, not handedness labels (which may swap on a flip).
+ const normal=v3unit(v3cross(v3sub(p3[5],p3[0]),v3sub(p3[17],p3[0])));
+ if(!relaxed&&(Math.abs(vdot(i,j))>.87||vlen(vsub(p[8],p[5]))<size*.18||vlen(vsub(p[4],p[2]))<size*.14))return null;
+ const base=vmul(vadd(p[5],p[2]),.5),meet=lineMeet(p[5],i,p[2],j);
+ // A hand viewed edge-on has almost parallel finger rays. Blend smoothly to the
+ // midpoint of their roots instead of throwing the corner off-screen or closing.
+ const good=meet&&vlen(vsub(meet,base))<size*1.30;
+ const trust=good?smooth((Math.abs(vcross(i,j))-.10)/.52):0;
+ const c=good?vadd(base,vmul(vsub(meet,base),trust)):base;
+ return {c,i,j,i3,j3,normal,size};
 }
-function frameFromCorners(a,b,minSide){
- if(!a||!b)return null;
- const d=vsub(b.c,a.c),len=vlen(d),u=vunit(d);
- if(len<minSide*2||vdot(a.i,u)<.04||vdot(a.j,u)<.04||vdot(b.i,u)>-.04||vdot(b.j,u)>-.04)return null;
- // Pair parallel sides, then intersect the complementary directions.
- const straight=Math.abs(vdot(a.i,b.i))+Math.abs(vdot(a.j,b.j))>=Math.abs(vdot(a.i,b.j))+Math.abs(vdot(a.j,b.i));
- const bi=straight?b.i:b.j,bj=straight?b.j:b.i;
- if(vdot(a.i,bi)>-.32||vdot(a.j,bj)>-.32)return null;
- // Average corresponding inward axes to make an elegant parallelogram even when fingers bend.
- const x=vunit(vsub(a.i,bi)),y=vunit(vsub(a.j,bj));
- const q=lineMeet(a.c,x,b.c,y),r=lineMeet(a.c,y,b.c,x);if(!q||!r)return null;
- const pts=[a.c,q,b.c,r],sides=pts.map((p,i)=>vlen(vsub(pts[(i+1)%4],p)));
- const area=Math.abs(vcross(vsub(q,a.c),vsub(r,a.c)));
- if(Math.min(...sides)<minSide||Math.max(...sides)>len*1.55||area<minSide*minSide*1.3||Math.max(...sides)/Math.min(...sides)>4)return null;
- return pts;
+function portalPair(a,b){
+ const direct=Math.abs(vdot(a.i,b.i))+Math.abs(vdot(a.j,b.j));
+ const cross=Math.abs(vdot(a.i,b.j))+Math.abs(vdot(a.j,b.i));
+ return direct>=cross;
 }
-function getPortal(hands){
- if(hands.length!==2)return null;
- const [a,b]=hands.slice().sort((x,y)=>x.id-y.id).map(s=>handCorner(s.hand));
- if(!a||!b)return null;
- return frameFromCorners(a,b,Math.max(19,Math.min(w,h)*.065));
+function softMeet(a,u,b,v){
+ const d=vsub(b,a),len=Math.max(1,vlen(d)),floor=len*.05;
+ // Regularized intersection of the two individual rays. No infinite
+ // intersections at near-parallel poses, and no forced parallelogram.
+ const pa=vadd(a,vmul(u,clamp(vdot(d,u),-len*.50,len*1.4))),pb=vadd(b,vmul(v,clamp(vdot(vmul(d,-1),v),-len*.50,len*1.4)));
+ const prior=vmul(vadd(pa,pb),.5),na={x:-u.y,y:u.x},nb={x:-v.y,y:v.x};
+ const reg=.12+.55*(1-Math.abs(vcross(u,v)))**3;
+ const A=na.x*na.x+nb.x*nb.x+reg,D=na.y*na.y+nb.y*nb.y+reg,B=na.x*na.y+nb.x*nb.y;
+ const rhsA=na.x*vdot(na,a)+nb.x*vdot(nb,b)+reg*prior.x,rhsB=na.y*vdot(na,a)+nb.y*vdot(nb,b)+reg*prior.y,det=A*D-B*B;
+ const q={x:(D*rhsA-B*rhsB)/det,y:(A*rhsB-B*rhsA)/det};
+ const center=vmul(vadd(a,b),.5),off=vsub(q,center),maxLen=len*1.13+floor;
+ return vlen(off)>maxLen?vadd(center,vmul(vunit(off),maxLen)):q;
 }
-function prayerGesture(hands){
- // Palms pressed together can occlude one another. Recognize a narrow, upright
- // hand with the fingers together as a deliberate secondary version of the sign.
- if(hands.length===1){
-  const a=hands[0].hand;if(!a||a.extended<2||a.folded>2||a.lShape)return false;
-  const p=a.l.map(screenPoint),v=vsub(p[12],p[0]),len=vlen(v);
-  if(len<20||v.y>-len*.72)return false;
-  return vlen(vsub(p[8],p[12]))<len*.16&&vlen(vsub(p[5],p[17]))<len*.34&&vlen(vsub(p[4],p[9]))<len*.47;
+function pointLerp(a,b,t){return {x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)}}
+function bezierPoint(edge,t){const [a,b,c,d]=edge,s=1-t;return {x:s*s*s*a.x+3*s*s*t*b.x+3*s*t*t*c.x+t*t*t*d.x,y:s*s*s*a.y+3*s*s*t*b.y+3*s*t*t*c.y+t*t*t*d.y}}
+function curlEdge(a,b,direction,atStart,turn){
+ const length=Math.max(4,vlen(vsub(b,a))),t=vunit(vsub(b,a)),n={x:-t.y,y:t.x};
+ const q=clamp(turn,-1,1),bend=vmul(n,length*q*.25);
+ // The hand-owned end is tangent to its own finger; the far end remains elastic.
+ if(atStart)return [a,vadd(vadd(a,vmul(direction,length*.40)),vmul(bend,.22)),vadd(pointLerp(a,b,.73),bend),b];
+ return [a,vadd(pointLerp(a,b,.27),bend),vadd(vadd(b,vmul(direction,length*.40)),vmul(bend,.22)),b];
+}
+function frameFromCorners(a,b,minSide,bind=null){
+ if(!a||!b)return null;const delta=vsub(b.c,a.c),len=vlen(delta),u=vunit(delta);if(len<minSide*.65)return null;
+ const direct=bind?bind.direct:portalPair(a,b),bi=direct?b.i:b.j,bj=direct?b.j:b.i;
+ // Require a two-L frame only for opening. Once open, every finger direction,
+ // including a reversed or edge-on palm, is allowed to bend the same membrane.
+ if(!bind&&(len<minSide*2||vdot(a.i,u)<-.08||vdot(a.j,u)<-.08||vdot(b.i,u)>.08||vdot(b.j,u)>.08))return null;
+ const q=softMeet(a.c,a.i,b.c,bj),r=softMeet(a.c,a.j,b.c,bi),corners=[a.c,q,b.c,r];
+ if(!bind&&(Math.min(...corners.map((p,i)=>vlen(vsub(p,corners[(i+1)%4]))))<minSide*.65||Math.abs(vcross(vsub(q,a.c),vsub(r,a.c)))<minSide*minSide*.85))return null;
+ const n0a=bind?.na||a.normal,n0b=bind?.nb||b.normal;
+ const na=a.normal,nb=b.normal,flipA=clamp((1-v3dot(na,n0a))*.5,0,1),flipB=clamp((1-v3dot(nb,n0b))*.5,0,1);
+ // A palm turned through 180° makes a fold even when its projected hand
+ // landmarks appear almost coincident. Depth of the fingers sets the curl.
+ const da=a.i3.z-a.j3.z,db=b.i3.z-b.j3.z;
+ const ta=clamp(da*.35+flipA*.95,-1,1),tb=clamp(db*.35-flipB*.95,-1,1);
+ const edges=[curlEdge(a.c,q,a.i,true,ta),curlEdge(q,b.c,bj,false,-tb),curlEdge(b.c,r,bi,true,tb),curlEdge(r,a.c,a.j,false,-ta)];
+ return {corners,edges,flipA,flipB,twist:clamp((da-db)*.30+(flipA-flipB)*1.36,-1.6,1.6),direct};
+}
+function getPortal(hands,t=performance.now()){
+ if(!hands.length)return null;
+ if(portalBinding){
+  const bind=portalBinding,chosen=[null,null],used=new Set();
+  // Prefer actual tracked identities; if the detector resets a hand ID, recover
+  // the geometrically closest free anchor rather than snapping to a new diagonally opposite corner.
+  for(let j=0;j<2;j++){const st=hands.find(s=>s.id===bind.ids[j]);if(st){chosen[j]=st;used.add(st.id)}}
+  for(let j=0;j<2;j++)if(!chosen[j]){
+   const last=j===0?bind.a:bind.b;
+   let best=null,dist=Infinity;for(const st of hands){if(used.has(st.id))continue;const hc=handCorner(st.hand,true);if(!hc)continue;const d=vlen(vsub(hc.c,last.c));if(d<dist){dist=d;best=st}}
+   if(best&&dist<Math.max(w,h)*.36){chosen[j]=best;used.add(best.id);bind.ids[j]=best.id}
+  }
+  for(let j=0;j<2;j++){const st=chosen[j],hc=st&&handCorner(st.hand,true);if(hc){if(j===0){bind.a=hc;bind.at=t}else{bind.b=hc;bind.bt=t}}}
+  if(t-bind.at>230||t-bind.bt>230)return null;
+  return frameFromCorners(bind.a,bind.b,Math.max(13,Math.min(w,h)*.047),bind);
  }
- if(hands.length!==2)return false;
- const [a,b]=hands.map(s=>s.hand);
- if(!a||!b||a.folded>2||b.folded>2||a.extended<2||b.extended<2)return false;
- const p=a.l.map(screenPoint),q=b.l.map(screenPoint);
- const size=Math.max(12,(vlen(vsub(p[0],p[9]))+vlen(vsub(q[0],q[9])))/2);
- const tipGap=(vlen(vsub(p[8],q[8]))+vlen(vsub(p[12],q[12])))/2;
- const palmGap=vlen(vsub(p[9],q[9])),wristGap=vlen(vsub(p[0],q[0]));
- const d1=vunit(vsub(p[12],p[0])),d2=vunit(vsub(q[12],q[0]));
- return tipGap<size*.80&&palmGap<size*1.10&&wristGap<size*1.65&&vdot(d1,d2)>.73&&d1.y<-.30&&d2.y<-.30;
+ if(hands.length!==2)return null;
+ const ordered=hands.slice().sort((a,b)=>a.id-b.id),ids=ordered.map(s=>s.id);
+ const [a,b]=ordered.map(s=>handCorner(s.hand));
+ if(!a||!b)return null;
+ const result=frameFromCorners(a,b,Math.max(13,Math.min(w,h)*.047));
+ if(result)portalBinding={ids,direct:result.direct,na:{...a.normal},nb:{...b.normal},a,b,at:t,bt:t};
+ return result;
+}
+function bilinear(q,u,v){return pointLerp(pointLerp(q[0],q[1],u),pointLerp(q[3],q[2],u),v)}
+// Coons patch: each point follows four curved edges, and the interior twists
+// independently while remaining pinned along the complete perimeter.
+function surfacePoint(sheet,u,v){
+ const E=sheet.edges,top=bezierPoint(E[0],u),right=bezierPoint(E[1],v),bottom=bezierPoint(E[2],1-u),left=bezierPoint(E[3],1-v);
+ const a=pointLerp(top,bottom,v),b=pointLerp(left,right,u),base=bilinear(sheet.corners,u,v);
+ const diag=vsub(sheet.corners[2],sheet.corners[0]),normal=vunit({x:-diag.y,y:diag.x});
+ const belly=Math.sin(Math.PI*u)*Math.sin(Math.PI*v),twist=sheet.twist||0;
+ const fold=belly*Math.sin((u-v)*Math.PI*1.7)*vlen(diag)*.18*twist;
+ return vadd(vsub(vadd(a,b),base),vmul(normal,fold));
+}
+function surfacePath(c,sheet){
+ c.beginPath();c.moveTo(sheet.corners[0].x,sheet.corners[0].y);
+ for(const e of sheet.edges)c.bezierCurveTo(e[1].x,e[1].y,e[2].x,e[2].y,e[3].x,e[3].y);
+ c.closePath();
+}
+function flatSheet(q){return {corners:q,edges:q.map((a,i)=>{const b=q[(i+1)%4];return [a,pointLerp(a,b,1/3),pointLerp(a,b,2/3),b]}),twist:0,flipA:0,flipB:0}}
+function copySheet(s){return {corners:s.corners.map(p=>({...p})),edges:s.edges.map(e=>e.map(p=>({...p}))),twist:s.twist,flipA:s.flipA,flipB:s.flipB}}
+function blendSheet(current,next,dt){
+ if(!current)return copySheet(next);
+ const blend=(a,b,fast=false)=>pointLerp(a,b,damp((fast?36:27)+Math.min(28,vlen(vsub(a,b))*.22),dt));
+ for(let i=0;i<4;i++){current.corners[i]=blend(current.corners[i],next.corners[i],i%2===0);for(let j=0;j<4;j++)current.edges[i][j]=blend(current.edges[i][j],next.edges[i][j],j===0||j===3)}
+ // Use exactly the same anchors for neighboring curves: no seams on fast motion.
+ for(let i=0;i<4;i++){current.edges[i][0]=current.corners[i];current.edges[i][3]=current.corners[(i+1)%4]}
+ current.twist=lerp(current.twist,next.twist,damp(26,dt));current.flipA=lerp(current.flipA,next.flipA,damp(24,dt));current.flipB=lerp(current.flipB,next.flipB,damp(24,dt));return current;
 }
 function cameraRect(){
  const vw=video.videoWidth||w,vh=video.videoHeight||h,s=Math.min(w/vw,h/vh),sw=vw*s,sh=vh*s;
@@ -590,21 +654,16 @@ function resizeEffects(){
  if(fxW!==W||fxH!==H){fxW=W;fxH=H;fxRatio=d;fx.width=W;fx.height=H;fxCtx.setTransform(d,0,0,d,0,0);portalQuad=null}
 }
 function clearEffects(){
- portalQuad=portalTarget=null;portalAlpha=0;portalSeen=portalSince=-1e9;portalPreview=false;
- birdHidden=false;birdProgress=birdFrom=0;birdStart=0;birdTransition=false;prayerSince=prayerLost=-1e9;prayerLatch=false;birdSeeds=[];
- maskReady=false;maskPoints=[];lastSegTime=-1e9;lastSegVideo=-1;fxCtx.clearRect(0,0,w,h);if(fxLayer)fxLayer.width=fxLayer.height=1;
+ portalBinding=null;portalTextureStamp=-1;portalQuad=portalTarget=null;portalAlpha=0;portalSeen=portalSince=-1e9;portalPreview=false;fxCtx.clearRect(0,0,w,h);portalTexture.width=portalTexture.height=1;
  updateEffectButtons();
 }
 function effectHint(){
  if(effectMode==='portal')return stream?'Faça um L com cada mão e forme uma moldura':'Ative a câmera e faça dois L com os dedos';
- if(effectMode==='birds')return stream?(birdHidden?'Junte as mãos de novo para reaparecer':'Junte as palmas para se transformar em corvos'):'Ative a câmera ou teste o efeito de corvos';
  return stream?'Faça uma pinça para mostrar o objeto':'Arraste o objeto ou ative a câmera';
 }
 function updateEffectButtons(){
  $('portalPreview').textContent=portalPreview?'Fechar demonstração':'Demonstrar portal';
  $('portalPreview').setAttribute('aria-pressed',String(portalPreview));
- $('birdToggle').textContent=birdHidden?'Reaparecer':'Desaparecer em corvos';
- $('birdToggle').setAttribute('aria-pressed',String(birdHidden));
 }
 function setEffectMode(mode){
  if(!FX_NAMES[mode])return;
@@ -612,166 +671,83 @@ function setEffectMode(mode){
  root.visible=mode==='objects'&&!stream;
  for(const b of document.querySelectorAll('[data-effect]')){const yes=b.dataset.effect===mode;b.setAttribute('aria-pressed',String(yes));b.classList.toggle('active',yes)}
  $('objectPanel').hidden=$('gesturePanel').hidden=$('objectActions').hidden=mode!=='objects';
- $('portalPanel').hidden=mode!=='portal';$('birdsPanel').hidden=mode!=='birds';
+ $('portalPanel').hidden=mode!=='portal';
  $('effectActions').hidden=mode==='objects';$('mouseHint').hidden=mode!=='objects';
- $('portalPreview').hidden=mode!=='portal';$('birdToggle').hidden=mode!=='birds';
+ $('portalPreview').hidden=mode!=='portal';
  $('particleMetric').hidden=mode!=='objects';
  $('objectLabel').textContent=mode==='objects'?(scatterTarget?'Nuvem de partículas':shapeNames[shape]+' / modelo 3D'):FX_NAMES[mode];
- setHint(effectHint());if(mode==='birds'&&stream)loadSilhouette();
+ renderer.domElement.style.visibility=mode==='objects'?'visible':'hidden';setHint(effectHint());
 }
 document.querySelectorAll('[data-effect]').forEach(b=>b.onclick=()=>setEffectMode(b.dataset.effect));
 $('portalPreview').onclick=()=>{portalPreview=!portalPreview;updateEffectButtons();setHint(portalPreview?'Demonstração · mova o portal com as mãos na câmera':effectHint())};
 $('dimension').onchange=e=>portalTheme=e.target.value;
-$('birdToggle').onclick=()=>toggleBirds(performance.now());
 function handleEffectsHands(visibleHands,t){
  root.visible=false;ownerId=null;twoBase=null;ctx.clearRect(0,0,w,h);
  $('handsCount').textContent=visibleHands.length+' '+(visibleHands.length===1?'mão':'mãos');
- if(effectMode==='portal'){
-  const p=getPortal(visibleHands);
-  if(p){if(t-portalSeen>220)portalSince=t;portalSeen=t;if(t-portalSince>70){portalTarget=p;setHint('Portal aberto · mova ou redimensione a moldura')}}
-  else if(t-portalSeen>200&&!portalPreview){portalTarget=null;setHint(effectHint())}
- }else{
-  const sign=prayerGesture(visibleHands);
-  if(sign){prayerLost=-1e9;if(prayerSince<0)prayerSince=t;if(t-prayerSince>=(visibleHands.length===1?380:240)&&!prayerLatch&&!birdTransition){prayerLatch=true;toggleBirds(t)}}
-  else{if(prayerLost<0)prayerLost=t;if(t-prayerLost>180){prayerSince=-1e9;prayerLatch=false}}
-  if(!birdTransition)setHint(effectHint());
- }
+ const sheet=getPortal(visibleHands,t);
+ if(sheet){if(t-portalSeen>380)portalSince=t;portalSeen=t;if(t-portalSince>45||portalTarget){portalTarget=sheet;setHint('Portal aberto · estique, incline ou torça com as mãos')}}
+ else if(t-portalSeen>360&&!portalPreview){portalBinding=null;portalTarget=null;setHint(effectHint())}
 }
 const palettes={cosmos:{hue:245,filter:'grayscale(1) invert(1) sepia(.8) hue-rotate(217deg) saturate(2.7) contrast(1.28) brightness(.88)',a:'#131733',b:'#8654ff',c:'#7de9ff'},inferno:{hue:12,filter:'grayscale(1) sepia(1) saturate(5) hue-rotate(330deg) contrast(1.55) brightness(.9)',a:'#2d0b17',b:'#ff693e',c:'#ffce8a'},spectral:{hue:147,filter:'grayscale(1) invert(1) sepia(1) hue-rotate(105deg) saturate(3) contrast(1.4)',a:'#072c32',b:'#26dfb6',c:'#c3ffef'}};
-function pathQuad(c,q){c.beginPath();c.moveTo(q[0].x,q[0].y);for(let i=1;i<4;i++)c.lineTo(q[i].x,q[i].y);c.closePath()}
-function portalDemoQuad(){const s=Math.min(w*.68,h*.60),x=w*.5,y=h*.49;return [{x:x-s*.55,y:y-s*.48},{x:x+s*.53,y:y-s*.52},{x:x+s*.56,y:y+s*.47},{x:x-s*.52,y:y+s*.52}]}
+const portalTexture=document.createElement('canvas'),portalTexCtx=portalTexture.getContext('2d');
+let portalTextureStamp=-1,portalTextureTheme='';
+function portalDemoSheet(now){
+ const s=Math.min(w*.68,h*.60),x=w*.5,y=h*.49,t=now*.0009;
+ const a={c:{x:x-s*.54,y:y+s*.40},i:vunit({x:.16+Math.sin(t)*.38,y:-1}),j:vunit({x:1,y:.08+Math.sin(t)*.22}),i3:{z:.12},j3:{z:0},normal:{x:0,y:0,z:1}};
+ const angle=Math.sin(t*.77)*1.08,ca=Math.cos(angle),sa=Math.sin(angle),b={c:{x:x+s*(.51+Math.sin(t*.66)*.14),y:y-s*.43},i:{x:sa,y:ca},j:{x:-ca,y:sa},i3:{z:Math.sin(t)*.67},j3:{z:-Math.sin(t)*.38},normal:{x:Math.sin(angle),y:0,z:Math.cos(angle)}};
+ return frameFromCorners(a,b,10,{direct:true,na:{x:0,y:0,z:1},nb:{x:0,y:0,z:1}})||flatSheet([a.c,{x:a.c.x,y:b.c.y},b.c,{x:b.c.x,y:a.c.y}]);
+}
+function meshTriangle(c,source,dest,texture,ratio){
+ const [p0,p1,p2]=source,[q0,q1,q2]=dest,ux=p1.x-p0.x,uy=p1.y-p0.y,vx=p2.x-p0.x,vy=p2.y-p0.y,det=ux*vy-uy*vx;
+ if(Math.abs(det)<.8||Math.abs(vcross(vsub(q1,q0),vsub(q2,q0)))<.2)return;
+ const X=q1.x-q0.x,Y=q1.y-q0.y,Z=q2.x-q0.x,W=q2.y-q0.y;
+ const a=(X*vy-Z*uy)/det,b=(Y*vy-W*uy)/det,cc=(Z*ux-X*vx)/det,d=(W*ux-Y*vx)/det;
+ const tx=q0.x-a*p0.x-cc*p0.y,ty=q0.y-b*p0.x-d*p0.y;
+ if(![a,b,cc,d,tx,ty].every(Number.isFinite)||Math.max(Math.abs(a),Math.abs(b),Math.abs(cc),Math.abs(d))>20)return;
+ // Slight overlap at seams avoids bright hairlines between neighboring triangles.
+ const center=vmul(vadd(vadd(q0,q1),q2),1/3),expand=q=>vadd(q,vmul(vunit(vsub(q,center)),.45)),tri=dest.map(expand);
+ c.save();c.beginPath();c.moveTo(tri[0].x,tri[0].y);c.lineTo(tri[1].x,tri[1].y);c.lineTo(tri[2].x,tri[2].y);c.closePath();c.clip();c.transform(a,b,cc,d,tx,ty);c.drawImage(texture,0,0,texture.width/ratio,texture.height/ratio);c.restore();
+}
+function drawPortalVideo(c,sheet,pal,r){
+ // Render the live camera once, then texture the flexible sheet with a light
+ // triangle grid. Each triangle follows the corresponding elastic surface.
+ const ratio=Math.min(.82,680/Math.max(w,h)),W=Math.max(1,Math.round(w*ratio)),H=Math.max(1,Math.round(h*ratio));
+ if(portalTexture.width!==W||portalTexture.height!==H){portalTexture.width=W;portalTexture.height=H;portalTextureStamp=-1}
+ if(portalTextureStamp!==video.currentTime||portalTextureTheme!==portalTheme){const tc=portalTexCtx;tc.setTransform(ratio,0,0,ratio,0,0);tc.clearRect(0,0,w,h);tc.fillStyle=pal.a;tc.fillRect(0,0,w,h);tc.filter=pal.filter;drawMirror(tc,video,r);tc.filter='none';portalTextureStamp=video.currentTime;portalTextureTheme=portalTheme}
+ c.drawImage(portalTexture,0,0,w,h);
+ const n=isMobile?5:7,grid=[],src=[];
+ for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=i/n,v=j/n;grid.push(surfacePoint(sheet,u,v));src.push(bilinear(sheet.corners,u,v))}
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+1,d=a+n+1,e=d+1;meshTriangle(c,[src[a],src[b],src[e]],[grid[a],grid[b],grid[e]],portalTexture,ratio);meshTriangle(c,[src[a],src[e],src[d]],[grid[a],grid[e],grid[d]],portalTexture,ratio)}
+}
 function renderPortal(now,dt){
- let aim=portalTarget&&now-portalSeen<240?portalTarget:null;if(!aim&&portalPreview)aim=portalDemoQuad();
- portalAlpha=lerp(portalAlpha,aim?1:0,damp(15,dt));
- if(aim){if(!portalQuad)portalQuad=aim.map(p=>({...p}));else{ // keep corner order stable even when tracking IDs recover
-   let best=aim,bestD=Infinity;for(let i=0;i<4;i++)for(const rev of [false,true]){const p=Array.from({length:4},(_,j)=>aim[(i+(rev?-j:j)+8)%4]);const d=p.reduce((v,x,j)=>v+vlen(vsub(x,portalQuad[j])),0);if(d<bestD){bestD=d;best=p}}
-   for(let i=0;i<4;i++){const p=portalQuad[i],a=best[i],f=damp(17+Math.min(20,vlen(vsub(a,p))*.20),dt);p.x=lerp(p.x,a.x,f);p.y=lerp(p.y,a.y,f)}
- }}
+ let aim=portalTarget&&now-portalSeen<380?portalTarget:null;if(!aim&&portalPreview)aim=portalDemoSheet(now);
+ portalAlpha=lerp(portalAlpha,aim?1:0,damp(17,dt));
+ if(aim)portalQuad=blendSheet(portalQuad,aim,dt);
  if(portalAlpha<.008||!portalQuad){portalQuad=null;return}
- const center=portalQuad.reduce((p,q)=>vadd(p,vmul(q,.25)),{x:0,y:0}),scale=.91+.09*portalAlpha;
- const q=portalQuad.map(p=>vadd(center,vmul(vsub(p,center),scale))),c=fxCtx,T=now*.001,pal=palettes[portalTheme],r=cameraRect();
- const left=Math.min(...q.map(p=>p.x)),right=Math.max(...q.map(p=>p.x)),top=Math.min(...q.map(p=>p.y)),bottom=Math.max(...q.map(p=>p.y)),pw=right-left,ph=bottom-top;
- c.save();c.globalAlpha=portalAlpha;pathQuad(c,q);c.clip();
+ const sheet=portalQuad,c=fxCtx,T=now*.001,pal=palettes[portalTheme],r=cameraRect(),center=surfacePoint(sheet,.5,.5);
+ const bounds=sheet.edges.flat(),left=Math.min(...bounds.map(p=>p.x)),right=Math.max(...bounds.map(p=>p.x)),top=Math.min(...bounds.map(p=>p.y)),bottom=Math.max(...bounds.map(p=>p.y)),pw=Math.max(1,right-left),ph=Math.max(1,bottom-top);
+ c.save();c.globalAlpha=portalAlpha;surfacePath(c,sheet);c.clip();
  c.fillStyle=pal.a;c.fillRect(left,top,pw,ph);
- if(stream&&video.readyState>=2){
-  // Keep the selfie perfectly aligned with the world outside the portal.
-  c.save();c.filter=pal.filter;drawMirror(c,video,r);c.restore();
-  c.save();c.globalCompositeOperation='screen';c.globalAlpha=portalAlpha*.13;c.translate(Math.sin(T*2.1)*3.2,Math.cos(T*2)*1.5);c.filter='grayscale(1) contrast(2) brightness(.85) sepia(1) hue-rotate('+pal.hue+'deg)';drawMirror(c,video,r);c.restore();
- }
- let g=c.createRadialGradient(center.x+Math.sin(T*.52)*pw*.23,center.y-ph*.08,1,center.x,center.y,Math.max(pw,ph)*.78);
- g.addColorStop(0,pal.b+'58');g.addColorStop(.48,pal.a+'16');g.addColorStop(1,'#01020bcc');c.fillStyle=g;c.fillRect(left,top,pw,ph);
+ if(stream&&video.readyState>=2)drawPortalVideo(c,sheet,pal,r);
+ const radius=Math.max(1,Math.max(pw,ph)*.75),g=c.createRadialGradient(center.x+Math.sin(T*.52)*pw*.12,center.y-ph*.08,0,center.x,center.y,radius);
+ g.addColorStop(0,pal.b+'51');g.addColorStop(.48,pal.a+'16');g.addColorStop(1,'#01020baa');c.fillStyle=g;c.fillRect(left,top,pw,ph);
  c.globalCompositeOperation='screen';
- for(let k=0;k<4;k++){let x=center.x+Math.sin(T*.31+k*1.8)*pw*.35,y=center.y+Math.cos(T*.29+k*1.9)*ph*.37,rad=Math.max(pw,ph)*(.34+k*.035);let f=c.createRadialGradient(x,y,0,x,y,rad);f.addColorStop(0,(k%2?pal.b:pal.c)+'2b');f.addColorStop(1,pal.a+'00');c.fillStyle=f;c.fillRect(left,top,pw,ph)}
- for(const s of fxStars){let x=left+((s.x+T*s.v)%1)*pw,y=top+s.y*ph;c.globalAlpha=portalAlpha*(.30+.55*(.5+.5*Math.sin(T*1.5+s.p)));c.fillStyle=pal.c;c.beginPath();c.arc(x,y,s.r,0,TAU);c.fill()}
- c.globalAlpha=portalAlpha*.15;c.strokeStyle=pal.c;c.lineWidth=.65;
- for(let i=0;i<8;i++){const yy=top+ph*(i/7);c.beginPath();for(let j=0;j<=16;j++){const x=left+pw*j/16,y=yy+Math.sin(j*.42+T*.75+i)*ph*.017;j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+ for(let k=0;k<3;k++){const p=surfacePoint(sheet,.5+.28*Math.sin(T*.31+k*1.8),.5+.30*Math.cos(T*.29+k*1.9)),rad=Math.max(1,Math.max(pw,ph)*.34),f=c.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);f.addColorStop(0,(k%2?pal.b:pal.c)+'2b');f.addColorStop(1,pal.a+'00');c.fillStyle=f;c.fillRect(left,top,pw,ph)}
+ for(const s of fxStars){const p=surfacePoint(sheet,(s.x+T*s.v)%1,s.y);c.globalAlpha=portalAlpha*(.24+.58*(.5+.5*Math.sin(T*1.5+s.p)));c.fillStyle=pal.c;c.beginPath();c.arc(p.x,p.y,s.r,0,TAU);c.fill()}
+ // The internal lattice bends and twists with the same membrane instead of
+ // drifting inside a flat bounding rectangle.
+ c.globalAlpha=portalAlpha*.22;c.strokeStyle=pal.c;c.lineWidth=.75;
+ for(let k=1;k<7;k++)for(const horizontal of [true,false]){c.beginPath();for(let j=0;j<=22;j++){const t=j/22,p=horizontal?surfacePoint(sheet,t,k/7):surfacePoint(sheet,k/7,t);j?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)}c.stroke()}
  c.restore();
- c.save();c.globalAlpha=portalAlpha;c.lineJoin='round';pathQuad(c,q);c.shadowColor=pal.b;c.shadowBlur=30;c.strokeStyle=pal.b+'b0';c.lineWidth=9;c.stroke();c.shadowBlur=12;c.strokeStyle=pal.c;c.lineWidth=2.0;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=.65;c.stroke();
- for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],l=vlen(vsub(b,a));if(l<1)continue;for(let j=0;j<12;j++){const t=((j/12+T*(.12+i*.018))%1),p=vadd(a,vmul(vsub(b,a),t));const jitter=Math.sin(T*4+j*13)*3;c.fillStyle=pal.c;c.globalAlpha=portalAlpha*(.28+.6*Math.sin(j*.76+T*2)**2);c.beginPath();c.arc(p.x+jitter,p.y-jitter,j%3===0?2.1:1.0,0,TAU);c.fill()}}
- c.restore();
-}
-// Selfie segmentation with fast, low-resolution, nearest-background fill.
-// The missing pixels are estimated from neighboring visible areas, not captured or stored.
-const fxInput=document.createElement('canvas'),fxInputCtx=fxInput.getContext('2d',{willReadFrequently:true});
-const segInput=document.createElement('canvas'),segCtx=segInput.getContext('2d');
-const fxLayer=document.createElement('canvas'),fxLayerCtx=fxLayer.getContext('2d');
-let silhouette=null,silhouettePromise=null,silhouetteFailed=false,maskReady=false,lastSegTime=-1e9,lastSegVideo=-1,maskPoints=[];
-async function loadSilhouette(){
- if(silhouette||silhouettePromise||silhouetteFailed)return;
- $('birdStatus').textContent='Preparando o recorte da silhueta…';
- silhouettePromise=(async()=>{const mp=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'),resolver=await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-  const opt={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',delegate:isCanvasFallback?'CPU':'GPU'},runningMode:'VIDEO',outputCategoryMask:false,outputConfidenceMasks:true};
-  try{return await mp.ImageSegmenter.createFromOptions(resolver,opt)}catch(e){if(opt.baseOptions.delegate==='CPU')throw e;opt.baseOptions.delegate='CPU';return await mp.ImageSegmenter.createFromOptions(resolver,opt)}
- })();
- try{silhouette=await silhouettePromise;$('birdStatus').textContent='Recorte da silhueta pronto · sem captura do fundo'}
- catch(e){silhouetteFailed=true;console.warn('Recorte indisponível; usando névoa dimensional.',e);$('birdStatus').textContent='Modo névoa dimensional · sem captura do fundo'}
- finally{silhouettePromise=null}
-}
-function estimateBackground(source,mask,W,H){
- const n=W*H,dilated=new Uint8Array(n),nearest=new Int32Array(n).fill(-1),queue=new Int32Array(n);let head=0,tail=0,count=0;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){let found=0;for(let dy=-2;dy<=2&&!found;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&mask[yy*W+xx]){found=1;break}}dilated[y*W+x]=found}
- for(let i=0;i<n;i++)if(!dilated[i]){nearest[i]=i;queue[tail++]=i}else count++;
- if(!tail||count<n*.003)return {data:null,mask:dilated,count};
- while(head<tail){const i=queue[head++],x=i%W,y=(i/W)|0;for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(j>=0&&nearest[j]<0){nearest[j]=nearest[i];queue[tail++]=j}}
- let result=new Uint8ClampedArray(source.length),smoothBuf=new Uint8ClampedArray(source.length);
- for(let i=0;i<n;i++){const q=nearest[i]*4,k=i*4;result[k]=source[q];result[k+1]=source[q+1];result[k+2]=source[q+2];result[k+3]=255}
- for(let pass=0;pass<5;pass++){smoothBuf.set(result);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!dilated[i])continue;const k=i*4;for(let ch=0;ch<3;ch++)smoothBuf[k+ch]=(result[k+ch]*2+result[k-4+ch]+result[k+4+ch]+result[k-W*4+ch]+result[k+W*4+ch])/6}const temp=result;result=smoothBuf;smoothBuf=temp}
- for(let i=0;i<n;i++){const k=i*4;result[k+3]=dilated[i]?255:0;if(dilated[i]){result[k]=result[k]*.90+5;result[k+1]=result[k+1]*.90+6;result[k+2]=result[k+2]*.91+9}}
- return {data:result,mask:dilated,count};
-}
-function sampleSilhouette(result){
- const cm=result.confidenceMasks?.[1]||result.confidenceMasks?.[0];if(!cm||!stream||effectMode!=='birds')return;
- const W=128,H=Math.max(64,Math.min(180,Math.round(W*video.videoHeight/video.videoWidth)));
- if(fxInput.width!==W||fxInput.height!==H){fxInput.width=W;fxInput.height=H;fxLayer.width=W;fxLayer.height=H}
- // Size may also have been reset after stopping the camera.
- if(fxLayer.width!==W||fxLayer.height!==H){fxLayer.width=W;fxLayer.height=H}
- const maskRaw=cm.getAsFloat32Array(),mask=new Uint8Array(W*H);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const sx=Math.min(cm.width-1,Math.floor((x+.5)*cm.width/W)),sy=Math.min(cm.height-1,Math.floor((y+.5)*cm.height/H));mask[y*W+x]=maskRaw[sy*cm.width+sx]>.32?1:0}
- fxInputCtx.drawImage(segInput,0,0,W,H);const input=fxInputCtx.getImageData(0,0,W,H),res=estimateBackground(input.data,mask,W,H);
- if(!res.data){fxLayerCtx.clearRect(0,0,W,H);maskReady=res.count<W*H*.003;maskPoints=[];return}
- const points=[];for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2)if(mask[y*W+x])points.push({x:1-(x+.5)/W,y:(y+.5)/H});
- maskPoints=points;fxLayerCtx.putImageData(new ImageData(res.data,W,H),0,0);maskReady=true;
-}
-function maybeSegment(now){
- if(!stream||effectMode!=='birds'||video.readyState<2||!silhouette||video.currentTime===lastSegVideo||now-lastSegTime<(birdHidden||birdTransition?125:360))return;
- lastSegTime=now;lastSegVideo=video.currentTime;
- try{const scale=256/Math.max(video.videoWidth,video.videoHeight),W=Math.max(96,Math.round(video.videoWidth*scale)),H=Math.max(96,Math.round(video.videoHeight*scale));if(segInput.width!==W||segInput.height!==H){segInput.width=W;segInput.height=H}segCtx.drawImage(video,0,0,W,H);silhouette.segmentForVideo(segInput,now,sampleSilhouette)}catch(e){silhouetteFailed=true;maskReady=false;try{silhouette.close()}catch{}silhouette=null;$('birdStatus').textContent='Modo névoa dimensional · sem captura do fundo';console.warn(e)}
-}
-function takeBirdSeeds(){
- const r=cameraRect(),count=isMobile?40:58;birdSeeds=Array.from({length:count},(_,i)=>{
-   const p=maskPoints.length?maskPoints[Math.floor(Math.random()*maskPoints.length)]:{x:.5+(Math.random()-.5)*.34,y:.38+Math.random()*.47};
-   const a=-Math.PI*.5+(Math.random()-.5)*Math.PI*1.55;
-   return {x:r.x+p.x*r.w,y:r.y+p.y*r.h,angle:a,speed:.38+Math.random()*.88,size:(i<8?22:8)+Math.random()*13,phase:Math.random()*TAU,delay:Math.random()*.27,spin:(Math.random()-.5)*1.5};
- });
-}
-function toggleBirds(now){
- if(birdTransition)return;
- birdHidden=!birdHidden;birdFrom=birdProgress;birdStart=now;birdTransition=true;takeBirdSeeds();updateEffectButtons();
- setHint(birdHidden?'Transformando em corvos…':'Os corvos estão voltando…');
- if(stream)loadSilhouette();
-}
-function drawBird(c,x,y,size,rotation,phase,alpha){
- c.save();c.translate(x,y);c.rotate(rotation);c.scale(size/30,size/30);c.globalAlpha=alpha;
- const flap=Math.sin(phase),tip=-8+flap*15,elbow=-5+flap*8;
- c.fillStyle='#080912';c.strokeStyle='#34304b';c.lineWidth=.7;
- c.beginPath();c.moveTo(-2,-5);c.bezierCurveTo(-7,-8,-10,elbow-4,-15,tip);c.quadraticCurveTo(-18,tip-1,-30,tip-4);c.lineTo(-24,tip+3);c.lineTo(-29,tip+2);c.lineTo(-20,tip+8);c.lineTo(-24,tip+9);c.quadraticCurveTo(-12,elbow+10,-3,5);c.lineTo(0,11);c.lineTo(3,5);c.quadraticCurveTo(12,elbow+10,24,tip+9);c.lineTo(20,tip+8);c.lineTo(29,tip+2);c.lineTo(24,tip+3);c.lineTo(30,tip-4);c.quadraticCurveTo(18,tip-1,15,tip);c.bezierCurveTo(10,elbow-4,7,-8,2,-5);c.lineTo(1.6,-12);c.lineTo(0,-15);c.lineTo(-1.8,-11);c.closePath();c.fill();c.stroke();
- c.restore();
-}
-function shadowRealm(c,r,a,now){
- c.save();c.globalAlpha=a;c.fillStyle='#101019';c.fillRect(r.x,r.y,r.w,r.h);const time=now*.001;
- for(let i=0;i<5;i++){let x=r.x+r.w*(.5+.28*Math.sin(i*2+time*.4)),y=r.y+r.h*(.5+.30*Math.cos(i*1.6+time*.35)),radius=Math.max(r.w,r.h)*.55;let g=c.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,'#40335699');g.addColorStop(.46,'#24203544');g.addColorStop(1,'#0a0a1300');c.fillStyle=g;c.fillRect(r.x,r.y,r.w,r.h)}
- c.restore();
-}
-function demoPerson(c,r,a){
- c.save();c.globalAlpha=a;const x=r.x+r.w*.5,y=r.y+r.h*.47,sz=Math.min(r.w,r.h);let g=c.createLinearGradient(x,y-sz*.22,x,y+sz*.40);g.addColorStop(0,'#b9cbd0');g.addColorStop(1,'#354451');c.fillStyle=g;c.beginPath();c.ellipse(x,y-sz*.16,sz*.101,sz*.13,0,0,TAU);c.fill();c.beginPath();c.moveTo(x-sz*.06,y-sz*.055);c.lineTo(x-sz*.15,y+sz*.035);c.quadraticCurveTo(x-sz*.27,y+sz*.09,x-sz*.29,y+sz*.40);c.lineTo(x+sz*.29,y+sz*.40);c.quadraticCurveTo(x+sz*.27,y+sz*.09,x+sz*.15,y+sz*.035);c.lineTo(x+sz*.06,y-sz*.055);c.closePath();c.fill();c.restore()
-}
-function renderBirds(now){
- const c=fxCtx,r=cameraRect();
- if(stream&&silhouette)maybeSegment(now);
- let progress=birdProgress,t=0;
- if(birdTransition){t=clamp((now-birdStart)/1550,0,1);progress=birdProgress=lerp(birdFrom,birdHidden?1:0,ease5(clamp(t/.79,0,1)));if(t>=1){birdTransition=false;setHint(effectHint())}}
- if(!stream)demoPerson(c,r,1-progress);
- if(progress>.001&&stream){
-  if(maskReady){c.save();c.globalAlpha=progress;c.imageSmoothingEnabled=true;drawMirror(c,fxLayer,r);c.restore()}
-  else shadowRealm(c,r,progress,now);
- }
- if(!birdTransition)return;
- const travel=birdHidden?t:1-t,burst=Math.sin(Math.PI*clamp(t,0,1));
- c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();
- for(let i=0;i<11;i++){const a=i*2.39996,rr=Math.min(r.w,r.h)*(.15+travel*.37),x=r.x+r.w*.5+Math.cos(a+travel)*rr*.8,y=r.y+r.h*.52+Math.sin(a+travel)*rr*.9,rad=Math.min(r.w,r.h)*(.10+.13*burst);
-  const g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'#080810b8');g.addColorStop(.48,'#17132370');g.addColorStop(1,'#0a0a1300');c.globalAlpha=burst*.77;c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2)
- }
- c.globalAlpha=1;
- for(const b of birdSeeds){const k=clamp((travel-b.delay)/(1-b.delay),0,1),e=ease5(k),d=Math.max(r.w,r.h)*b.speed*e,x=b.x+Math.cos(b.angle)*d+Math.sin(k*7+b.phase)*d*.09,y=b.y+Math.sin(b.angle)*d+Math.cos(k*5+b.phase)*d*.07;
-  const alpha=smooth(k*8)*smooth((1-k)*5.5)*Math.min(1,burst*2.7);if(alpha>.008)drawBird(c,x,y,b.size*(.65+e*.55),b.angle+Math.PI*.5+b.spin*e,now*.014+b.phase,alpha)
- }
- for(let i=0;i<70;i++){const b=birdSeeds[i%birdSeeds.length];if(!b)continue;let k=travel,dist=Math.min(r.w,r.h)*k*(.15+(i%11)*.027);let a=b.angle+Math.sin(i*13)*.9,x=b.x+Math.cos(a)*dist,y=b.y+Math.sin(a)*dist; c.save();c.translate(x,y);c.rotate(a+now*.001+i*.15);c.globalAlpha=burst*.72;c.fillStyle=i%3?'#15141c':'#62556f';c.beginPath();c.ellipse(0,0,2+i%4,1,0,0,TAU);c.fill();c.restore()}
+ c.save();c.globalAlpha=portalAlpha;c.lineJoin='round';surfacePath(c,sheet);c.shadowColor=pal.b;c.shadowBlur=23;c.strokeStyle=pal.b+'ad';c.lineWidth=7;c.stroke();c.shadowBlur=9;c.strokeStyle=pal.c;c.lineWidth=2.0;c.stroke();c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=.65;c.stroke();
+ for(let i=0;i<4;i++){const e=sheet.edges[i];for(let j=0;j<9;j++){const t=((j/9+T*(.12+i*.018))%1),p=bezierPoint(e,t);c.globalAlpha=portalAlpha*(.26+.64*Math.sin(j*.76+T*2)**2);c.fillStyle=pal.c;c.beginPath();c.arc(p.x,p.y,j%3===0?2:1,0,TAU);c.fill()}}
+ // Visible contact points at the real finger corners, not the virtual corners.
+ for(const i of [0,2]){const p=sheet.corners[i];c.globalAlpha=portalAlpha*.92;c.fillStyle=pal.c;c.shadowColor=pal.c;c.shadowBlur=12;c.beginPath();c.arc(p.x,p.y,3.2,0,TAU);c.fill()}
  c.restore();
 }
 function renderEffects(now,dt){
  if(effectMode==='objects'){if(fxW&&fxH){fxCtx.clearRect(0,0,w,h);fxW=fxH=0}return}
- resizeEffects();fxCtx.clearRect(0,0,w,h);
- if(effectMode==='portal')renderPortal(now,dt);else renderBirds(now);
+ resizeEffects();fxCtx.clearRect(0,0,w,h);renderPortal(now,dt);
 }
 
 let lastFrame=performance.now(),fpsTime=lastFrame,frames=0;
@@ -788,7 +764,7 @@ function animate(now){
  const follow=damp(stream?16+22*clamp(distance/.65,0,1):10,dt);
  root.position.x=lerp(root.position.x,targetX,follow);root.position.y=lerp(root.position.y,targetY,follow);
  root.rotation.x=lerp(root.rotation.x,rotX,ease);root.rotation.y=lerp(root.rotation.y,rotY+(!stream?Math.sin(now*.0007)*.28:0),ease);root.rotation.z=lerp(root.rotation.z,rotZ,ease);
- edgeMat.opacity=.16+scatter*.10;renderer.render(scene,camera);renderEffects(now,dt);
+ edgeMat.opacity=.16+scatter*.10;if(effectMode==='objects')renderer.render(scene,camera);renderEffects(now,dt);
 }
 requestAnimationFrame(animate);
 </script>

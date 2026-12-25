@@ -1,14 +1,14 @@
 # forma. — Laboratório de gestos 3D
 
-Experimento de realidade aumentada no navegador, com Three.js/WebGL e MediaPipe Hand Landmarker. As formas são geradas proceduralmente: flora, orbe, órbita e cristal. Entre 11.500 e 21.000 partículas, conforme a tela.
+Experimento de realidade aumentada no navegador, com Three.js/WebGL e MediaPipe Hand Landmarker. As formas são geradas proceduralmente: flora, orbe, órbita e cristal. Entre 5.500 e 21.000 partículas, conforme a tela e o renderizador. WebGL quando disponível ou Canvas como alternativa.
 
 ## Como usar
 
 - No modo demonstração, arraste para mover e use a roda do mouse ou uma pinça com dois dedos na tela para ampliar.
 - Pressione **Ativar câmera**, conceda a permissão e aguarde o modelo inicializar.
-- Junte polegar e indicador para segurar e mover a forma.
-- Faça duas pinças para alterar a escala e rotação.
-- Mostre uma palma aberta por cerca de meio segundo para espalhar a forma; feche o punho para reconstruir.
+- Junte polegar e indicador para mostrar a forma e mover o objeto. Solte para escondê-lo; a pinça que iniciou o movimento permanece como âncora.
+- Faça uma segunda pinça para ajustar escala e rotação sem mover o objeto da primeira mão.
+- Abra e feche a mão livre para trocar entre Flora, Orbe, Órbita e Cristal. Com uma só mão, faça a troca e volte a fazer pinça para ver o novo objeto. As transições duram 280 ms. Os botões de desintegração e reconstrução continuam disponíveis.
 - Também é possível usar os controles visuais para mudar de objeto, paleta, brilho e tamanho.
 
 A câmera só é ligada mediante ação explícita e permissão do navegador. A aplicação não grava, armazena nem transmite as imagens; as dependências e o modelo de visão são baixados pela internet e a inferência acontece localmente.

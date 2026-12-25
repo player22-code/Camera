@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0d13"/>
 <title>Forma — Laboratório de gestos</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0e14;--panel:#11161f;--line:#252d38;--muted:#8995a4;--text:#edf2f6;--cyan:#9effdc;--accent:#b1ffdc;--orange:#ffb795;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;transition:background .2s,border-color .2s,transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1600px;margin:auto;padding:20px 28px 18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:41px;height:41px;display:grid;place-items:center;border:1px solid #3b5b54;background:#1b302b;color:#abffe0;border-radius:12px}.mark svg{width:25px;height:25px}.brand h1{font-size:20px;letter-spacing:-.07em;margin:0;line-height:1}.brand small{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.03em}.header-actions{display:flex;align-items:center;gap:14px}.privacy{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.privacy svg{width:15px;height:15px;stroke:var(--cyan)}.primary{border:0;border-radius:8px;background:var(--accent);color:#09271f;padding:12px 16px;font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}.primary:hover{background:#dcffed}.primary svg,.action svg{width:17px;height:17px}.main{max-width:1600px;margin:auto;padding:22px 28px;display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px}.stagewrap{min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.stage-top h2{margin:0;font-size:13px;font-weight:650}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.led{height:7px;width:7px;background:#738091;border-radius:50%}.live .led{background:#a4ffd7;box-shadow:0 0 12px #9effd0}.stage{position:relative;min-height:410px;height:min(67vh,800px);overflow:hidden;isolation:isolate;border:1px solid #293a3c;border-radius:12px;background:radial-gradient(ellipse at 52% 47%,#263d40 0%,#121e25 37%,#0b1119 68%,#070a0f 100%);touch-action:none}.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#abbcc908 1px,transparent 1px),linear-gradient(90deg,#abbcc908 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);z-index:0}.stage.camera-on::before{display:none}.preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .35s;z-index:0}.camera-on .preview{opacity:1}.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#050a13a8 100%);pointer-events:none;z-index:1}.canvas3d,#tracking{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#tracking{z-index:3}.stage-ui{position:absolute;inset:0;pointer-events:none;z-index:4}.tag{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:7px;padding:8px 10px;background:#0a131ccc;border:1px solid #54706c80;border-radius:6px;color:#d8f4eb;font-size:10px;font-weight:700;letter-spacing:.08em}.tag i{width:7px;height:7px;background:#9effdc;border-radius:50%;box-shadow:0 0 10px #9effdc}.metrics{position:absolute;top:15px;right:15px;text-align:right;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:#c8e1de;background:#08121b93;padding:7px 9px;border-radius:5px}.hint{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#0b141de8;border:1px solid #405251;color:#d0e4df;padding:10px 13px;border-radius:7px;font-size:12px;text-align:center;max-width:94%;width:max-content}.hint svg{width:16px;height:16px;flex-shrink:0;stroke:var(--cyan)}.stage-caption{position:absolute;left:15px;bottom:18px;font-size:10px;letter-spacing:.11em;color:#b2cec6;text-transform:uppercase}.corner{width:19px;height:19px;border:solid #b1ffdc70;position:absolute}.tl{top:63px;left:15px;border-width:1px 0 0 1px}.tr{top:63px;right:15px;border-width:1px 1px 0 0}.bl{bottom:55px;left:15px;border-width:0 0 1px 1px}.br{bottom:55px;right:15px;border-width:0 1px 1px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#151b24;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:600}.action:hover,.tile:hover,.swatch:hover{border-color:#6aab9b;background:#20322f}.action.active{background:#234338;border-color:#6cbe9f;color:var(--cyan)}.action svg{stroke:#b8cacb}.action.active svg{stroke:var(--cyan)}.toolbar small{color:var(--muted);font-size:11px}.side{display:flex;flex-direction:column;gap:12px}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:11px}.card h2{margin:0 0 13px;font-size:13px;font-weight:700;letter-spacing:.01em}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1px solid #2b3641;background:#171e28;border-radius:8px;color:#c2cbd7;font-size:11px}.tile svg{width:29px;height:29px;stroke:currentColor}.tile.selected{border-color:#76c8ab;background:linear-gradient(145deg,#233d34,#192c29);color:var(--cyan)}.labelrow{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.labelrow output{color:#d5e7e1;font-variant-numeric:tabular-nums}.range{width:100%;margin:8px 0 0;height:4px;accent-color:#a7ffdb;cursor:pointer}.swatches{display:flex;gap:8px;margin-top:8px}.swatch{width:28px;height:28px;border:1px solid #56636c;border-radius:50%;padding:3px;background:none}.swatch span{display:block;width:100%;height:100%;border-radius:50%}.swatch.selected{border:2px solid #d4fff1}.gestures{display:grid;gap:13px}.gesture{display:flex;gap:10px;align-items:center}.gicon{flex:0 0 36px;height:36px;display:grid;place-items:center;border:1px solid #344344;border-radius:8px;background:#172726;color:#b9efde}.gicon svg{width:23px;height:23px;stroke:currentColor}.gesture b{display:block;font-size:12px;margin-bottom:3px}.gesture p{font-size:11px;color:var(--muted);margin:0;line-height:1.35}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0;padding:0 4px}.notice strong{color:#bdccc9}.banner{margin:10px 0 0;border:1px solid #725648;background:#372923;color:#ffd1b4;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:8px}.banner[hidden]{display:none}.muted{font-size:12px;color:var(--muted)}.main.fullscreen{grid-template-columns:1fr}.stage:fullscreen{height:100%;width:100%;border-radius:0}.stage:fullscreen .stage-caption{display:none}.stage:fullscreen .hint{bottom:24px}.fallback{display:none;position:absolute;inset:0;z-index:4;place-items:center;text-align:center;padding:32px;color:#ddd}.no-webgl .fallback{display:grid}.no-webgl .stage-ui{display:none}@media(max-width:850px){.main{grid-template-columns:1fr;padding:15px 16px;gap:12px}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.notice{grid-column:1/-1}.stage{height:min(59vh,660px);min-height:350px}header{padding:16px}.privacy{display:none}.stage-caption{display:none}}@media(max-width:520px){.side{display:flex}.card{padding:14px}.main{padding:12px}.stage{height:58vh;min-height:330px;max-height:530px}.brand small{font-size:10px}.header-actions{gap:4px}.primary{padding:11px;font-size:12px}.toolbar{justify-content:start;flex-wrap:wrap}.toolbar small{display:none}.action{padding:9px 10px;font-size:11px}.tag{font-size:9px;top:10px;left:10px}.metrics{top:10px;right:10px;font-size:10px}.hint{font-size:11px;bottom:12px;padding:9px}.tile{height:62px}.tiles{grid-template-columns:repeat(4,1fr)}.tile svg{width:25px;height:25px}.gestures{gap:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#11161f;--line:#252d38;--muted:#8995a4;--text:#edf2f6;--cyan:#9effdc;--accent:#b1ffdc;--orange:#ffb795;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;transition:background .2s,border-color .2s,transform .2s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1600px;margin:auto;padding:20px 28px 18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:41px;height:41px;display:grid;place-items:center;border:1px solid #3b5b54;background:#1b302b;color:#abffe0;border-radius:12px}.mark svg{width:25px;height:25px}.brand h1{font-size:20px;letter-spacing:-.07em;margin:0;line-height:1}.brand small{display:block;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.03em}.header-actions{display:flex;align-items:center;gap:14px}.privacy{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.privacy svg{width:15px;height:15px;stroke:var(--cyan)}.primary{border:0;border-radius:8px;background:var(--accent);color:#09271f;padding:12px 16px;font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}.primary:hover{background:#dcffed}.primary svg,.action svg{width:17px;height:17px}.main{max-width:1600px;margin:auto;padding:22px 28px;display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px}.stagewrap{min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.stage-top h2{margin:0;font-size:13px;font-weight:650}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.led{height:7px;width:7px;background:#738091;border-radius:50%}.live .led{background:#a4ffd7;box-shadow:0 0 12px #9effd0}.stage{position:relative;min-height:410px;height:min(67vh,800px);overflow:hidden;isolation:isolate;border:1px solid #293a3c;border-radius:12px;background:radial-gradient(ellipse at 52% 47%,#263d40 0%,#121e25 37%,#0b1119 68%,#070a0f 100%);touch-action:none}.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#abbcc908 1px,transparent 1px),linear-gradient(90deg,#abbcc908 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 20%,transparent 85%);z-index:0}.stage.camera-on::before{display:none}.preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);opacity:0;transition:opacity .35s;z-index:0}.camera-on .preview{opacity:1}.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#050a13a8 100%);pointer-events:none;z-index:1}.canvas3d,#tracking{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#tracking{z-index:3}.stage-ui{position:absolute;inset:0;pointer-events:none;z-index:4}.tag{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:7px;padding:8px 10px;background:#0a131ccc;border:1px solid #54706c80;border-radius:6px;color:#d8f4eb;font-size:10px;font-weight:700;letter-spacing:.08em}.tag i{width:7px;height:7px;background:#9effdc;border-radius:50%;box-shadow:0 0 10px #9effdc}.metrics{position:absolute;top:15px;right:15px;text-align:right;font-family:ui-monospace,monospace;font-size:11px;line-height:1.7;color:#c8e1de;background:#08121b93;padding:7px 9px;border-radius:5px}.hint{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#0b141de8;border:1px solid #405251;color:#d0e4df;padding:10px 13px;border-radius:7px;font-size:12px;text-align:center;max-width:94%;width:max-content}.hint svg{width:16px;height:16px;flex-shrink:0;stroke:var(--cyan)}.stage-caption{position:absolute;left:15px;bottom:18px;font-size:10px;letter-spacing:.11em;color:#b2cec6;text-transform:uppercase}.corner{width:19px;height:19px;border:solid #b1ffdc70;position:absolute}.tl{top:63px;left:15px;border-width:1px 0 0 1px}.tr{top:63px;right:15px;border-width:1px 1px 0 0}.bl{bottom:55px;left:15px;border-width:0 0 1px 1px}.br{bottom:55px;right:15px;border-width:0 1px 1px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#151b24;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:600}.action:hover,.tile:hover,.swatch:hover{border-color:#6aab9b;background:#20322f}.action.active{background:#234338;border-color:#6cbe9f;color:var(--cyan)}.action svg{stroke:#b8cacb}.action.active svg{stroke:var(--cyan)}.toolbar small{color:var(--muted);font-size:11px}.side{display:flex;flex-direction:column;gap:12px}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:11px}.card h2{margin:0 0 13px;font-size:13px;font-weight:700;letter-spacing:.01em}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{height:72px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1px solid #2b3641;background:#171e28;border-radius:8px;color:#c2cbd7;font-size:11px}.tile svg{width:29px;height:29px;stroke:currentColor}.tile.selected{border-color:#76c8ab;background:linear-gradient(145deg,#233d34,#192c29);color:var(--cyan)}.labelrow{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.labelrow output{color:#d5e7e1;font-variant-numeric:tabular-nums}.range{width:100%;margin:8px 0 0;height:4px;accent-color:#a7ffdb;cursor:pointer}.swatches{display:flex;gap:8px;margin-top:8px}.swatch{width:28px;height:28px;border:1px solid #56636c;border-radius:50%;padding:3px;background:none}.swatch span{display:block;width:100%;height:100%;border-radius:50%}.swatch.selected{border:2px solid #d4fff1}.gestures{display:grid;gap:13px}.gesture{display:flex;gap:10px;align-items:center}.gicon{flex:0 0 36px;height:36px;display:grid;place-items:center;border:1px solid #344344;border-radius:8px;background:#172726;color:#b9efde}.gicon svg{width:23px;height:23px;stroke:currentColor}.gesture b{display:block;font-size:12px;margin-bottom:3px}.gesture p{font-size:11px;color:var(--muted);margin:0;line-height:1.35}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0;padding:0 4px}.notice strong{color:#bdccc9}.banner{margin:10px 0 0;border:1px solid #725648;background:#372923;color:#ffd1b4;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:8px}.banner[hidden]{display:none}.muted{font-size:12px;color:var(--muted)}.main.fullscreen{grid-template-columns:1fr}.stage:fullscreen{height:100%;width:100%;border-radius:0}.stage:fullscreen .stage-caption{display:none}.stage:fullscreen .hint{bottom:24px}.fallback{display:none;position:absolute;inset:0;z-index:4;place-items:center;text-align:center;padding:32px;color:#ddd}.no-webgl .fallback{display:grid}.no-webgl .stage-ui{display:none}@media(max-width:850px){.main{grid-template-columns:1fr;padding:15px 16px;gap:12px}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.notice{grid-column:1/-1}.stage{height:min(59vh,660px);min-height:350px}header{padding:16px}.privacy{display:none}.stage-caption{display:none}}@media(max-width:520px){.side{display:flex}.card{padding:14px}.main{padding:12px}.stage{height:58vh;min-height:330px;max-height:530px}.brand small{font-size:10px}.header-actions{gap:4px}.primary{padding:11px;font-size:12px}.toolbar{justify-content:start;flex-wrap:wrap}.toolbar small{display:none}.action{padding:9px 10px;font-size:11px}.tag{font-size:9px;top:10px;left:10px}.metrics{top:10px;right:10px;font-size:10px}.hint{font-size:11px;bottom:12px;padding:9px}.tile{height:62px}.tiles{grid-template-columns:repeat(4,1fr)}.tile svg{width:25px;height:25px}.gestures{gap:12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -51,10 +51,10 @@
 <div class="labelrow"><label for="frame">Contorno holográfico</label><input id="frame" type="checkbox" checked/></div>
 </section>
 <section class="card"><h2>Como usar as mãos</h2><div class="gestures">
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-pinch"/></svg></div><div><b>Pinça</b><p>Junte polegar e indicador para pegar e mover.</p></div></div>
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-scale"/></svg></div><div><b>Duas pinças</b><p>Afaste as mãos para ampliar; gire para rotacionar.</p></div></div>
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Palma aberta</b><p>Mostre a palma por meio segundo para espalhar partículas.</p></div></div>
-<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Punho fechado</b><p>Feche a mão para reconstruir a forma.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-pinch"/></svg></div><div><b>Pinça</b><p>Junte polegar e indicador. O objeto aparece e fica preso nessa mão.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-scale"/></svg></div><div><b>Duas pinças</b><p>A segunda mão ajusta o tamanho e a rotação sem puxar o objeto.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-hand"/></svg></div><div><b>Abra a mão livre</b><p>Abra a palma para preparar a próxima forma.</p></div></div>
+<div class="gesture"><div class="gicon"><svg fill="none" stroke-width="1.4"><use href="#i-fist"/></svg></div><div><b>Feche a mão livre</b><p>Feche o punho para trocar de objeto instantaneamente.</p></div></div>
 </div></section>
 <p class="notice"><strong>Privacidade:</strong> a câmera só abre com sua autorização. Os frames são processados no dispositivo e não são gravados nem enviados a um servidor.</p>
 </aside>
@@ -77,8 +77,9 @@ class CanvasParticleRenderer {
   if(!this.image)return;
   root.updateMatrixWorld(true);
   const m=root.matrixWorld.elements,W=this.width,H=this.height,px=W/(cam.right-cam.left),py=H/(cam.top-cam.bottom),data=this.image.data;
+  if(!root.visible){this.ctx.clearRect(0,0,W,H);return;}
   const pos=geometry.attributes.position.array,col=geometry.attributes.color.array,ns=geometry.attributes.aNoise.array,sz=geometry.attributes.aSize.array;
-  const time=uniforms.time.value,S=uniforms.scatter.value,brightness=uniforms.glow.value,pointScale=uniforms.pointSize.value;
+  const time=uniforms.time.value,S=uniforms.scatter.value,brightness=uniforms.glow.value,pointScale=uniforms.pointSize.value,drifting=S>.003;
   data.fill(0);
   function dot(x,y,red,green,blue,alpha){
    if(x<0||y<0||x>=W||y>=H)return;const k=(y*W+x)*4;
@@ -87,14 +88,12 @@ class CanvasParticleRenderer {
   }
   function project(x,y,z){return [(m[0]*x+m[4]*y+m[8]*z+m[12])*px+W/2,H/2-(m[1]*x+m[5]*y+m[9]*z+m[13])*py,(m[2]*x+m[6]*y+m[10]*z+m[14])]}
   for(let i=0;i<N;i++){
-   const k=i*3,dx=ns[k],dy=ns[k+1],dz=ns[k+2],wave=0.8+0.2*Math.sin(time*.85+dx*3.2+dy*1.5);
-   const x=pos[k]+dx*S*wave+Math.sin(time*.8+dy*4)*S*.18;
-   const y=pos[k+1]+dy*S*wave+Math.cos(time*.65+dz*3)*S*.18;
-   const z=pos[k+2]+dz*S*wave+Math.sin(time*.7+dx*4)*S*.18;
+   const k=i*3,dx=ns[k],dy=ns[k+1],dz=ns[k+2];let x=pos[k],y=pos[k+1],z=pos[k+2];
+   if(drifting){const wave=.8+.2*Math.sin(time*.85+dx*3.2+dy*1.5);x+=dx*S*wave+Math.sin(time*.8+dy*4)*S*.18;y+=dy*S*wave+Math.cos(time*.65+dz*3)*S*.18;z+=dz*S*wave+Math.sin(time*.7+dx*4)*S*.18;}
    const X=Math.round((m[0]*x+m[4]*y+m[8]*z+m[12])*px+W/2),Y=Math.round(H/2-(m[1]*x+m[5]*y+m[9]*z+m[13])*py);
    if(X<0||Y<0||X>=W||Y>=H)continue;
    const flicker=.9+.1*Math.sin(time*1.2+dx*5);
-   const R=Math.min(255,(Math.pow(Math.max(0,col[k]),.46)*.88+.12)*255*brightness*flicker),G=Math.min(255,(Math.pow(Math.max(0,col[k+1]),.46)*.88+.12)*255*brightness*flicker),B=Math.min(255,(Math.pow(Math.max(0,col[k+2]),.46)*.88+.12)*255*brightness*flicker);
+   const R=Math.min(255,softwareColors[k]*brightness*flicker),G=Math.min(255,softwareColors[k+1]*brightness*flicker),B=Math.min(255,softwareColors[k+2]*brightness*flicker);
    const a=.83,rad=sz[i]*pointScale*(1+S*.28);
    dot(X,Y,R,G,B,a);if(rad>1.5){dot(X-1,Y,R,G,B,.34);dot(X+1,Y,R,G,B,.34);dot(X,Y-1,R,G,B,.34);dot(X,Y+1,R,G,B,.34)}
    if(rad>3){dot(X-1,Y-1,R,G,B,.16);dot(X+1,Y+1,R,G,B,.16);dot(X+1,Y-1,R,G,B,.16);dot(X-1,Y+1,R,G,B,.16)}
@@ -117,7 +116,7 @@ const isMobile=matchMedia('(max-width:700px)').matches;
 const N=isCanvasFallback?(isMobile?5500:8500):(isMobile?11500:21000);
 $('particleCount').textContent=N.toLocaleString('pt-BR');
 const positions=new Float32Array(N*3),colors=new Float32Array(N*3),noise=new Float32Array(N*3),size=new Float32Array(N);
-const baseColors=new Float32Array(N*3),fromPositions=new Float32Array(N*3),destination=new Float32Array(N*3);
+const baseColors=new Float32Array(N*3),softwareColors=new Uint8Array(N*3),fromPositions=new Float32Array(N*3),destination=new Float32Array(N*3);
 const rnd=()=>Math.random(), TAU=2*Math.PI, lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=(x)=>x*x*(3-2*x);
 const randomUnit=()=>{let a=rnd()*TAU,z=rnd()*2-1,r=Math.sqrt(1-z*z);return [r*Math.cos(a),r*Math.sin(a),z]};
@@ -213,6 +212,7 @@ function sample(shape){
  return [[x,y,z],mixColor(0x657cfa,0xe9c6ff,(Math.floor(a*3/Math.PI)%3)*.22+rnd()*.36)];
 }
 let shape='flower',palette=0,morphT=1,morphStart=0;
+const shapeOrder=['flower','orb','ring','crystal'], shapeCache=new Map(), MORPH_MS=280;
 function paint(){
  const pal=[[0,0],[0x167cd2,0xb5fff1],[0xe74f59,0xffe49a],[0x5446dc,0xf2bdff]][palette];
  for(let i=0;i<N;i++){
@@ -220,11 +220,15 @@ function paint(){
    let l=(baseColors[k]*.3+baseColors[k+1]*.5+baseColors[k+2]*.2);
    let c=mixColor(pal[0],pal[1],clamp(l*.9+rnd()*.25,0,1));colors.set(c,k);
   }
- }geometry.attributes.color.needsUpdate=true;
+ }if(isCanvasFallback)for(let i=0;i<colors.length;i++)softwareColors[i]=clamp((Math.pow(Math.max(0,colors[i]),.46)*.88+.12)*255,0,255);geometry.attributes.color.needsUpdate=true;
+}
+function getShapeData(next){
+ if(!shapeCache.has(next)){const p=new Float32Array(N*3),c=new Float32Array(N*3);for(let i=0;i<N;i++){const [pos,col]=sample(next);p.set(pos,i*3);c.set(col,i*3)}shapeCache.set(next,{p,c})}
+ return shapeCache.get(next);
 }
 function setShape(next,initial=false){
  shape=next;fromPositions.set(positions);
- for(let i=0;i<N;i++){let [p,c]=sample(next);destination.set(p,i*3);baseColors.set(c,i*3)}
+ const nextData=getShapeData(next);destination.set(nextData.p);baseColors.set(nextData.c);
  paint();
  morphStart=performance.now();morphT=initial?1:0;
  if(initial){positions.set(destination);geometry.attributes.position.needsUpdate=true}
@@ -232,6 +236,11 @@ function setShape(next,initial=false){
  document.querySelectorAll('.tile').forEach(n=>{let yes=n.dataset.shape===next;n.classList.toggle('selected',yes);n.setAttribute('aria-pressed',yes)});
 }
 setShape('flower',true);
+// Warm the other shapes in idle time so the gesture never has to regenerate geometry.
+let warmIndex=1;function warmShapes(){if(warmIndex<shapeOrder.length){getShapeData(shapeOrder[warmIndex++]);scheduleWarm()}}
+function scheduleWarm(){if('requestIdleCallback' in window)window.requestIdleCallback(warmShapes,{timeout:850});else setTimeout(warmShapes,130)}
+scheduleWarm();
+function nextShape(){const next=shapeOrder[(shapeOrder.indexOf(shape)+1)%shapeOrder.length];setShape(next);setScatter(false);return shapeNames[next]}
 let targetScale=1,displayScale=1,scatterTarget=0,scatter=0,rotX=.04,rotY=.08,rotZ=0,targetX=0,targetY=0;
 let w=1,h=1,aspect=1,worldH=8.6,worldW=8.6;
 function resize(){
@@ -262,7 +271,22 @@ stage.addEventListener('pointermove',e=>{if(!pointerMap.has(e.pointerId)||stream
 function release(e){pointerMap.delete(e.pointerId);dragBase=null}
 stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('lostpointercapture',release);
 stage.addEventListener('wheel',e=>{e.preventDefault();setScale(targetScale*Math.exp(-e.deltaY*.001))},{passive:false});
-let stream=null,handLandmarker=null,loading=false,lastVideoTime=-1,lastDetect=0,lastResults=[],primaryPrev=null,gestureTimer=0,lastGesture='',twoBase=null,gestureStatus='',loadingPromise=null,activeRequest=0;
+let stream=null,handLandmarker=null,loading=false,lastVideoTime=-1,lastDetect=0,loadingPromise=null,activeRequest=0;
+let tracks=[],ownerId=null,trackCounter=0,twoBase=null,lastCycleAt=-1e9,cycleHint='',cycleHintUntil=0;
+let frameCallback=null,trackingByVideo=false;
+const TRACK_GRACE_MS=130,TRACK_KEEP_MS=600,POSE_MS=65;
+function clearHandTracking(){tracks=[];ownerId=null;twoBase=null;lastCycleAt=-1e9;cycleHint='';cycleHintUntil=0;lastVideoTime=-1;lastDetect=0;ctx.clearRect(0,0,w,h)}
+function cancelTracking(){
+ if(frameCallback!==null&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(frameCallback);
+ frameCallback=null;trackingByVideo=false;
+}
+function startTracking(){
+ cancelTracking();lastVideoTime=-1;lastDetect=0;
+ if(typeof video.requestVideoFrameCallback==='function'){trackingByVideo=true;
+  const onFrame=(now)=>{if(!stream||!handLandmarker){frameCallback=null;trackingByVideo=false;return}detectHands(now);if(stream&&trackingByVideo)frameCallback=video.requestVideoFrameCallback(onFrame)};
+  frameCallback=video.requestVideoFrameCallback(onFrame);
+ }
+}
 function showError(message){$('banner').hidden=false;$('banner').textContent=message}
 function setStatus(text,live=false){$('statusText').textContent=text;$('status').classList.toggle('live',live)}
 function setHint(text){if($('hint').textContent!==text)$('hint').textContent=text}
@@ -278,22 +302,22 @@ async function loadHandModel(){
  try{handLandmarker=await loadingPromise;return handLandmarker}catch(e){loadingPromise=null;throw e}
 }
 function stopCamera(){
- activeRequest++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('camera-on');$('cameraButton').querySelector('span').textContent='Ativar câmera';$('cameraButton').disabled=false;loading=false;
- $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');setHint('Arraste o objeto ou ative a câmera');lastResults=[];lastVideoTime=-1;primaryPrev=null;gestureTimer=0;lastGesture='';twoBase=null;ctx.clearRect(0,0,w,h);pointerMap.clear();dragBase=null;
+ activeRequest++;cancelTracking();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('camera-on');$('cameraButton').querySelector('span').textContent='Ativar câmera';$('cameraButton').disabled=false;loading=false;
+ $('modeLabel').textContent='DEMONSTRAÇÃO';$('handsCount').textContent='Câmera desligada';setStatus('Modo demonstração');setHint('Arraste o objeto ou ative a câmera');clearHandTracking();root.visible=true;targetX=targetY=0;pointerMap.clear();dragBase=null;
 }
 async function startCamera(){
  if(stream){stopCamera();return}if(loading)return;
  if(!navigator.mediaDevices?.getUserMedia){showError('O acesso à câmera exige HTTPS (ou localhost) e um navegador compatível.');return}
  loading=true;const req=++activeRequest;$('banner').hidden=true;$('cameraButton').disabled=true;$('cameraButton').querySelector('span').textContent='Abrindo…';setStatus('Aguardando autorização');setHint('Autorize a câmera no navegador');
  try{
-  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}},audio:false});
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:isMobile?720:1280},height:{ideal:isMobile?1280:720},frameRate:{ideal:30,max:30}},audio:false});
   if(req!==activeRequest){s.getTracks().forEach(t=>t.stop());return}
-  stream=s;video.srcObject=s;await video.play();if(req!==activeRequest)return;
+  stream=s;clearHandTracking();root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
   stage.classList.add('camera-on');$('modeLabel').textContent='CÂMERA ATIVA';$('handsCount').textContent='Carregando IA';setStatus('Preparando rastreamento',true);setHint('Carregando reconhecimento de mãos…');
   // Allow stopping the camera while the model downloads.
   $('cameraButton').disabled=false;$('cameraButton').querySelector('span').textContent='Desativar câmera';loading=false;
   await loadHandModel();if(req!==activeRequest)return;
-  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint('Mostre as mãos para a câmera');
+  setStatus('Rastreamento ativo',true);$('handsCount').textContent='0 mãos';setHint('Faça uma pinça para mostrar o objeto');startTracking();
   s.getVideoTracks().forEach(t=>t.onended=()=>{if(stream===s)stopCamera()});
  }catch(err){
   if(req!==activeRequest)return;console.warn(err);stopCamera();
@@ -305,66 +329,153 @@ $('cameraButton').onclick=startCamera;
 window.addEventListener('pagehide',()=>{if(stream)stopCamera()});
 const connections=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 function screenPoint(p){
- const vw=video.videoWidth||w,vh=video.videoHeight||h,s=Math.max(w/vw,h/vh),sw=vw*s,sh=vh*s;
+ const vw=video.videoWidth||w,vh=video.videoHeight||h,s=Math.min(w/vw,h/vh),sw=vw*s,sh=vh*s;
  return {x:(1-p.x)*sw+(w-sw)/2,y:p.y*sh+(h-sh)/2};
 }
 function dist(a,b){let vr=(video.videoWidth||1)/(video.videoHeight||1);return Math.hypot((a.x-b.x)*vr,a.y-b.y,(a.z-b.z)*vr*.5)}
 function angle(a,b,c){const vr=(video.videoWidth||1)/(video.videoHeight||1);
  const u=[(a.x-b.x)*vr,a.y-b.y,(a.z-b.z)*vr],v=[(c.x-b.x)*vr,c.y-b.y,(c.z-b.z)*vr];return Math.acos(clamp((u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(...u)*Math.hypot(...v)+1e-7),-1,1));
 }
-function decode(l){
- const palm=Math.max(.001,dist(l[0],l[9]));const pinchRatio=dist(l[4],l[8])/palm;
- let extended=0;for(const [m,p,t] of [[5,6,8],[9,10,12],[13,14,16],[17,18,20]])if(angle(l[m],l[p],l[t])>2.2&&dist(l[0],l[t])>dist(l[0],l[p])*1.11)extended++;
- let pinch=pinchRatio<.36;
+function metricDist(a,b,world=false){return world?Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z):dist(a,b)}
+function jointAngle(a,b,c,world=false){
+ if(!world)return angle(a,b,c);
+ const u=[a.x-b.x,a.y-b.y,a.z-b.z],v=[c.x-b.x,c.y-b.y,c.z-b.z];
+ return Math.acos(clamp((u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(...u)*Math.hypot(...v)+1e-8),-1,1));
+}
+function decode(l,world,classification){
+ const validWorld=world?.length===21;
+ const q=validWorld?world:l,md=(a,b)=>metricDist(a,b,validWorld);
+ const palm=Math.max(.0001,md(q[0],q[9]),md(q[5],q[17])*.94);
+ const screenPalm=Math.max(.0001,dist(l[0],l[9]),dist(l[5],l[17])*.94);
+ const modelRatio=md(q[4],q[8])/palm,screenRatio=dist(l[4],l[8])/screenPalm;
+ const pinchRatio=validWorld?modelRatio*.58+screenRatio*.42:screenRatio;
+ let extended=0,folded=0,indexFolded=false;
+ for(const [m,p,d,t] of [[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]]){
+  const pip=jointAngle(q[m],q[p],q[d],validWorld),dip=jointAngle(q[p],q[d],q[t],validWorld);
+  const reach=md(q[0],q[t])-md(q[0],q[p]);
+  if(pip>2.15&&dip>2.0&&reach>palm*.04)extended++;
+  const closed=(pip<1.98||dip<1.88||reach<palm*.035)&&md(q[m],q[t])<palm*.94;
+  if(closed){folded++;if(m===5)indexFolded=true}
+ }
+ const open=extended>=3&&folded<=1&&pinchRatio>.52;
+ const fist=extended<=1&&folded>=3&&indexFolded&&md(q[0],q[8])<md(q[0],q[6])+palm*.10;
  const palmPoint=screenPoint(l[9]),p1=screenPoint(l[4]),p2=screenPoint(l[8]),wrist=screenPoint(l[0]);
  const pt={x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2};
- return {l,pinch,extended,pinchRatio,open:extended===4&&pinchRatio>.65,fist:extended===0&&pinchRatio>.40,pt,palm:palmPoint,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+ const label=classification?.score>.62?(classification.categoryName||classification.displayName||''):'';
+ return {l,extended,folded,pinchRatio,open,fist,pt,palm:palmPoint,wrist,wristRaw:{x:l[0].x,y:l[0].y},label,tilt:Math.atan2(palmPoint.x-wrist.x,wrist.y-palmPoint.y)};
+}
+// Match both detections together, not by array order or left-to-right position.
+// A hand that crosses the screen keeps its identity and retains ownership.
+function assignTracks(detections,t){
+ const old=tracks.filter(s=>t-s.lastSeen<TRACK_KEEP_MS);let bestScore=Infinity,best=[];
+ function search(i,used,picked,cost){
+  if(i===detections.length){if(cost<bestScore){bestScore=cost;best=picked.slice()}return}
+  const h=detections[i];search(i+1,used,[...picked,null],cost+.38);
+  for(const s of old){if(used.has(s.id))continue;
+   const elapsed=Math.min(115,t-s.lastSeen),pred={x:s.raw.x+s.vx*elapsed,y:s.raw.y+s.vy*elapsed};
+   const distance=Math.hypot(h.wristRaw.x-pred.x,h.wristRaw.y-pred.y);
+   if(distance>.50)continue;
+   const labels=h.label&&s.label,penalty=labels?(h.label===s.label?-.055:.22):0;
+   used.add(s.id);search(i+1,used,[...picked,s],cost+distance+penalty);used.delete(s.id);
+  }
+ }
+ search(0,new Set(),[],0);
+ const seen=[];
+ for(let i=0;i<detections.length;i++){
+  const hand=detections[i];let st=best[i],fresh=!st;
+  if(fresh){st={id:++trackCounter,raw:hand.wristRaw,vx:0,vy:0,label:hand.label,pt:{...hand.pt},lastSeen:t,pinch:false,pinchSince:t,poseCandidate:'',poseSince:t,stablePose:'',armed:false,armedAt:-1e9,hand:null};old.push(st)}
+  const elapsed=Math.max(8,t-st.lastSeen);
+  const dx=hand.pt.x-st.pt.x,dy=hand.pt.y-st.pt.y;
+  // Stationary fingers get extra stabilization; fast motion follows nearly immediately.
+  const distance=Math.hypot(dx,dy),a=fresh?1:clamp(1-Math.exp(-elapsed*(distance>20?.065:.030)),.42,.94);
+  st.pt.x+=dx*a;st.pt.y+=dy*a;
+  st.vx=lerp(st.vx,clamp((hand.wristRaw.x-st.raw.x)/elapsed,-.006,.006),.5);
+  st.vy=lerp(st.vy,clamp((hand.wristRaw.y-st.raw.y)/elapsed,-.006,.006),.5);
+  st.raw=hand.wristRaw;st.label=hand.label||st.label;st.lastSeen=t;
+  let pinch=st.pinch?hand.pinchRatio<.49:hand.pinchRatio<.33;
+  // Full fist and open palm are not pinches, even if a curled thumb touches the index.
+  if(hand.fist||hand.open)pinch=false;
+  if(pinch&&!st.pinch)st.pinchSince=t;
+  st.pinch=pinch;st.hand=hand;seen.push(st);
+ }
+ tracks=old.filter(st=>t-st.lastSeen<TRACK_KEEP_MS);
+ return seen;
 }
 function drawHands(hands){
  ctx.clearRect(0,0,w,h);if(!$('skeleton').checked)return;
- for(const hand of hands){const p=hand.l.map(screenPoint);ctx.strokeStyle='rgba(167,255,218,.72)';ctx.lineWidth=1.6;ctx.beginPath();for(const [a,b] of connections){ctx.moveTo(p[a].x,p[a].y);ctx.lineTo(p[b].x,p[b].y)}ctx.stroke();
- for(let i=0;i<p.length;i++){ctx.beginPath();ctx.fillStyle=(i===4||i===8)?'#f5fff9':'rgba(140,255,209,.83)';ctx.arc(p[i].x,p[i].y,i===4||i===8?3.5:2.3,0,TAU);ctx.fill()}
- if(hand.pinch){ctx.beginPath();ctx.arc(hand.pt.x,hand.pt.y,14,0,TAU);ctx.lineWidth=2;ctx.strokeStyle='#e5fff2';ctx.stroke()}
+ for(const st of hands){const hand=st.hand,p=hand.l.map(screenPoint),isOwner=st.id===ownerId&&st.pinch;
+  ctx.strokeStyle=isOwner?'rgba(167,255,218,.86)':'rgba(167,255,218,.40)';ctx.lineWidth=isOwner?1.9:1.25;ctx.beginPath();for(const [a,b] of connections){ctx.moveTo(p[a].x,p[a].y);ctx.lineTo(p[b].x,p[b].y)}ctx.stroke();
+  for(let i=0;i<p.length;i++){ctx.beginPath();ctx.fillStyle=isOwner&&(i===4||i===8)?'#f5fff9':'rgba(140,255,209,.65)';ctx.arc(p[i].x,p[i].y,i===4||i===8?3.3:2.1,0,TAU);ctx.fill()}
+  if(isOwner){ctx.beginPath();ctx.arc(st.pt.x,st.pt.y,13,0,TAU);ctx.lineWidth=2;ctx.strokeStyle='#e5fff2';ctx.stroke()}
  }
 }
-function moveTo(p){targetX=clamp((p.x/w-.5)*worldW,-worldW*.44,worldW*.44);targetY=clamp((.5-p.y/h)*worldH,-worldH*.44,worldH*.44)}
-function handleHands(landmarks,t){
- const hands=landmarks.map(decode);
- // Apply modest pinch hysteresis on the hand nearest the last manipulation point.
- if(primaryPrev&&hands.length){let closest=hands.reduce((a,b)=>Math.hypot(a.pt.x-primaryPrev.x,a.pt.y-primaryPrev.y)<Math.hypot(b.pt.x-primaryPrev.x,b.pt.y-primaryPrev.y)?a:b);if(closest.pinchRatio<.48&&Math.hypot(closest.pt.x-primaryPrev.x,closest.pt.y-primaryPrev.y)<Math.max(w,h)*.30)closest.pinch=true}
- drawHands(hands);$('handsCount').textContent=hands.length+' '+(hands.length===1?'mão':'mãos');
- if(!hands.length){primaryPrev=null;twoBase=null;gestureTimer=0;lastGesture='';gestureStatus='';setHint('Mostre as mãos para a câmera');return}
- let pinches=hands.filter(h=>h.pinch);
- if(pinches.length===2){
-  pinches.sort((a,b)=>a.pt.x-b.pt.x);let [a,b]=pinches,d=Math.hypot(b.pt.x-a.pt.x,b.pt.y-a.pt.y),ang=Math.atan2(b.pt.y-a.pt.y,b.pt.x-a.pt.x);
-  if(!twoBase)twoBase={d,ang,scale:targetScale,rot:rotZ};
-  moveTo({x:(a.pt.x+b.pt.x)/2,y:(a.pt.y+b.pt.y)/2});setScale(twoBase.scale*d/Math.max(30,twoBase.d));rotZ=twoBase.rot-(ang-twoBase.ang);rotY=clamp((a.tilt+b.tilt)*.33,-1.4,1.4);primaryPrev=a.pt;setHint('Duas pinças · escala e rotação');
- }else{
-  twoBase=null;
-  if(pinches.length){
-   const hand=pinches[0];moveTo(hand.pt);rotZ=clamp(-hand.tilt*.75,-1.5,1.5);rotY=clamp((hand.l[5].z-hand.l[17].z)*7,-1.5,1.5);primaryPrev=hand.pt;setHint('Objeto seguro · mova a pinça');
-  }else{primaryPrev=null;setHint(scatterTarget?'Partículas dispersas · feche o punho para reconstruir':'Faça uma pinça para pegar o objeto')}
+function moveTo(p){targetX=clamp((p.x/w-.5)*worldW,-worldW*.50,worldW*.50);targetY=clamp((.5-p.y/h)*worldH,-worldH*.50,worldH*.50)}
+function handleTrackedHands(detections,t){
+ const visibleHands=assignTracks(detections,t);
+ const priorOwner=ownerId;
+ let owner=visibleHands.find(s=>s.id===ownerId&&s.pinch);
+ // Bridge short detector dropouts but never move to the other hand during this grace period.
+ const dropped=tracks.find(s=>s.id===ownerId&&s.pinch&&t-s.lastSeen<=TRACK_GRACE_MS);
+ const ownerSeen=visibleHands.some(s=>s.id===ownerId);
+ if(!owner&&!ownerSeen&&dropped)owner=dropped;
+ if(!owner){
+  const pinches=visibleHands.filter(s=>s.pinch).sort((a,b)=>a.pinchSince-b.pinchSince||a.id-b.id);
+  owner=pinches[0]||null;ownerId=owner?owner.id:null;
  }
- let gesture=hands.some(h=>h.fist&&!h.pinch)?'fist':hands.some(h=>h.open&&!h.pinch)?'open':'';
- if(gesture!==lastGesture){lastGesture=gesture;gestureTimer=t}
- if(gesture&&t-gestureTimer>400&&gesture!==gestureStatus){gestureStatus=gesture;setScatter(gesture==='open')}
- if(!gesture)gestureStatus='';
- if(gesture==='open')setHint('Palma aberta · desintegrar');
- if(gesture==='fist')setHint('Punho fechado · reconstruir');
+ // Open then close switches exactly once, independently for each hand.
+ // The hand holding the object can never trigger a switch while pinching.
+ let switched='';
+ for(const st of visibleHands){
+  const h=st.hand,pose=st.pinch?'pinch':h.fist?'fist':h.open?'open':'other';
+  if(pose!==st.poseCandidate){st.poseCandidate=pose;st.poseSince=t}
+  if(pose==='open'&&st.armed)st.armedAt=t;
+  if(st.armed&&t-st.armedAt>2600)st.armed=false;
+  if(t-st.poseSince<POSE_MS||pose===st.stablePose)continue;
+  st.stablePose=pose;
+  if(pose==='open'){st.armed=true;st.armedAt=t}
+  else if(pose==='fist'&&st.armed){
+   st.armed=false;
+   if(t-lastCycleAt>180){lastCycleAt=t;switched=nextShape();cycleHint='Objeto trocado · '+switched;cycleHintUntil=t+900}
+  }
+ }
+ if(owner){
+  const h=owner.hand;moveTo(owner.pt);
+  if(priorOwner!==ownerId||!root.visible){root.position.x=targetX;root.position.y=targetY;twoBase=null}
+  root.visible=true;
+  // A second pinch may scale/rotate, but never changes the anchor.
+  const other=visibleHands.find(s=>s.pinch&&s.id!==ownerId);
+  if(other&&ownerSeen){const dx=other.pt.x-owner.pt.x,dy=other.pt.y-owner.pt.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+   if(!twoBase||twoBase.id!==other.id||priorOwner!==ownerId)twoBase={id:other.id,d:Math.max(28,d),ang:a,scale:targetScale,rot:rotZ};
+   setScale(twoBase.scale*d/twoBase.d);rotZ=twoBase.rot-Math.atan2(Math.sin(a-twoBase.ang),Math.cos(a-twoBase.ang));
+  }else{twoBase=null;rotZ=clamp(-h.tilt*.60,-1.7,1.7)}
+  rotY=clamp((h.l[5].z-h.l[17].z)*6,-1.35,1.35);
+ }else{ownerId=null;twoBase=null;root.visible=false}
+ drawHands(visibleHands);
+ $('handsCount').textContent=visibleHands.length+' '+(visibleHands.length===1?'mão':'mãos')+(owner?' · pinça ativa':'');
+ if(t<cycleHintUntil)setHint(cycleHint);
+ else if(visibleHands.some(s=>s.armed&&s.poseCandidate==='open'))setHint('Feche a mão aberta para trocar de objeto');
+ else if(owner)setHint(twoBase?'Objeto preso à primeira mão · escala e rotação':'Objeto preso à pinça · use a mão livre para trocar');
+ else if(visibleHands.length)setHint('Faça uma pinça para mostrar o objeto');
+ else setHint('Mostre as mãos para a câmera');
+}
+function detectHands(t){
+ if(!stream||!handLandmarker||video.readyState<2||video.currentTime===lastVideoTime||t-lastDetect<(isMobile?34:27))return;
+ lastDetect=t;lastVideoTime=video.currentTime;
+ try{const result=handLandmarker.detectForVideo(video,t),raw=result.landmarks||[],world=result.worldLandmarks||[],labels=result.handedness||result.handednesses||[];
+  handleTrackedHands(raw.map((l,i)=>decode(l,world[i],labels[i]?.[0])),t);
+ }catch(err){console.error(err);stopCamera();showError('O rastreamento encontrou um erro. Tente reativar a câmera ou atualizar o navegador.')}
 }
 let lastFrame=performance.now(),fpsTime=lastFrame,frames=0;
 function animate(now){
- requestAnimationFrame(animate);const dt=Math.min((now-lastFrame)/1000,.08);lastFrame=now;uniforms.time.value=now/1000;
+ requestAnimationFrame(animate);const dt=Math.min((now-lastFrame)/1000,.3);lastFrame=now;uniforms.time.value=now/1000;
  frames++;if(now-fpsTime>700){$('fps').textContent=Math.round(frames*1000/(now-fpsTime))+' FPS';fpsTime=now;frames=0}
- if(morphT<1){morphT=clamp((now-morphStart)/800,0,1);let k=smooth(morphT);for(let i=0;i<positions.length;i++)positions[i]=lerp(fromPositions[i],destination[i],k);geometry.attributes.position.needsUpdate=true}
- const ease=1-Math.exp(-dt*8);
- if(stream&&handLandmarker&&video.readyState>=2&&video.currentTime!==lastVideoTime&&now-lastDetect>(isMobile?63:38)){
-  lastDetect=now;lastVideoTime=video.currentTime;
-  try{lastResults=handLandmarker.detectForVideo(video,now).landmarks||[];handleHands(lastResults,now)}catch(err){console.error(err);stopCamera();showError('O rastreamento encontrou um erro. Tente reativar a câmera ou atualizar o navegador.')}
- }
- scatter=lerp(scatter,scatterTarget,1-Math.exp(-dt*3.5));uniforms.scatter.value=scatter;
+ if(morphT<1){morphT=clamp((now-morphStart)/MORPH_MS,0,1);let k=smooth(morphT);for(let i=0;i<positions.length;i++)positions[i]=lerp(fromPositions[i],destination[i],k);geometry.attributes.position.needsUpdate=true}
+ const ease=1-Math.exp(-dt*(stream?18:10));
+ if(!trackingByVideo)detectHands(now);
+ if(stream&&ownerId!==null&&now-(tracks.find(s=>s.id===ownerId)?.lastSeen??0)>TRACK_GRACE_MS){root.visible=false;} 
+ scatter=lerp(scatter,scatterTarget,1-Math.exp(-dt*12));uniforms.scatter.value=Math.max(scatter,morphT<1?Math.sin(Math.PI*morphT)*.18:0);
  const base=Math.min(1,worldW/7.2);displayScale=lerp(displayScale,targetScale,ease);root.scale.setScalar(displayScale*base);
- root.position.x=lerp(root.position.x,targetX,ease);root.position.y=lerp(root.position.y,targetY,ease);
+ if(stream){root.position.x=targetX;root.position.y=targetY}else{root.position.x=lerp(root.position.x,targetX,ease);root.position.y=lerp(root.position.y,targetY,ease)}
  root.rotation.x=lerp(root.rotation.x,rotX,ease);root.rotation.y=lerp(root.rotation.y,rotY+(!stream?Math.sin(now*.0007)*.28:0),ease);root.rotation.z=lerp(root.rotation.z,rotZ,ease);
  edgeMat.opacity=.29+scatter*.12;renderer.render(scene,camera);
 }

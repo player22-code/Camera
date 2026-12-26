@@ -59,7 +59,7 @@ main{padding-top:20px}.intro{display:flex;justify-content:space-between;align-it
 </section>
 <section class="card">
 <h2>Escaneamento</h2>
-<div class="scan-row"><strong id="scanStatus">Aguardando câmera</strong><p id="scanDetails">Mova a câmera lentamente para mapear as superfícies.</p></div>
+<div class="scan-row"><strong id="scanStatus">Aguardando câmera</strong><p id="scanDetails">Mova a câmera para mapear as superfícies em tempo real.</p></div>
 <div class="scan-row"><strong id="visionStatus">Gestos disponíveis quando a câmera inicia</strong><p>Objetos identificados na imagem ou pelos sensores:</p><p id="recognized">Ainda sem identificação</p></div>
 <p class="info">Escaneie o chão, as laterais e o topo dos móveis. O mapa usa apenas dados reais de hit-test, planos e profundidade disponíveis; não garante reconhecer todos os objetos nem detectar todas as bordas. Sem profundidade ou planos, o pet fica restrito aos pontos de apoio verificados. O modo simples não oferece colisões reais. Processamento local, sem API paga.</p>
 </section>
@@ -67,7 +67,7 @@ main{padding-top:20px}.intro{display:flex;justify-content:space-between;align-it
 </div>
 </main>
 <script type="module">
-import('./pet.js?v=life2').catch(error=>{console.error('Pet 3D:',error?.message||'Falha de renderização');const n=document.getElementById('notice');n.classList.add('error');n.textContent='A renderização 3D não está disponível neste navegador. Abra em um navegador com WebGL ativo para interagir com o pet.';document.getElementById('fallback').hidden=false;document.getElementById('modeLabel').textContent='Imagem do modelo';document.getElementById('activity').textContent='Prévia estática';document.getElementById('hint').textContent='Interações requerem WebGL. Esta é uma imagem do próprio modelo 3D.';document.querySelectorAll('button').forEach(b=>b.disabled=true)});
+import('./pet.js?v=live3').catch(error=>{console.error('Pet 3D:',error?.message||'Falha de renderização');const n=document.getElementById('notice');n.classList.add('error');n.textContent='A renderização 3D não está disponível neste navegador. Abra em um navegador com WebGL ativo para interagir com o pet.';document.getElementById('fallback').hidden=false;document.getElementById('modeLabel').textContent='Imagem do modelo';document.getElementById('activity').textContent='Prévia estática';document.getElementById('hint').textContent='Interações requerem WebGL. Esta é uma imagem do próprio modelo 3D.';document.querySelectorAll('button').forEach(b=>b.disabled=true)});
 </script>
 </body>
 </html>

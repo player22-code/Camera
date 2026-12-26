@@ -47,7 +47,7 @@ function materials(){
   mouth:new THREE.MeshStandardMaterial({color:0x2e1c18,roughness:.69}),
  };
 }
-const unitSphere=new THREE.SphereGeometry(1,24,16);
+const unitSphere=new THREE.SphereGeometry(1,16,12);
 function ell(parent,mat,pos,scale,rot){
  const o=new THREE.Mesh(unitSphere,mat);o.position.set(...pos);o.scale.set(...scale);if(rot)o.rotation.set(...rot);
  o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
@@ -65,17 +65,17 @@ function updateSweep(g,points,radii,segments,sides){
   let t=i/segments,p=curve.getPoint(t),dir=curve.getTangent(t).normalize(),ref=Math.abs(dir.x)>.94?V(0,0,1):V(1,0,0);
   let ex=ref.addScaledVector(dir,-ref.dot(dir)).normalize(),ey=V().crossVectors(dir,ex).normalize();
   let j=Math.min(radii.length-2,Math.floor(t*(radii.length-1))),f=t*(radii.length-1)-j,rx=mix(radii[j][0],radii[j+1][0],f),ry=mix(radii[j][1],radii[j+1][1],f);
-  for(let k=0;k<=sides;k++){let ang=k/sides*Math.PI*2,px=p.clone().addScaledVector(ex,Math.cos(ang)*rx).addScaledVector(ey,Math.sin(ang)*ry);a.setXYZ(i*(sides+1)+k,px.x,px.y,px.z)}
+  for(let k=0;k<=sides;k++){let ang=k/sides*Math.PI*2,c=Math.cos(ang)*rx,d=Math.sin(ang)*ry;a.setXYZ(i*(sides+1)+k,p.x+ex.x*c+ey.x*d,p.y+ex.y*c+ey.y*d,p.z+ex.z*c+ey.z*d)}
  }
  a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return curve;
 }
 function sweep(parent,mat,points,radii,segments=30,sides=18){const o=new THREE.Mesh(sweepGeom(points,radii,segments,sides),mat);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function group(p,x=0,y=0,z=0){const o=new THREE.Group();o.position.set(x,y,z);p.add(o);return o;}
 function plate(p,mat,x,y,z,rx,ry,rz,tilt=0){const o=ell(p,mat,[x,y,z],[rx,ry,rz]);o.rotation.x=tilt;return o}
-function spike(p,mat,at,end,width){const a=V(...at),b=V(...end),mid=a.clone().lerp(b,.5).add(V(0,.002,-.008));return sweep(p,mat,[a,mid,b],[[width,width*.72],[width*.52,width*.4],[.0006,.0006]],10,9)}
+function spike(p,mat,at,end,width){const a=V(...at),b=V(...end),mid=a.clone().lerp(b,.5).add(V(0,.002,-.008));return sweep(p,mat,[a,mid,b],[[width,width*.72],[width*.52,width*.4],[.0006,.0006]],8,7)}
 function wingMesh(parent,mat,wrist,a,b,notch){
  // Thin, gently curved membrane between finger ribs; scalloped trailing margin.
- let positions=[],uv=[],indices=[],steps=15,rings=9;
+ let positions=[],uv=[],indices=[],steps=12,rings=7;
  const W=V(...wrist),A=V(...a),B=V(...b),C=A.clone().lerp(B,.5);C.lerp(W,notch);
  for(let i=0;i<=rings;i++){const t=i/rings;for(let j=0;j<=steps;j++){
   let s=j/steps,edge=A.clone().multiplyScalar((1-s)**2).addScaledVector(C,2*s*(1-s)).addScaledVector(B,s*s);
@@ -168,7 +168,7 @@ export function makeDragon(){
  const tp=(t,time=0,amp=1)=>V(Math.sin(t*2.3+time*1.3)*.115*t*amp, .008-.105*Math.sin(t*Math.PI*.87)+.025*t*t,-.01-.46*t);
  const tailR=[[.071,.076],[.061,.064],[.043,.045],[.029,.032],[.017,.018],[.007,.008],[.001,.001]];
  const tailPoints=Array.from({length:7},(_,i)=>tp(i/6,0,0));
- const tailGeo=sweepGeom(tailPoints,tailR,36,20),tailMesh=new THREE.Mesh(tailGeo,m.skin);tailMesh.castShadow=true;tailMesh.receiveShadow=true;tail.add(tailMesh);
+ const tailGeo=sweepGeom(tailPoints,tailR,24,14),tailMesh=new THREE.Mesh(tailGeo,m.skin);tailMesh.castShadow=true;tailMesh.receiveShadow=true;tail.add(tailMesh);
  for(let i=0;i<12;i++){const t=.04+i*.069,p=group(tail);let size=.024*(1-t)+.004;spike(p,m.horn,[0,0,0],[0,size,-size*.72],size*.49);tailSpines.push({p,t})}
  // Two bat-like wings, scalloped organic membranes and long finger bones.
  for(const sign of [-1,1]){
@@ -213,8 +213,8 @@ export function makeDragon(){
    hinge.rotation.z=sign*(.53+.29*sleep+.08*Math.sin(t*2.3)*(1-sleep)-.3*happy*Math.sin(t*5.5)-.18*play-.28*jump*Math.sin(t*13));
    hinge.rotation.x=.08*Math.sin(t*1.4)+.1*move;
   }
-  if(t-lastTail>.034){
-   const pts=Array.from({length:7},(_,i)=>tp(i/6,t,.65+.6*move+.45*happy)),curve=updateSweep(tailGeo,pts,tailR,36,20);lastTail=t;
+  if(t-lastTail>.045){
+   const pts=Array.from({length:7},(_,i)=>tp(i/6,t,.65+.6*move+.45*happy)),curve=updateSweep(tailGeo,pts,tailR,24,14);lastTail=t;
    for(const {p,t:u} of tailSpines){let pt=curve.getPoint(u);const j=Math.min(tailR.length-2,Math.floor(u*(tailR.length-1))),f=u*(tailR.length-1)-j;pt.y+=mix(tailR[j][1],tailR[j+1][1],f);p.position.copy(pt)}
   }
  }

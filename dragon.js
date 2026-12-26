@@ -187,10 +187,10 @@ export function makeDragon(){
   spike(wing,m.claw,wrist,[wrist[0]+.011,wrist[1]+.035,wrist[2]+.018],.007);
   wings.push({hinge,sign});
  }
- const state={move:0,sleep:0,happy:0,eat:0,play:0,turn:0},smooth={...state};let lastTail=-1;
+ const state={move:0,sleep:0,happy:0,eat:0,play:0,turn:0,jump:0},smooth={...state};let lastTail=-1;
  function animate(dt,t,desired={}){
   for(const k in smooth)smooth[k]=THREE.MathUtils.damp(smooth[k],desired[k]??0,k==='move'?8:5,dt);
-  const {move,sleep,happy,eat,play,turn}=smooth,phase=t*(move>.07?9.8:3.8),breath=Math.sin(t*2.6);
+  const {move,sleep,happy,eat,play,turn,jump}=smooth,phase=t*(move>.07?9.8:3.8),breath=Math.sin(t*2.6);
   body.position.y=.225-.059*sleep-.058*eat+.007*breath*(1-.4*sleep)+.008*Math.cos(phase*2)*move;
   body.rotation.z=.028*Math.sin(phase)*move+.018*turn;body.rotation.x=.035*Math.sin(phase)*move+.11*sleep;
   body.scale.set(1+.012*breath,1+.012*breath,1);
@@ -203,14 +203,14 @@ export function makeDragon(){
   for(const eye of eyes)eye.scale.y=Math.max(.035,blink);
   for(const l of legs){
    let offset=(l.side===1)!==l.front?Math.PI:0,p=phase+offset;
-   l.shoulder.rotation.x=move*.46*Math.sin(p)+(l.front?-.6:.55)*(sleep+.7*eat);
+   l.shoulder.rotation.x=move*.46*Math.sin(p)+(l.front?-.6:.55)*(sleep+.7*eat)+jump*(l.front?-.75:.55);
    l.shoulder.rotation.z=l.side*(.05+sleep*.47+eat*.29);
-   l.shin.rotation.x=move*.33*Math.max(0,Math.cos(p))+(l.front?.7:-.7)*(sleep+.7*eat);
+   l.shin.rotation.x=move*.33*Math.max(0,Math.cos(p))+(l.front?.7:-.7)*(sleep+.7*eat)+jump*(l.front?.8:-.85);
    l.foot.rotation.x=-l.shoulder.rotation.x-l.shin.rotation.x+.06*move*Math.sin(p);
   }
   for(const {hinge,sign} of wings){
    hinge.rotation.y=sign*(.47+.37*sleep-.18*happy);
-   hinge.rotation.z=sign*(.53+.29*sleep+.08*Math.sin(t*2.3)*(1-sleep)-.3*happy*Math.sin(t*5.5)-.18*play);
+   hinge.rotation.z=sign*(.53+.29*sleep+.08*Math.sin(t*2.3)*(1-sleep)-.3*happy*Math.sin(t*5.5)-.18*play-.28*jump*Math.sin(t*13));
    hinge.rotation.x=.08*Math.sin(t*1.4)+.1*move;
   }
   if(t-lastTail>.034){

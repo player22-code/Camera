@@ -1,8 +1,10 @@
 import * as THREE from 'three';
-import {makeDragon} from './dragon.js';
+import {makeDragon} from './dragon.js?v=life2';
+import {SpatialMap,sampleDepth,friendlyLabel} from './pet-spatial.js?v=life2';
+import {VisionTracker,XRCameraReader} from './pet-vision.js?v=life2';
 
 const $=id=>document.getElementById(id);
-const el=Object.fromEntries(['stage','render','video','overlay','modeTag','modeLabel','activity','hint','placement','place','exitAR','actions','arTools','reposition','exitAR2','startAR','startCamera','reset','notice','hungerBar','energyBar','bondBar','hungerValue','energyValue','bondValue','petMood','resetPet'].map(k=>[k,$(k)]));
+const el=Object.fromEntries(['stage','render','video','overlay','modeTag','modeLabel','activity','hint','placement','place','exitAR','actions','arTools','reposition','exitAR2','startAR','startCamera','reset','notice','hungerBar','energyBar','bondBar','hungerValue','energyValue','bondValue','petMood','resetPet','scanTag','scanStatus','scanDetails','visionStatus','recognized','gestureStatus','handCursor'].map(k=>[k,$(k)]));
 const buttons=[...document.querySelectorAll('[data-action]')];
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -17,13 +19,13 @@ const ambient=new THREE.HemisphereLight(0xe6eee2,0x85715d,2.05);scene.add(ambien
 const key=new THREE.DirectionalLight(0xffead1,3.15);key.position.set(-2,4,2);scene.add(key);
 const fill=new THREE.DirectionalLight(0x9ccfd1,1.15);fill.position.set(2,1,-1.4);scene.add(fill);
 const rim=new THREE.DirectionalLight(0xfff1d8,.85);rim.position.set(.5,2,-2);scene.add(rim);
-const dragon=makeDragon(),pet=dragon.object;scene.add(pet);
+const dragon=makeDragon(),pet=dragon.object;pet.scale.setScalar(.72);scene.add(pet);
 function shadowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,5,64,64,63);g.addColorStop(0,'rgba(0,0,0,.76)');g.addColorStop(.42,'rgba(0,0,0,.57)');g.addColorStop(.78,'rgba(0,0,0,.16)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
 const shadowTex=shadowTexture();
 function shadow(w,h,opacity){const s=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,opacity,depthWrite:false,toneMapped:false}));s.rotation.x=-Math.PI/2;s.renderOrder=-1;return s}
 const shadowRoot=new THREE.Group(),petShadow=shadow(.48,.79,.70);petShadow.position.z=-.1;shadowRoot.add(petShadow);
 for(const x of [-.115,.115])for(const z of [-.15,.135]){const o=shadow(.145,.145,.53);o.position.set(x,.002,z);shadowRoot.add(o)}
-scene.add(shadowRoot);
+shadowRoot.scale.setScalar(.72);scene.add(shadowRoot);
 // Preview environment only. Never rendered over a real camera/AR floor.
 const previewGround=new THREE.Mesh(new THREE.CircleGeometry(5,72),new THREE.MeshStandardMaterial({color:0x2c3430,roughness:.91,metalness:.03,transparent:true,opacity:.85}));previewGround.rotation.x=-Math.PI/2;previewGround.position.y=-.01;scene.add(previewGround);
 const platform=new THREE.Mesh(new THREE.CylinderGeometry(.75,.77,.025,80),new THREE.MeshStandardMaterial({color:0x39443e,roughness:.77}));platform.position.y=-.017;scene.add(platform);
@@ -45,6 +47,30 @@ scene.add(ball);ball.visible=false;const ballShadow=shadow(.115,.115,.66);ballSh
 let mode='preview',session=null,hitSource=null,lightProbe=null,lastHit=null,placed=true,cameraStream=null,busy=false,arSupported=false;
 let floorY=0,center=V(),orbit=.66,zoom=1,behavior='idle',target=null,eventTime=0,move=0,turn=0,simTime=0,lastTime=0,moodTime=0,statsTimer=0;
 let backHome=V(),ballFrom=V(),ballTo=V(),ballPhase=0,ballCarried=false,appAlive=true;
+const world=new SpatialMap(),vision=new VisionTracker();
+let scanSources=[],planeMeshes=new Map(),cameraReader=null,rawFailed=false,rawSeen=false,lastRaw=-Infinity,lastScan=-Infinity,lastPlanes=-Infinity,lastUI=-Infinity,lastVision=-Infinity,lastAuto=0,stableStart=0,stableHit=null,route=null,routeGoal=null,routeAt=-Infinity,jump=null,jumpAfter=null,lastGesture=null,viewSnapshot=null;
+let realTracking=false,arStartTime=0,lastDepthMesh=-Infinity;
+const occMaterial=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:true,side:THREE.DoubleSide});
+const depthOccluder=new THREE.Mesh(new THREE.BufferGeometry(),occMaterial);depthOccluder.renderOrder=-9;depthOccluder.visible=false;scene.add(depthOccluder);
+function updateDepthMesh(points){depthOccluder.geometry.dispose();depthOccluder.geometry=new THREE.BufferGeometry();if(points.length){depthOccluder.geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));depthOccluder.geometry.computeBoundingSphere();depthOccluder.visible=true;lastDepthMesh=simTime}else depthOccluder.visible=false}
+function clearMap(){world.clear();updateDepthMesh([]);for(const mesh of planeMeshes.values()){scene.remove(mesh);mesh.geometry.dispose()}planeMeshes.clear();scanSources.forEach(source=>{try{source.cancel()}catch{}});scanSources=[];if(cameraReader){try{cameraReader.dispose()}catch{}cameraReader=null}rawFailed=false;rawSeen=false;viewSnapshot=null;lastRaw=lastScan=lastPlanes=lastVision=-Infinity;vision.reset();lastGesture=null;realTracking=false;stableHit=null;stableStart=0;el.handCursor.hidden=true}
+function clearRoute(){route=null;routeGoal=null;routeAt=-Infinity;jumpAfter=null}
+function updateReadouts(time){
+ if(time-lastUI<.35)return;lastUI=time;
+ const m=world.summary(),isAR=mode==='ar',isCam=mode==='simple';
+ el.scanTag.hidden=!isAR;
+ el.scanTag.textContent=m.depth?'Mapa de profundidade':m.planes?'Planos detectados':m.hits?'Mapeando contatos':'Escaneando…';
+ el.scanStatus.textContent=isAR?(m.depth?'Mapa de profundidade':m.planes?'Mapa de superfícies':m.hits?'Mapa parcial por hit-test':'Buscando superfícies…'):isCam?'Sem geometria espacial':'Aguardando câmera';
+ el.scanDetails.textContent=isAR?(m.horizontal+' planos horizontais · '+m.vertical+' verticais · '+m.surveyed+' células de suporte'+(m.inferred.length?' · associação visual: '+m.inferred.join(', '):'')):isCam?'A imagem é analisada, mas não fornece distâncias reais.':'O mapa é construído ao caminhar a câmera pelo ambiente.';
+ el.visionStatus.textContent=isAR?(rawFailed?'Câmera da RA sem acesso a pixels':!rawSeen?'Aguardando acesso à imagem da RA':vision.status):isCam?vision.status:'Gestos disponíveis quando a câmera inicia';
+ const detected=[...new Set([...m.labels,...vision.labels.map(x=>friendlyLabel(x.label)||({'potted plant':'planta','person':'pessoa','bottle':'garrafa','cup':'copo'}[x.label]||x.label))])];
+ el.recognized.textContent=detected.length?detected.join(' · '):'Ainda sem identificação';
+ if(isAR&&placed&&!realTracking)el.gestureStatus.textContent='Rastreamento espacial pausado';
+ else if(isAR&&!rawSeen)el.gestureStatus.textContent=rawFailed?'Toque como alternativa; sem acesso aos gestos':'Aguardando dados da câmera';
+ else if((isAR||isCam)&&!vision.hands)el.gestureStatus.textContent=vision.status;
+ else if((isAR||isCam)&&(!lastGesture||simTime-lastGesture.at>1.0))el.gestureStatus.textContent='Mostre a mão na câmera';
+ if(mode==='preview')el.gestureStatus.textContent='Vida própria · toque para carinho';
+}
 const raycaster=new THREE.Raycaster(),cursor=new THREE.Vector2(),groundPlane=new THREE.Plane(V(0,1,0),0);
 const defaultStats=()=>({hunger:78,energy:88,bond:30});
 let stats=defaultStats();
@@ -54,10 +80,10 @@ function statUI(){for(const k of ['hunger','energy','bond']){const n=Math.round(
 function addStat(k,n){stats[k]=clamp(stats[k]+n,0,100);statUI();persist()}
 function notice(t,err=false){el.notice.textContent=t;el.notice.classList.toggle('error',err)}
 function hint(t){el.hint.textContent=t}
-const messages={idle:'Curioso',walk:'Explorando',pet:'Gostando do carinho',feedwalk:'Farejando a comida',eat:'Comendo',throw:'De olho na bola',fetch:'Correndo atrás da bola',pickup:'Pegando a bola',return:'Trazendo a bola',follow:'Seguindo você',sleep:'Descansando'};
-function setBehavior(next){behavior=next;eventTime=simTime;el.activity.textContent=messages[next]||'Curioso';for(const b of buttons)b.setAttribute('aria-pressed',String((b.dataset.action==='follow'&&next==='follow')||(b.dataset.action==='sleep'&&next==='sleep')))}
+const messages={idle:'Curioso',walk:'Explorando',sniff:'Farejando o ambiente',jump:'Saltando',watch:'Observando',pet:'Gostando do carinho',feedwalk:'Farejando a comida',eat:'Comendo',throw:'De olho na bola',fetch:'Correndo atrás da bola',pickup:'Pegando a bola',return:'Trazendo a bola',follow:'Seguindo você',sleep:'Descansando'};
+function setBehavior(next){behavior=next;eventTime=simTime;if(next==='idle')lastAuto=simTime+1.5+Math.random()*2;el.activity.textContent=messages[next]||'Curioso';for(const b of buttons)b.setAttribute('aria-pressed',String((b.dataset.action==='follow'&&next==='follow')||(b.dataset.action==='sleep'&&next==='sleep')))}
 function clearProps(){bowl.visible=false;ball.visible=false;ballShadow.visible=false;ballCarried=false;morsels.visible=true;}
-function cancelActivity(){clearProps();target=null;setBehavior('idle')}
+function cancelActivity(){clearProps();target=null;jump=null;clearRoute();setBehavior('idle')}
 function modeUI(){
  const isAR=mode==='ar',isCam=mode==='simple';
  el.modeTag.dataset.mode=mode;
@@ -65,12 +91,12 @@ function modeUI(){
  el.stage.classList.toggle('camera-on',isCam);el.video.hidden=!isCam;
  previewGround.visible=mode==='preview';platform.visible=mode==='preview';
  el.placement.hidden=!isAR||placed;el.arTools.hidden=!isAR||!placed;
- el.actions.hidden=isAR&&!placed;pet.visible=placed;shadowRoot.visible=placed;
+ el.actions.hidden=true;pet.visible=placed;shadowRoot.visible=placed;el.scanTag.hidden=!isAR;el.handCursor.hidden=true;
  el.startAR.disabled=busy||!arSupported||isAR;el.startCamera.disabled=busy||isCam||isAR;el.reset.hidden=mode==='preview';
  el.reset.disabled=busy;el.place.disabled=!lastHit||placed;reticle.visible=isAR&&!placed&&!!lastHit;
- if(mode==='preview')hint('Toque no dragão para fazer carinho. Arraste para girar a vista.');
- if(mode==='simple')hint('Toque no dragão ou no chão virtual. A posição acompanha a tela.');
- if(isAR)hint(placed?'Toque no dragão para carinho ou aponte para outro ponto da superfície.':'Mova o celular devagar e aponte para o chão ou mesa.');
+ if(mode==='preview')hint('Draco explora por conta própria. Arraste para girar a vista ou toque nele.');
+ if(mode==='simple')hint('Mostre a mão: palma para carinho, pinça para petisco, indicador para chamar.');
+ if(isAR)hint(placed?'Explore o ambiente com a câmera. Draco usa apenas as áreas mapeadas.':'Escaneie devagar o chão, as laterais e superfícies elevadas.');
 }
 function resize(){
  if(renderer.xr.isPresenting)return;
@@ -94,13 +120,13 @@ function resetPosition(){
 }
 function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}el.video.pause();el.video.srcObject=null;}
 function preview(reason=''){
- stopCamera();mode='preview';lastHit=null;resetPosition();restoreLights();modeUI();resize();
- notice(reason||(arSupported?'RA espacial disponível. Posicione o dragão em uma superfície com a câmera traseira.':'RA espacial indisponível neste navegador. Experimente a câmera simples ou abra em um navegador compatível com WebXR.'),false);
+ stopCamera();clearMap();mode='preview';lastHit=null;resetPosition();restoreLights();modeUI();resize();
+ notice(reason||(arSupported?'RA espacial disponível. Posicione o dragão em uma superfície com a câmera traseira.':'RA espacial indisponível neste navegador. Experimente o modo de gestos na câmera ou abra em um navegador compatível com WebXR.'),false);
 }
 async function checkAR(){
  try{arSupported=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar'))}catch{arSupported=false}
- el.startAR.textContent=arSupported?'Ver no meu ambiente':'RA espacial indisponível';
- modeUI();if(mode==='preview')notice(arSupported?'RA espacial disponível. Posicione o dragão em uma superfície com a câmera traseira.':'O navegador não informa suporte à RA espacial. Você pode testar a câmera simples; em celulares compatíveis, tente abrir no Chrome.');
+ el.startAR.textContent=arSupported?'Escanear ambiente':'RA espacial indisponível';
+ modeUI();if(mode==='preview')notice(arSupported?'RA espacial disponível. Posicione o dragão em uma superfície com a câmera traseira.':'O navegador não informa suporte à RA espacial. Você pode testar os gestos na câmera; em celulares compatíveis, tente abrir no Chrome.');
 }
 async function startCamera(){
  if(busy||session)return;
@@ -109,7 +135,7 @@ async function startCamera(){
  try{
   const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}});
   if(!appAlive||document.hidden){s.getTracks().forEach(t=>t.stop());return}
-  stopCamera();cameraStream=s;el.video.srcObject=s;mode='simple';resetPosition();modeUI();resize();await el.video.play().catch(()=>{});
+  stopCamera();cameraStream=s;el.video.srcObject=s;mode='simple';vision.reset();vision.load();resetPosition();modeUI();resize();await el.video.play().catch(()=>{});
   for(const track of s.getVideoTracks())track.addEventListener('ended',()=>{if(cameraStream===s)preview('A câmera foi interrompida.')},{once:true});
   const facing=s.getVideoTracks()[0]?.getSettings()?.facingMode;
   notice(facing==='user'?'O dispositivo disponibilizou a câmera frontal. Este modo não tem rastreamento espacial.':'Câmera ativa, sem rastreamento espacial: o dragão acompanha o enquadramento e não fica ancorado no piso real.');
@@ -123,9 +149,9 @@ async function startAR(){
  let s;
  try{
   // A user click grants entry. Hit-test and overlay are required for genuine placement and controls.
-  s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test','dom-overlay'],optionalFeatures:['light-estimation'],domOverlay:{root:el.overlay}});
+  s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test','dom-overlay'],optionalFeatures:['light-estimation','depth-sensing','plane-detection','camera-access'],depthSensing:{usagePreference:['cpu-optimized'],dataFormatPreference:['luminance-alpha','float32']},domOverlay:{root:el.overlay}});
   if(!appAlive){await s.end();return}
-  session=s;mode='ar';placed=false;lastHit=null;cancelActivity();restoreLights();
+  clearMap();arStartTime=simTime;session=s;mode='ar';placed=false;lastHit=null;cancelActivity();restoreLights();vision.load();
   s.addEventListener('end',()=>endAR(s),{once:true});
   s.addEventListener('select',onXRSelect);
   modeUI();
@@ -133,13 +159,22 @@ async function startAR(){
   const viewer=await s.requestReferenceSpace('viewer');
   hitSource=await s.requestHitTestSource({space:viewer});
   if(!hitSource)throw Error('Hit test unavailable');
+  // Fan of actual hit-test rays: accumulates surface evidence as the camera explores.
+  if(typeof XRRay!=='undefined'&&typeof DOMPoint!=='undefined'){
+   for(const [x,y] of [[-.52,-.45],[0,-.45],[.52,-.45],[-.52,0],[.52,0],[-.37,.39],[.37,.39]]){
+    const offsetRay=new XRRay(new DOMPoint(0,0,0,1),new DOMPoint(x,y,-1,0));
+    s.requestHitTestSource({space:viewer,offsetRay}).then(source=>{if(session===s&&source)scanSources.push(source);else try{source?.cancel()}catch{}}).catch(()=>{});
+   }
+  }
+  try{cameraReader=new XRCameraReader(renderer,s)}catch{rawFailed=true}
+
   if(typeof s.requestLightProbe==='function')s.requestLightProbe().then(p=>{if(session===s)lightProbe=p}).catch(()=>{});
-  hint('Aponte para uma superfície horizontal, movendo o celular devagar.');
-  notice('RA espacial ativa. O dragão permanece na posição escolhida enquanto esta sessão estiver aberta.');
+  hint('Escaneie devagar o chão, móveis e laterais. O pet será colocado quando houver uma superfície estável.');
+  notice('RA espacial ativa. A física depende das áreas realmente mapeadas pelo aparelho.');
  }catch(e){
   if(s)try{await s.end()}catch{}
   if(session===s)endAR(s);else if(!session)preview();
-  notice('Não foi possível iniciar a RA espacial. Verifique os serviços de RA/permissões do aparelho ou use Câmera traseira simples.',true);
+  notice('Não foi possível iniciar a RA espacial. Verifique os serviços de RA/permissões do aparelho ou use Gestos na câmera.',true);
  }finally{busy=false;modeUI()}
 }
 function endAR(s){
@@ -168,32 +203,67 @@ function facePoint(p,alpha=1){
 }
 function placePet(){
  if(mode!=='ar'||placed||!lastHit)return;
- const p=lastHit.clone();floorY=p.y;center.copy(p);pet.position.copy(p);pet.rotation.set(0,0,0);facePoint(viewerPosition());placed=true;lastHit=null;reticle.visible=false;modeUI();hint('Draco está aqui. Toque nele, alimente-o ou peça para seguir você.');
+ let p=lastHit.clone();
+ if(!world.stand(p)){
+  const nearby=world.candidates(p,.34).filter(a=>Math.abs(a.y-p.y)<.075).sort((a,b)=>a.distanceTo(p)-b.distanceTo(p))[0];
+  if(!nearby){hint('Escaneie uma área um pouco maior para confirmar espaço suficiente.');return}
+  p=nearby;
+ }
+ floorY=p.y;center.copy(p);pet.position.copy(p);pet.rotation.set(0,0,0);facePoint(viewerPosition());placed=true;lastHit=null;reticle.visible=false;setBehavior('idle');modeUI();hint('Draco está aqui. Continue escaneando para ele explorar com segurança.');
 }
 function constrain(p){
- const v=p.clone();v.y=floorY;const delta=v.clone().sub(center);delta.y=0;
- // Conservative radius, not a boundary/obstacle detector.
- const max=mode==='ar'?.70:mode==='preview'?.46:.50;if(delta.length()>max) v.copy(center).add(delta.setLength(max));v.y=floorY;return v;
+ const v=p.clone();v.y=floorY;if(mode==='ar')return v;const delta=v.clone().sub(center);delta.y=0;
+ const max=mode==='preview'?.46:.50;if(delta.length()>max) v.copy(center).add(delta.setLength(max));v.y=floorY;return v;
 }
 function worldForward(dist){return V(Math.sin(pet.rotation.y)*dist,0,Math.cos(pet.rotation.y)*dist)}
-function moveTo(p){cancelActivity();target=constrain(p);setBehavior('walk')}
-function command(action){
- if(!placed)return;
+function beginJump(end,plan=null){
+ if(mode!=='ar'||!realTracking)return false;
+ const j=plan||world.jumpPlan(pet.position,end);if(!j)return false;
+ jump={...j,t:0};target=null;route=null;routeGoal=null;jumpAfter=null;setBehavior('jump');facePoint(end,.8);hint('Ele encontrou uma superfície mais alta e vai saltar.');return true
+}
+function moveTo(p){
+ if(!placed||jump)return false;
+ if(mode==='ar'){
+  if(!realTracking||!world.stand(p))return false;
+  if(Math.abs(p.y-floorY)>.12){
+   const plan=world.jumpPlan(pet.position,p);if(plan){cancelActivity();return beginJump(p,plan)}
+   const starts=world.candidates(pet.position,1.6).filter(a=>Math.abs(a.y-floorY)<.08&&a.distanceTo(pet.position)>.12).sort((a,b)=>a.distanceTo(p)-b.distanceTo(p));
+   for(const a of starts.slice(0,10)){const plan2=world.jumpPlan(a,p);if(!plan2)continue;const path=world.path(pet.position,a,250);if(path){cancelActivity();target=a;route=path;routeGoal=a.clone();routeAt=simTime;jumpAfter=p.clone();setBehavior('walk');return true}}
+   return false
+  }
+  const path=world.path(pet.position,p,300);if(!path)return false;
+  cancelActivity();target=p.clone();route=path;routeGoal=p.clone();routeAt=simTime;setBehavior('walk');return true;
+ }
+ cancelActivity();target=constrain(p);setBehavior('walk');return true;
+}
+function chooseNear(dist=.4,desired=null){
+ if(mode!=='ar')return constrain(desired||pet.position.clone().add(worldForward(dist)));
+ const goal=desired||pet.position.clone().add(worldForward(dist));
+ const options=world.candidates(pet.position,1.1).filter(p=>Math.abs(p.y-floorY)<.075&&p.distanceTo(pet.position)>.17);
+ options.sort((a,b)=>a.distanceTo(goal)-b.distanceTo(goal));
+ for(const p of options.slice(0,8))if(world.path(pet.position,p,200))return p;
+ return null;
+}
+function command(action,point=null){
+ if(!placed||jump)return;
  if(action==='follow'&&behavior==='follow'){cancelActivity();hint('Draco está esperando por você.');return}
  if(action==='sleep'&&behavior==='sleep'){cancelActivity();hint('Draco acordou.');return}
  cancelActivity();
  if(action==='pet'){setBehavior('pet');addStat('bond',3.2);facePoint(viewerPosition(),.45);hint('Draco gostou do carinho.');return}
  if(action==='feed'){
-  const p=constrain(pet.position.clone().add(worldForward(.40)));
-  if(p.distanceTo(pet.position)<.25){p.copy(constrain(pet.position.clone().sub(worldForward(.40))))}
+  const p=chooseNear(.40,point);
+  if(!p){hint('Ainda não há uma superfície mapeada para o petisco.');setBehavior('watch');return}
+  if(mode!=='ar'&&p.distanceTo(pet.position)<.25){p.copy(constrain(pet.position.clone().sub(worldForward(.40))))}
   bowl.position.copy(p);bowl.position.y=floorY+.002;bowl.visible=true;morsels.visible=true;
   const dir=p.clone().sub(pet.position);dir.y=0;if(dir.length()<.04)dir.copy(worldForward(1));dir.normalize();
-  target=constrain(p.clone().addScaledVector(dir,-.31));setBehavior('feedwalk');hint('Ele vai até a comida.');return
+  const stop=constrain(p.clone().addScaledVector(dir,-.24));
+  target=mode==='ar'?(world.stand(stop)&&world.path(pet.position,stop,220)?stop:p.clone()):stop;setBehavior('feedwalk');hint('Ele vai até a comida.');return
  }
  if(action==='play'){
   if(stats.energy<12){hint('Ele está cansado. Deixe-o descansar primeiro.');return}
-  backHome.copy(pet.position);ballFrom.copy(pet.position).add(worldForward(.09)).add(V(0,.15,0));ballTo.copy(constrain(pet.position.clone().add(worldForward(.62))));
-  if(ballTo.distanceTo(pet.position)<.25)ballTo.copy(constrain(pet.position.clone().add(worldForward(-.58))));
+  backHome.copy(pet.position);ballFrom.copy(pet.position).add(worldForward(.09)).add(V(0,.15,0));const ballTarget=chooseNear(.58,point);
+  if(!ballTarget||(mode==='ar'&&!world.canStep(pet.position,ballTarget))){setBehavior('watch');hint('Ele precisa de uma passagem livre e mapeada para brincar.');return}
+  ballTo.copy(ballTarget);if(mode!=='ar'&&ballTo.distanceTo(pet.position)<.25)ballTo.copy(constrain(pet.position.clone().add(worldForward(-.58))));
   ballTo.y=floorY+.038;ball.position.copy(ballFrom);ball.visible=ballShadow.visible=true;ballPhase=0;ballCarried=false;setBehavior('throw');addStat('energy',-5);hint('Draco vai buscar a bola.');return
  }
  if(action==='follow'){setBehavior('follow');hint(mode==='ar'?'Afaste-se um pouco. Ele segue você dentro da área de posicionamento.':'No modo prévia/câmera simples, ele vem em direção à câmera.');return}
@@ -201,30 +271,78 @@ function command(action){
 }
 function hopMotion(dt,dest,speed){
  if(!dest)return {moving:false,turn:0,arrived:true};
- const delta=dest.clone().sub(pet.position);delta.y=0;const distance=delta.length();
- if(distance<.023)return {moving:false,turn:0,arrived:true};
- let spin=facePoint(dest,1-Math.exp(-dt*10)),step=Math.min(distance,speed*dt);pet.position.addScaledVector(delta,step/distance);pet.position.y=floorY;
- return {moving:true,turn:spin,arrived:false}
+ let next=dest;
+ if(mode==='ar'){
+  if(!realTracking)return {moving:false,turn:0,arrived:false};
+  if(!route||!routeGoal||routeGoal.distanceTo(dest)>.10){
+   if(simTime-routeAt<.55)return {moving:false,turn:0,arrived:false};
+   routeAt=simTime;routeGoal=dest.clone();route=world.path(pet.position,dest,300);
+   if(!route)return {moving:false,turn:0,arrived:false,blocked:true}
+  }
+  while(route.length&&pet.position.distanceTo(route[0])<.024)route.shift();
+  if(!route.length){const arrived=pet.position.distanceTo(dest)<.045;if(!arrived)route=null;return {moving:false,turn:0,arrived}}
+  next=route[0];
+ }
+ const delta=next.clone().sub(pet.position);delta.y=0;const distance=delta.length();
+ if(distance<.023)return {moving:false,turn:0,arrived:mode!=='ar'||pet.position.distanceTo(dest)<.04};
+ let spin=facePoint(next,1-Math.exp(-dt*10)),step=Math.min(distance,speed*dt);const proposed=pet.position.clone().addScaledVector(delta,step/distance);proposed.y=floorY;
+ if(mode==='ar'&&!world.canStep(pet.position,proposed)){route=null;return {moving:false,turn:spin,arrived:false,blocked:true}}
+ pet.position.copy(proposed);return {moving:true,turn:spin,arrived:false}
 }
 function toFoodStop(p,dist){
  const direct=p.clone().sub(pet.position);direct.y=0;
- if(direct.length()<.025)direct.copy(worldForward(1));direct.normalize();return constrain(p.clone().addScaledVector(direct,-dist))
+ if(direct.length()<.025)direct.copy(worldForward(1));direct.normalize();const stop=constrain(p.clone().addScaledVector(direct,-dist));return mode==='ar'&&!world.stand(stop)?V(p.x,floorY,p.z):stop
+}
+function autonomous(){
+ if(behavior!=='idle'||simTime<lastAuto||jump||!placed)return;
+ if(mode==='ar'&&(!realTracking||!world.supportFoot(pet.position,.09))){lastAuto=simTime+2;return}
+ if(stats.energy<28||Math.random()<.12){setBehavior('sleep');return}
+ if(Math.random()<.25){setBehavior('sniff');return}
+ if(mode==='ar'){
+  const sites=world.candidates(pet.position,1.55).filter(p=>p.distanceTo(pet.position)>.20);
+  if(stats.bond>42&&Math.random()<.26){const cam=viewerPosition(),dir=cam.clone().sub(pet.position);dir.y=0;if(dir.length()<2.8&&dir.length()>.65){const point=pet.position.clone().add(dir.setLength(.40));const near=chooseNear(.40,point);if(near&&moveTo(near)){hint('Draco se aproximou espontaneamente de você.');return}}}
+  const raised=sites.filter(p=>p.y-floorY>.13).sort((a,b)=>a.distanceTo(pet.position)-b.distanceTo(pet.position));
+  if(raised.length&&Math.random()<.65)for(const p of raised.slice(0,6))if(moveTo(p))return;
+  // Try a handful of nearby measured targets, including safe descent from a raised surface.
+  const shuffled=sites.sort(()=>Math.random()-.5);
+  for(const p of shuffled.slice(0,5))if(moveTo(p))return;
+ }else{
+  const ang=Math.random()*Math.PI*2,r=.20+Math.random()*.25;
+  if(moveTo(center.clone().add(V(Math.sin(ang)*r,0,Math.cos(ang)*r))))return;
+ }
+ setBehavior('watch')
 }
 function updateBehavior(dt){
- let walking=false,turning=0,sleep=0,eat=0,happy=0,playing=0;
+ let walking=false,turning=0,sleep=0,eat=0,happy=0,playing=0,leaping=0;
+ autonomous();
  const elapsed=simTime-eventTime;
- const walk=(p,speed=.32)=>{const r=hopMotion(dt,p,speed);walking=r.moving;turning=r.turn;return r.arrived};
+ const walk=(p,speed=.32)=>{const r=hopMotion(dt,p,speed);walking=r.moving;turning=r.turn;if(r.blocked){cancelActivity();setBehavior('watch');hint('Draco parou: caminho não verificado ou obstáculo.')}return r.arrived};
  switch(behavior){
-  case 'walk':if(walk(target)){setBehavior('idle');target=null}break;
+  case 'walk':if(walk(target)){const end=jumpAfter?.clone();clearRoute();target=null;if(end&&beginJump(end))break;setBehavior('idle')}break;
+  case 'jump':{
+   if(!jump){setBehavior('idle');break}
+   if(!realTracking)break;
+   const next=jump.aborting?Math.max(0,jump.t-dt/jump.duration):Math.min(1,jump.t+dt/jump.duration),p=jump.point(next);
+   // The measured geometry may change while a jump is in progress.
+   if(!world.clearance(p,.095,.27)){
+    if(!jump.aborting&&world.stand(jump.start)){jump.aborting=true;hint('Ele encontrou um obstáculo e está voltando.');break}
+    placed=false;jump=null;modeUI();hint('A geometria mudou. Escaneie uma superfície segura novamente.');setBehavior('watch');break
+   }
+   jump.t=next;facePoint(jump.end,1-Math.exp(-dt*8));pet.position.copy(p);leaping=Math.sin(next*Math.PI);playing=.8;
+   if(jump.aborting&&next<=0){floorY=jump.start.y;pet.position.copy(jump.start);jump=null;setBehavior('watch')}else if(next>=1){floorY=jump.end.y;pet.position.copy(jump.end);jump=null;addStat('energy',-1.5);setBehavior('sniff')}
+   break
+  }
+  case 'sniff':eat=.22;turning=facePoint(viewerPosition(),1-Math.exp(-dt*.6));if(elapsed>2.6)setBehavior('idle');break;
+  case 'watch':turning=facePoint(viewerPosition(),1-Math.exp(-dt*.8));if(elapsed>3.2)setBehavior('idle');break;
   case 'pet':happy=1;if(elapsed>2.4)setBehavior('idle');break;
   case 'feedwalk':if(walk(target,.27)){facePoint(bowl.position,.85);setBehavior('eat')}break;
   case 'eat':facePoint(bowl.position,.12);eat=1;if(elapsed>1.65)morsels.visible=false;if(elapsed>2.8){bowl.visible=false;addStat('hunger',18);addStat('bond',2);setBehavior('idle');hint('Ele terminou de comer.')}break;
   case 'throw':{
    const t=clamp(elapsed/.72,0,1);ball.position.copy(ballFrom).lerp(ballTo,t);ball.position.y+=.31*Math.sin(t*Math.PI);ball.rotation.x=t*5;playing=.7;
-   facePoint(ballTo,.12);if(t>=1){ballPhase=0;setBehavior('fetch');target=toFoodStop(ballTo,.28)}break;
+   facePoint(ballTo,.12);if(t>=1){ballPhase=0;setBehavior('fetch');target=toFoodStop(ballTo,.21);clearRoute()}break;
   }
   case 'fetch':{ballPhase+=dt;const k=clamp(ballPhase/.4,0,1);ball.position.y=floorY+.038+.08*Math.abs(Math.sin(k*2*Math.PI))*(1-k);playing=1;if(walk(target,.50)){facePoint(ballTo,.95);setBehavior('pickup')}break}
-  case 'pickup':eat=1;playing=.5;facePoint(ballTo,.2);if(elapsed>.65){ballCarried=true;target=backHome.clone();setBehavior('return')}break;
+  case 'pickup':eat=1;playing=.5;facePoint(ballTo,.2);if(elapsed>.65){ballCarried=true;target=backHome.clone();clearRoute();setBehavior('return')}break;
   case 'return':playing=1;if(walk(target,.39)){ballCarried=false;ball.position.copy(pet.position).add(worldForward(.33));ball.position.y=floorY+.038;addStat('bond',5);setBehavior('idle');hint('Ele trouxe a bola de volta.')}break;
   case 'follow':{
    const p=viewerPosition();p.y=floorY;
@@ -233,7 +351,7 @@ function updateBehavior(dt){
    }else turning=facePoint(p,1-Math.exp(-dt*2));
    break;
   }
-  case 'sleep':sleep=1;stats.energy=clamp(stats.energy+dt*1.2,0,100);break;
+  case 'sleep':sleep=1;stats.energy=clamp(stats.energy+dt*1.2,0,100);if(elapsed>9+(100-stats.energy)*.14)setBehavior('idle');break;
   default: if(ball.visible&&elapsed>3.4){ball.visible=ballShadow.visible=false}break;
  }
  if(ballCarried){
@@ -243,45 +361,128 @@ function updateBehavior(dt){
  turn=THREE.MathUtils.damp(turn,turning,7,dt);
  if(walking){stats.energy=clamp(stats.energy-dt*.065,0,100);stats.hunger=clamp(stats.hunger-dt*.04,0,100)}
  else if(behavior!=='sleep')stats.hunger=clamp(stats.hunger-dt*.009,0,100);
- return {move,sleep,eat,happy,play:playing,turn}
+ return {move,sleep,eat,happy,play:playing,turn,jump:leaping}
 }
 function syncShadows(){
- shadowRoot.position.set(pet.position.x,floorY+.002,pet.position.z);shadowRoot.rotation.y=pet.rotation.y;
+ let shadowY=floorY;
+ if(jump&&world.support(pet.position.x,pet.position.z,jump.end.y)!==null&&pet.position.y>jump.end.y)shadowY=jump.end.y;
+ shadowRoot.position.set(pet.position.x,shadowY+.002,pet.position.z);shadowRoot.rotation.y=pet.rotation.y;shadowRoot.visible=placed&&(!jump||world.support(pet.position.x,pet.position.z,shadowY)!==null);
+ petShadow.material.opacity=jump?.35:.70;
  ballShadow.visible=ball.visible&&!ballCarried;ballShadow.position.set(ball.position.x,floorY+.002,ball.position.z);
 }
 // Accurate hit-test in the XR reference space. Only accept horizontal upward-facing surfaces.
 const mat=new THREE.Matrix4(),pos=V(),quat=new THREE.Quaternion(),scale=V(),up=V();
+function scanPlanes(frame,ref){
+ try{
+  if(!frame.detectedPlanes)return;
+  const active=new Set();
+  for(const plane of frame.detectedPlanes){
+   const pose=frame.getPose(plane.planeSpace,ref);if(!pose||!plane.polygon?.length)continue;
+   const matrix=new THREE.Matrix4().fromArray(pose.transform.matrix),normal=V(0,1,0).transformDirection(matrix);
+   const local=Array.from(plane.polygon,p=>V(p.x,p.y,p.z)),poly=local.map(p=>p.clone().applyMatrix4(matrix));
+   world.addPlane(plane,poly,normal,plane.semanticLabel||'');active.add(plane);
+   // The polygon really supplied by the device is also a depth-only occluder.
+   let mesh=planeMeshes.get(plane);
+   if(mesh&&mesh.userData.changed===plane.lastChangedTime){mesh.matrix.copy(matrix);mesh.matrixWorldNeedsUpdate=true;continue}
+   if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
+   const triangles=THREE.ShapeUtils.triangulateShape(local.map(p=>new THREE.Vector2(p.x,p.z)),[]);
+   if(triangles.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(local.flatMap(p=>[p.x,p.y,p.z]),3));geo.setIndex(triangles.flat());geo.computeVertexNormals();mesh=new THREE.Mesh(geo,occMaterial);mesh.renderOrder=-8;mesh.matrixAutoUpdate=false;mesh.matrix.copy(matrix);mesh.matrixWorldNeedsUpdate=true;mesh.userData.changed=plane.lastChangedTime;scene.add(mesh);planeMeshes.set(plane,mesh)}
+  }
+  world.syncPlanes(active);
+  for(const [p,m] of planeMeshes)if(!active.has(p)){scene.remove(m);m.geometry.dispose();planeMeshes.delete(p)}
+ }catch{}
+}
+function hitPose(hit,ref){
+ const pose=hit.getPose(ref);if(!pose)return null;
+ const matrix=new THREE.Matrix4().fromArray(pose.transform.matrix),point=V().setFromMatrixPosition(matrix),normal=V(0,1,0).transformDirection(matrix);
+ return {point,normal,matrix}
+}
 function updateXR(frame){
  if(!frame||!session)return;
  const ref=renderer.xr.getReferenceSpace();if(!ref)return;
- if(hitSource){
+ world.time(simTime);
+ const viewerPose=frame.getViewerPose?.(ref);
+ realTracking=!!viewerPose;
+ if(!realTracking){reticle.visible=false;depthOccluder.visible=false;el.place.disabled=true;return}
+ const view=viewerPose.views?.[0];
+ if(view)viewSnapshot={projection:new THREE.Matrix4().fromArray(view.projectionMatrix),world:new THREE.Matrix4().fromArray(view.transform.matrix)};
+ // Planes and depth are optional capabilities; multi-ray hit-testing still acquires measured contact evidence.
+ if(simTime-lastPlanes>.42){lastPlanes=simTime;scanPlanes(frame,ref)}
+ if(simTime-lastScan>.15){
+  lastScan=simTime;
+  if(view&&typeof frame.getDepthInformation==='function')sampleDepth(frame,view,world,vision.handBoxes,updateDepthMesh);
+  for(const source of [hitSource,...scanSources])if(source)try{
+   const results=frame.getHitTestResults(source);
+   for(const hit of results.slice(0,1)){const h=hitPose(hit,ref);if(h)world.add(h.point,h.normal,'hit')}
+  }catch{}
+ }
+ if(simTime-lastDepthMesh>.45)depthOccluder.visible=false;
+ if(hitSource&&(!placed||simTime-lastScan<.03)){
   try{
-   const hits=frame.getHitTestResults(hitSource);lastHit=null;
-   for(const hit of hits){
-    const pose=hit.getPose(ref);if(!pose)continue;
-    mat.fromArray(pose.transform.matrix);mat.decompose(pos,quat,scale);up.set(0,1,0).applyQuaternion(quat);
-    if(up.y<.70)continue;
-    lastHit=pos.clone();reticle.matrix.copy(mat);reticle.matrixWorldNeedsUpdate=true;break;
+   lastHit=null;
+   for(const hit of frame.getHitTestResults(hitSource)){
+    const h=hitPose(hit,ref);if(!h||h.normal.y<.73)continue;
+    lastHit=h.point.clone();reticle.matrix.copy(h.matrix);reticle.matrixWorldNeedsUpdate=true;break;
    }
    reticle.visible=!placed&&!!lastHit;el.place.disabled=!lastHit||placed;
-   if(!placed)hint(lastHit?'Superfície encontrada. Toque em Posicionar.':'Mova o celular devagar, apontando para uma superfície horizontal.');
+   if(!placed){
+    if(lastHit){
+     if(!stableHit||lastHit.distanceTo(stableHit)>.10){stableHit=lastHit.clone();stableStart=simTime}
+     hint('Superfície encontrada. Mantenha a câmera firme para Draco aparecer.');
+     if(simTime-stableStart>.85&&world.support(lastHit.x,lastHit.z,lastHit.y)!==null)placePet()
+    }else{stableHit=null;hint('Escaneie lentamente uma superfície horizontal.')}
+   }
   }catch{lastHit=null;reticle.visible=false;el.place.disabled=true}
+ }
+ if(view&&!rawFailed&&cameraReader&&simTime-lastRaw>.14){
+  lastRaw=simTime;
+  try{
+   if(view.camera){const source=cameraReader.read(view);if(source){rawSeen=true;lastVision=simTime;handleVision(source,performance.now(),viewSnapshot)}}
+   else if(simTime-arStartTime>4&&!rawSeen)rawFailed=true;
+  }catch{rawFailed=true;try{cameraReader.dispose()}catch{}cameraReader=null}
  }
  if(lightProbe&&typeof frame.getLightEstimate==='function'){
   try{const e=frame.getLightEstimate(lightProbe);if(e){const d=e.primaryLightDirection,i=e.primaryLightIntensity;if(d&&i){key.position.set(d.x,d.y,d.z).normalize().multiplyScalar(3);const max=Math.max(i.x,i.y,i.z,.001);key.color.setRGB(i.x/max,i.y/max,i.z/max);key.intensity=clamp(max*1.8,.8,3.5);ambient.intensity=1.35;fill.intensity=.6;rim.intensity=.35}}}catch{}
  }
 }
+function gestureRay(u,v,source,snap){
+ if(mode==='ar'&&snap){
+  const origin=V().setFromMatrixPosition(snap.world),dir=V(u*2-1,1-v*2,.1).applyMatrix4(snap.projection.clone().invert()).transformDirection(snap.world);
+  return new THREE.Ray(origin,dir)
+ }
+ const w=el.render.clientWidth,h=el.render.clientHeight,sw=source.videoWidth||source.width,sh=source.videoHeight||source.height;
+ const factor=Math.max(w/sw,h/sh);const x=(u*sw*factor-(sw*factor-w)/2)/w,y=(v*sh*factor-(sh*factor-h)/2)/h;
+ raycaster.setFromCamera(new THREE.Vector2(x*2-1,1-y*2),camera);return raycaster.ray.clone()
+}
+function handleVision(source,time,snap=null){
+ const result=vision.process(source,time);if(mode==='ar'&&snap&&vision.labels.length)world.associateLabels(vision.labels,snap);if(!result)return;nudgeGesture(result,source,snap)
+}
+function nudgeGesture(g,source,snap){
+ if(!g||g.kind==='none'){el.handCursor.hidden=true;el.gestureStatus.textContent='Mostre a mão na câmera';return}
+ lastGesture={at:simTime,kind:g.kind};const names={palm:'Mão aberta · carinho',pinch:'Pinça · petisco',point:'Indicador · chamar',play:'Dois dedos · brincadeira'};
+ el.gestureStatus.textContent=names[g.kind]||'Mão detectada';el.handCursor.hidden=false;
+ let ux=g.x,uy=g.y;
+ if(mode==='simple'){const w=el.render.clientWidth,h=el.render.clientHeight,sw=source.videoWidth||source.width,sh=source.videoHeight||source.height,f=Math.max(w/sw,h/sh);ux=(g.x*sw*f-(sw*f-w)/2)/w;uy=(g.y*sh*f-(sh*f-h)/2)/h}
+ el.handCursor.style.left=(clamp(ux,0,1)*100)+'%';el.handCursor.style.top=(clamp(uy,0,1)*100)+'%';
+ if(!g.fired||!placed||jump||(mode==='ar'&&!realTracking))return;
+ const ray=gestureRay(g.x,g.y,source,snap),near=petHit(ray);let p=null;
+ if(mode==='ar')p=world.raySurface(ray);
+ else{groundPlane.constant=-floorY;p=ray.intersectPlane(groundPlane,V())}
+ if(g.kind==='palm'){if(near||p?.distanceTo(pet.position)<.32)command('pet');else if(p&&p.distanceTo(pet.position)<1.15)moveTo(p)}
+ else if(g.kind==='pinch'){if(near||p&&p.distanceTo(pet.position)<1.3)command('feed',p);else hint('Faça a pinça perto de Draco ou aponte para uma superfície mapeada.')}
+ else if(g.kind==='point'){if(p){if(moveTo(p))hint('Draco ficou curioso com o ponto indicado.');else hint('Ele só vai para lugares com passagem e superfície verificadas.')}else if(near)command('pet')}
+ else if(g.kind==='play'){if(near||p)command('play',p)}
+}
 function petHit(ray){
  // Bounding spheres for body and head, instead of intersecting hundreds of meshes.
- const b=pet.position.clone().add(V(0,.22,0)),h=V(0,.38,.22).applyAxisAngle(V(0,1,0),pet.rotation.y).add(pet.position);
- return ray.intersectsSphere(new THREE.Sphere(b,.21))||ray.intersectsSphere(new THREE.Sphere(h,.135))
+ const b=pet.position.clone().add(V(0,.16,0)),h=V(0,.27,.16).applyAxisAngle(V(0,1,0),pet.rotation.y).add(pet.position);
+ return ray.intersectsSphere(new THREE.Sphere(b,.16))||ray.intersectsSphere(new THREE.Sphere(h,.11))
 }
 function doRay(ray){
  if(!placed)return;
  if(petHit(ray)){command('pet');return}
  if(mode==='ar'){
-  if(lastHit&&Math.abs(lastHit.y-floorY)<.14){moveTo(lastHit);hint('Draco vai até o ponto indicado.')}
-  else hint('Aponte para outro ponto da mesma superfície ou use Reposicionar.');
+  const p=world.raySurface(ray);if(p&&moveTo(p))hint('Draco está explorando a superfície indicada.');else hint('Ele não encontrou uma passagem mapeada até esse ponto.');
  }else{
   groundPlane.constant=-floorY;const p=ray.intersectPlane(groundPlane,V());if(p&&p.distanceTo(center)<2.3){moveTo(p);hint('Draco vai até o ponto indicado.')}
  }
@@ -321,7 +522,10 @@ let frameCount=0;
 function loop(time,frame){
  let dt=lastTime?clamp((time-lastTime)/1000,0,.05):.016;lastTime=time;simTime+=dt;frameCount++;
  if(mode==='ar')updateXR(frame);
- if(placed){const anim=updateBehavior(dt);dragon.animate(dt,simTime,anim);syncShadows()}
+ if(mode==='simple'&&cameraStream&&el.video.readyState>=2&&simTime-lastVision>.11){lastVision=simTime;handleVision(el.video,performance.now())}
+ if(placed&&(mode!=='ar'||realTracking)){const anim=updateBehavior(dt);dragon.animate(dt,simTime,anim);syncShadows()}
+ if(mode==='ar'&&!realTracking){move=0;el.handCursor.hidden=true}
+ updateReadouts(simTime);
  statsTimer+=dt;if(statsTimer>1){statsTimer=0;statUI();if(frameCount%4===0)persist()}
  renderer.render(scene,camera)
 }

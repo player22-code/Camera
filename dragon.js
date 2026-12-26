@@ -10,12 +10,12 @@ function skinTextures(){
  canvas.width=canvas.height=bump.width=bump.height=size;
  const ctx=canvas.getContext('2d'), b=bump.getContext('2d'), r=rand(27);
  ctx.fillStyle='#343d34';ctx.fillRect(0,0,size,size);b.fillStyle='#262626';b.fillRect(0,0,size,size);
- const sx=25.6,sy=20.48;
- for(let row=-1;row<26;row++)for(let col=-1;col<21;col++){
-  let x=(col+.5*(row&1))*sx,y=row*sy,rx=sx*(.44+r()*.035),ry=sy*(.46+r()*.04),tone=50+Math.floor(r()*31);
+ const sx=16,sy=16;
+ for(let row=-1;row<33;row++)for(let col=-1;col<33;col++){
+  let x=(col+.5*(row&1))*sx,y=row*sy,rx=sx*(.44+r()*.035),ry=sy*(.46+r()*.04),tone=56+Math.floor(r()*19);
   const shape=c=>{c.beginPath();c.moveTo(x-rx,y-ry*.36);c.quadraticCurveTo(x-rx*.65,y-ry,x,y-ry);c.quadraticCurveTo(x+rx*.8,y-ry,x+rx,y-ry*.28);c.quadraticCurveTo(x+rx*.82,y+ry*.62,x,y+ry);c.quadraticCurveTo(x-rx*.83,y+ry*.63,x-rx,y-ry*.36);c.closePath()};
   let g=ctx.createRadialGradient(x-rx*.15,y-ry*.35,1,x,y,rx*1.15);
-  g.addColorStop(0,'rgb('+ (tone+17)+','+(tone+25)+','+(tone+10)+')');g.addColorStop(.6,'rgb('+tone+','+(tone+6)+','+(tone-4)+')');g.addColorStop(1,'rgb('+(tone-22)+','+(tone-17)+','+(tone-23)+')');
+  g.addColorStop(0,'rgb('+ (tone+10)+','+(tone+17)+','+(tone+7)+')');g.addColorStop(.6,'rgb('+tone+','+(tone+6)+','+(tone-4)+')');g.addColorStop(1,'rgb('+(tone-13)+','+(tone-10)+','+(tone-16)+')');
   shape(ctx);ctx.fillStyle=g;ctx.fill();
   let h=b.createRadialGradient(x,y-ry*.22,1,x,y,rx*1.1);h.addColorStop(0,'#bdbdbd');h.addColorStop(.56,'#828282');h.addColorStop(1,'#292929');shape(b);b.fillStyle=h;b.fill();
   for(let i=0;i<7;i++){ctx.fillStyle=r()<.5?'#abb98b17':'#14181122';ctx.fillRect(x+(r()-.5)*rx,y+(r()-.5)*ry,1.3,1.3)}
@@ -55,6 +55,7 @@ function ell(parent,mat,pos,scale,rot){
 function sweepGeom(points,radii,segments=30,sides=18){
  const geo=new THREE.BufferGeometry(),positions=new Float32Array((segments+1)*(sides+1)*3),uvs=new Float32Array((segments+1)*(sides+1)*2),indices=[];
  for(let i=0;i<=segments;i++)for(let j=0;j<=sides;j++){let id=i*(sides+1)+j;uvs[id*2]=j/sides;uvs[id*2+1]=i/segments;if(i<segments&&j<sides){let a=id,b=id+sides+1;indices.push(a,a+1,b,a+1,b+1,b)}}
+ const bottom=0,top=segments*(sides+1);for(let k=1;k<sides-1;k++)indices.push(bottom,bottom+k+1,bottom+k,top,top+k,top+k+1);
  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.BufferAttribute(uvs,2));geo.setIndex(indices);
  updateSweep(geo,points,radii,segments,sides);return geo;
 }

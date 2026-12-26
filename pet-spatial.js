@@ -22,9 +22,21 @@ export const friendlyLabel=s=>({'floor':'chão','wall':'parede','ceiling':'teto'
  * Horizontal occupancy and vertical obstacles are separate. No guessed furniture hulls.
  */
 export class SpatialMap{
- constructor(){this.cells=new Map();this.planes=new Map();this.now=0;this.depthActive=false;this.planeActive=false;this.hitActive=false;this.hits=0;this.epoch=0;this.lastPrune=0;}
- clear(){this.cells.clear();this.planes.clear();this.depthActive=this.planeActive=this.hitActive=false;this.hits=0;this.epoch++;this.now=0}
- time(t){this.now=t;if(t-this.lastPrune>3){this.lastPrune=t;for(const [key,c] of this.cells){c.floor=c.floor.filter(a=>t-a.t<TTL);c.solid=c.solid.filter(a=>t-a.t<20);if(!c.floor.length&&!c.solid.length)this.cells.delete(key)}if(this.cells.size>9000){let n=this.cells.size-8000;for(const key of this.cells.keys()){this.cells.delete(key);if(--n<=0)break}}}}
+ constructor(){this.cells=new Map();this.planes=new Map();this.now=0;this.depthActive=false;this.planeActive=false;this.hitActive=false;this.hits=0;this.epoch=0;this.lastPrune=0;this.pruneIterator=null;this.deadline=Infinity;this.depthCache=null;}
+ clear(){this.cells.clear();this.planes.clear();this.depthActive=this.planeActive=this.hitActive=false;this.hits=0;this.epoch++;this.now=0;this.lastPrune=0;this.pruneIterator=null;this.depthCache=null}
+ beginFrame(){this.deadline=performance.now()+9}
+ budget(){return performance.now()<this.deadline}
+ time(t){
+  this.now=t;
+  if(!this.pruneIterator&&(t-this.lastPrune>3||this.cells.size>4800)){this.lastPrune=t;this.pruneIterator=this.cells.entries()}
+  if(this.pruneIterator)for(let i=0;i<90;i++){
+   const next=this.pruneIterator.next();if(next.done){this.pruneIterator=null;break}
+   const [key,c]=next.value;c.floor=c.floor.filter(a=>t-a.t<TTL);c.solid=c.solid.filter(a=>t-a.t<20);
+   if(!c.floor.length&&!c.solid.length)this.cells.delete(key)
+  }
+  // Keep memory bounded on long walks; prune in small batches.
+  for(let i=0;i<90&&this.cells.size>4800;i++)this.cells.delete(this.cells.keys().next().value)
+ }
  add(p,normal,source='hit'){
   if(!Number.isFinite(p.x+p.y+p.z)||!normal||!Number.isFinite(normal.y))return;
   const key=k(p.x,p.z),c=this.cells.get(key)||{floor:[],solid:[]};
@@ -40,8 +52,9 @@ export class SpatialMap{
   const minY=Math.min(...poly.map(p=>p.y)),maxY=Math.max(...poly.map(p=>p.y));
   const level=normal.y>.75&&maxY-minY<.18;
   const wall=Math.abs(normal.y)<.50&&maxY-minY>.18;
+  const minX=Math.min(...poly.map(p=>p.x)),maxX=Math.max(...poly.map(p=>p.x)),minZ=Math.min(...poly.map(p=>p.z)),maxZ=Math.max(...poly.map(p=>p.z));
   const old=this.planes.get(id);
-  this.planes.set(id,{poly,normal:normal.clone(),label:label||'',x,y,z,minY,maxY,level,wall,t:this.now,visionLabel:old?.visionLabel||'',visionT:old?.visionT||-Infinity});this.planeActive=true;
+  this.planes.set(id,{poly,normal:normal.clone(),label:label||'',x,y,z,minX,maxX,minZ,maxZ,minY,maxY,level,wall,t:this.now,visionLabel:old?.visionLabel||'',visionT:old?.visionT||-Infinity});this.planeActive=true;
  }
  syncPlanes(active){
   // XR identifies current planes; remove stale/replaced planes rather than keeping ghost obstacles.
@@ -53,40 +66,39 @@ export class SpatialMap{
   return out;
  }
  support(x,z,y,eps=.10){
-  for(const p of this.planes.values())if(p.level&&yclose(y,p.y,eps)&&inside(x,z,p.poly))return p.y;
-  let best=null,dist=Infinity;
-  for(const c of this.getNear(x,z))for(const p of c.floor){
-   const d=Math.hypot(x-p.x,z-p.z);
-   if(d<.102&&d<dist&&yclose(y,p.y,eps)&&p.n>=2){best=p.y;dist=d}
+  for(const p of this.planes.values())if(p.level&&yclose(y,p.y,eps)&&x>=p.minX&&x<=p.maxX&&z>=p.minZ&&z<=p.maxZ&&inside(x,z,p.poly))return p.y;
+  let best=null,dist=.102*.102,ix=Math.round(x/CELL),iz=Math.round(z/CELL);
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+   const c=this.cells.get((ix+a)+','+(iz+b));if(!c)continue;
+   for(const p of c.floor){const d=(x-p.x)**2+(z-p.z)**2;if(d<dist&&yclose(y,p.y,eps)&&p.n>=2){best=p.y;dist=d}}
   }
   return best;
  }
  clearance(p,r=FOOT,height=BODY){
   // Vertical plane segments and measured solid points intersect the character's swept body.
   for(const a of this.planes.values()){
-   if(!a.wall||a.maxY<p.y+.035||a.minY>p.y+height)continue;
+   if(!a.wall||a.maxY<p.y+.035||a.minY>p.y+height||p.x<a.minX-r-.025||p.x>a.maxX+r+.025||p.z<a.minZ-r-.025||p.z>a.maxZ+r+.025)continue;
    for(let i=0;i<a.poly.length;i++)if(segDistance(p.x,p.z,a.poly[i],a.poly[(i+1)%a.poly.length])<r+.025)return false
   }
   for(const c of this.getNear(p.x,p.z)){
-   for(const a of c.solid)if(a.n>=2&&this.now-a.t<20&&a.y>p.y+.045&&a.y<p.y+height&&Math.hypot(p.x-a.x,p.z-a.z)<r+.035)return false;
-   for(const a of c.floor)if(a.n>=2&&a.y>p.y+.11&&a.y<p.y+height&&Math.hypot(p.x-a.x,p.z-a.z)<r+.04)return false;
+   for(const a of c.solid)if(a.n>=2&&this.now-a.t<20&&a.y>p.y+.045&&a.y<p.y+height&&(p.x-a.x)**2+(p.z-a.z)**2<(r+.035)**2)return false;
+   for(const a of c.floor)if(a.n>=2&&a.y>p.y+.11&&a.y<p.y+height&&(p.x-a.x)**2+(p.z-a.z)**2<(r+.04)**2)return false;
   }
   for(const a of this.planes.values())if(a.level&&a.y>p.y+.10&&a.y<p.y+height&&inside(p.x,p.z,a.poly))return false;
   return true
  }
  supportFoot(p,r=FOOT){
-  if(this.support(p.x,p.z,p.y)===null)return false;
-  for(const [x,z] of [[r,0],[-r,0],[0,r],[0,-r]])if(this.support(p.x+x,p.z+z,p.y)===null)return false;
-  return true
+  return this.support(p.x,p.z,p.y)!==null&&this.support(p.x+r,p.z,p.y)!==null&&this.support(p.x-r,p.z,p.y)!==null&&this.support(p.x,p.z+r,p.y)!==null&&this.support(p.x,p.z-r,p.y)!==null
  }
  stand(p,r=FOOT){return this.supportFoot(p,r)&&this.clearance(p,r)}
  canStep(a,b){
   const d=a.distanceTo(b);if(Math.abs(a.y-b.y)>.08)return false;
-  for(let i=1;i<=Math.max(1,Math.ceil(d/.048));i++){const t=i/Math.max(1,Math.ceil(d/.048)),q=a.clone().lerp(b,t);if(!this.stand(q))return false}
+  const count=Math.max(1,Math.ceil(d/.055)),q=V();for(let i=1;i<=count;i++){q.copy(a).lerp(b,i/count);if(!this.stand(q))return false}
   return true
  }
  // Discrete pathfinding never treats unmapped cells as free. Short paths are checked continuously.
  path(start,goal,limit=620){
+  if(!this.budget())return null;
   if(start.distanceTo(goal)<.026)return [goal.clone()];
   if(!yclose(start.y,goal.y,.075))return null;
   if(!this.stand(goal))return null;
@@ -95,7 +107,8 @@ export class SpatialMap{
   const nodes=new Map(),startKey=toKey(start),goalKey=toKey(goal),open=[];
   const startNode={key:startKey,p:start.clone(),g:0,f:start.distanceTo(goal),parent:null};nodes.set(startKey,startNode);open.push(startNode);
   const closed=new Set();let n=0;
-  while(open.length&&n++<limit){
+  const deadline=Math.min(this.deadline,performance.now()+5);
+  while(open.length&&n++<Math.min(limit,110)&&performance.now()<deadline){
    open.sort((a,b)=>a.f-b.f);const cur=open.shift();if(closed.has(cur.key))continue;closed.add(cur.key);
    if(cur.p.distanceTo(goal)<STEP*1.2&&this.canStep(cur.p,goal)){
     const path=[goal.clone()];let a=cur;while(a.parent){path.unshift(a.p.clone());a=a.parent}return path
@@ -110,17 +123,34 @@ export class SpatialMap{
   return null
  }
  candidates(origin,maxDist=1.7){
-  const out=[],seen=new Set(),add=p=>{const id=k(p.x,p.z)+','+Math.round(p.y/.10);if(seen.has(id)||p.distanceTo(origin)>maxDist||Math.abs(p.y-origin.y)>.90)return;seen.add(id);if(this.stand(p))out.push(p)};
-  // Known polygon interiors provide candidate landing sites, without extrapolation beyond their edges.
-  for(const a of this.planes.values())if(a.level){
-   const loX=Math.max(origin.x-maxDist,Math.min(...a.poly.map(p=>p.x))),hiX=Math.min(origin.x+maxDist,Math.max(...a.poly.map(p=>p.x)));
-   const loZ=Math.max(origin.z-maxDist,Math.min(...a.poly.map(p=>p.z))),hiZ=Math.min(origin.z+maxDist,Math.max(...a.poly.map(p=>p.z)));
-   for(let x=loX+.11;x<hiX;x+=.25)for(let z=loZ+.11;z<hiZ;z+=.25)add(V(x,a.y,z))
+  const out=[],seen=new Set(),deadline=Math.min(this.deadline,performance.now()+5);
+  const add=p=>{const id=k(p.x,p.z)+','+Math.round(p.y/.10);if(seen.has(id)||p.distanceTo(origin)>maxDist||Math.abs(p.y-origin.y)>.90)return;seen.add(id);if(this.stand(p))out.push(p)};
+  // Check elevated landing sites first, so a large floor cannot crowd them out.
+  const planes=[...this.planes.values()].filter(a=>a.level).sort((a,b)=>Math.abs(b.y-origin.y)-Math.abs(a.y-origin.y));
+  for(const a of planes){
+   if(performance.now()>deadline||out.length>=55)break;
+   const loX=Math.max(origin.x-maxDist,a.minX),hiX=Math.min(origin.x+maxDist,a.maxX);
+   const loZ=Math.max(origin.z-maxDist,a.minZ),hiZ=Math.min(origin.z+maxDist,a.maxZ);
+   let n=0;const before=out.length;
+   // Prefer the nearest area of the plane, then distribute points across its interior.
+   add(V(clamp(origin.x,a.minX+.15,a.maxX-.15),a.y,clamp(origin.z,a.minZ+.15,a.maxZ-.15)));
+   outer:for(let x=loX+.14;x<hiX;x+=.29)for(let z=loZ+.14;z<hiZ;z+=.29){
+    if(++n>110||out.length-before>=22||performance.now()>deadline)break outer;
+    add(V(x,a.y,z))
+   }
   }
-  for(const c of this.cells.values())for(const p of c.floor)if(p.n>=2)add(V(p.x,p.y,p.z));
+  const ix=Math.round(origin.x/CELL),iz=Math.round(origin.z/CELL),rad=Math.ceil(maxDist/CELL);
+  // Neighboring cells only. Increment radius so close sites are always considered.
+  outer:for(let r=1;r<=rad;r++)for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++){
+   if(Math.max(Math.abs(x),Math.abs(z))!==r)continue;
+   if(out.length>=65||performance.now()>deadline)break outer;
+   const c=this.cells.get((ix+x)+','+(iz+z));if(!c)continue;
+   for(const p of c.floor)if(p.n>=2)add(V(p.x,p.y,p.z))
+  }
   return out
  }
  jumpPlan(start,end){
+  if(!this.budget())return null;
   const rise=end.y-start.y,horiz=Math.hypot(end.x-start.x,end.z-start.z);
   if(horiz<.15||horiz>.82||rise>.85||rise<-.65||!this.stand(end)||!this.supportFoot(start,.09))return null;
   // Continuous trajectory, feet clear the lip before moving horizontally and descend over landing.
@@ -133,7 +163,7 @@ export class SpatialMap{
    else q.y=apex;
    return q
   };
-  for(let i=1;i<24;i++)if(!this.clearance(point(i/24),.105,.29))return null;
+  for(let i=1;i<24;i++)if(!this.budget()||!this.clearance(point(i/24),.105,.29))return null;
   return {start:start.clone(),end:end.clone(),duration:.70+horiz*.30,point}
  }
  raySurface(ray,max=4){
@@ -145,8 +175,15 @@ export class SpatialMap{
    const p=ray.at(t,V());if(this.stand(p)){best=p;dist=t}
   };
   for(const a of this.planes.values())if(a.level)tryY(a.y);
-  const levels=new Set();for(const c of this.cells.values())for(const p of c.floor)if(p.n>=2)levels.add(Math.round(p.y/.06)*.06);
-  for(const y of levels)tryY(y);return best;
+  const tested=new Set(),q=V();
+  for(let t=.08;t<dist;t+=.10){
+   ray.at(t,q);const ix=Math.round(q.x/CELL),iz=Math.round(q.z/CELL);
+   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+    const key=(ix+a)+','+(iz+b);if(tested.has(key))continue;tested.add(key);
+    const c=this.cells.get(key);if(c)for(const p of c.floor)if(p.n>=2)tryY(p.y);
+   }
+  }
+  return best;
  }
  associateLabels(detections,snapshot){
   if(!snapshot)return;
@@ -177,35 +214,52 @@ export class SpatialMap{
 // Build geometry directly from device depth. Coordinates are normalized camera-view coordinates.
 export function sampleDepth(frame,view,map,handBoxes=[],onMesh=null){
  let info;try{info=frame.getDepthInformation(view)}catch{return false}if(!info)return false;
- const inverse=new THREE.Matrix4().fromArray(view.projectionMatrix).invert(),world=new THREE.Matrix4().fromArray(view.transform.matrix);
- const w=27,h=20,grid=[];
+ const w=22,h=16,n=w*h;
+ const cache=map.depthCache??=( {grid:Array.from({length:n},()=>({p:V(),d:0})),triangles:new Float32Array((w-1)*(h-1)*18),inverse:new THREE.Matrix4(),world:new THREE.Matrix4(),cam:V(),norm:V(),diff:V(),other:V()} );
+ const {grid,triangles,inverse,world,cam,norm,diff,other}=cache;
+ inverse.fromArray(view.projectionMatrix).invert();world.fromArray(view.transform.matrix);cam.setFromMatrixPosition(world);
+ // CPU depth is already a contiguous buffer. Avoid hundreds of costly API calls.
+ let raw=null,transform=null,factor=1,dw=0,dh=0;
+ try{
+  const data=info.data;dw=info.width;dh=info.height;factor=info.rawValueToMeters;transform=info.normDepthBufferFromNormView?.matrix;
+  if(data&&dw&&dh&&transform&&factor>0){
+   if(data.byteLength===dw*dh*2)raw=new Uint16Array(data);
+   else if(data.byteLength===dw*dh*4)raw=new Float32Array(data);
+  }
+ }catch{}
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-  const u=(i+.5)/w,v=(j+.5)/h;let d=0;
-  if(handBoxes.some(b=>u>=b.x&&u<=b.x+b.w&&v>=b.y&&v<=b.y+b.h)){grid.push(null);continue}
-  try{d=info.getDepthInMeters(u,v)}catch{}
-  if(!Number.isFinite(d)||d<.18||d>4.8){grid.push(null);continue}
-  const p=V(u*2-1,1-v*2,.1).applyMatrix4(inverse);p.multiplyScalar(d/Math.max(.0001,-p.z));p.applyMatrix4(world);
-  grid.push({p,d});
+  const u=(i+.5)/w,v=(j+.5)/h,q=grid[j*w+i];q.d=0;
+  if(handBoxes.some(b=>u>=b.x&&u<=b.x+b.w&&v>=b.y&&v<=b.y+b.h))continue;
+  let d=0;
+  if(raw){
+   const invW=1/(transform[3]*u+transform[7]*v+transform[15]);
+   const x=Math.floor((transform[0]*u+transform[4]*v+transform[12])*invW*dw);
+   const y=Math.floor((transform[1]*u+transform[5]*v+transform[13])*invW*dh);
+   if(x>=0&&x<dw&&y>=0&&y<dh)d=raw[y*dw+x]*factor;
+  }else try{d=info.getDepthInMeters(u,v)}catch{}
+  if(!Number.isFinite(d)||d<.18||d>4.8)continue;
+  q.p.set(u*2-1,1-v*2,.1).applyMatrix4(inverse).multiplyScalar(d/Math.max(.0001,-q.p.z)).applyMatrix4(world);q.d=d;
  }
  let count=0;
  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
-  const q=grid[j*w+i],a=grid[j*w+i-1],b=grid[j*w+i+1],c=grid[(j-1)*w+i],d=grid[(j+1)*w+i];
-  if(!q||!a||!b||!c||!d||[a,b,c,d].some(x=>Math.abs(x.d-q.d)>.17+q.d*.08))continue;
-  const norm=b.p.clone().sub(a.p).cross(d.p.clone().sub(c.p)).normalize();if(norm.lengthSq()<.5)continue;
-  // Only upward-facing support (towards a camera above it); ceilings remain non-walkable.
-  const cam=V().setFromMatrixPosition(world);if(norm.dot(cam.sub(q.p))<0)norm.negate();
+  const q=grid[j*w+i],a=grid[j*w+i-1],b=grid[j*w+i+1],c=grid[(j-1)*w+i],d=grid[(j+1)*w+i],edge=.17+q.d*.08;
+  if(!q.d||!a.d||!b.d||!c.d||!d.d||Math.abs(a.d-q.d)>edge||Math.abs(b.d-q.d)>edge||Math.abs(c.d-q.d)>edge||Math.abs(d.d-q.d)>edge)continue;
+  norm.subVectors(b.p,a.p).cross(diff.subVectors(d.p,c.p)).normalize();if(norm.lengthSq()<.5)continue;
+  if(norm.dot(other.subVectors(cam,q.p))<0)norm.negate();
   map.add(q.p,norm,'depth');count++;
  }
  if(count>8){
   map.depthActive=true;
   if(onMesh){
-   const triangles=[];
+   let offset=0;
    const emit=(a,b,c)=>{
-    if(!a||!b||!c||Math.max(a.d,b.d,c.d)-Math.min(a.d,b.d,c.d)>.16+Math.min(a.d,b.d,c.d)*.065)return;
-    for(const v of [a.p,b.p,c.p])triangles.push(v.x,v.y,v.z)
+    if(!a.d||!b.d||!c.d||Math.max(a.d,b.d,c.d)-Math.min(a.d,b.d,c.d)>.16+Math.min(a.d,b.d,c.d)*.065)return;
+    triangles[offset++]=a.p.x;triangles[offset++]=a.p.y;triangles[offset++]=a.p.z;
+    triangles[offset++]=b.p.x;triangles[offset++]=b.p.y;triangles[offset++]=b.p.z;
+    triangles[offset++]=c.p.x;triangles[offset++]=c.p.y;triangles[offset++]=c.p.z;
    };
    for(let j=0;j<h-1;j++)for(let i=0;i<w-1;i++){const a=grid[j*w+i],b=grid[j*w+i+1],c=grid[(j+1)*w+i],d=grid[(j+1)*w+i+1];emit(a,b,c);emit(b,d,c)}
-   onMesh(triangles)
+   onMesh(triangles.subarray(0,offset))
   }
   return true;
  }

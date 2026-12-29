@@ -42,6 +42,7 @@ export class VisionTracker{
   }catch{this.fail()}
  }
  fail(){this.worker?.terminate();this.worker=null;this.hands=this.objects=this.loading=false;this.pending=null;this.handBoxes=[];this.error='Gestos indisponíveis neste navegador'}
+ stop(){this.generation++;this.worker?.terminate();this.worker=null;this.hands=this.objects=this.loading=false;this.pending=null;this.error=this.objectError='';this.reset()}
  reset(){this.generation++;this.latch.reset();this.handBoxes=[];this.labels=[];this.lastSubmit=-Infinity}
  get status(){return this.error||(!this.hands?'Carregando gestos…':'Gestos ativos')}
  canAccept(now){return !!this.worker&&(this.hands||this.objects)&&!this.pending&&now-this.lastSubmit>=46}

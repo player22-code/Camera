@@ -22,7 +22,7 @@ main{padding-top:24px}.intro{display:flex;justify-content:space-between;align-it
 <header>
 <div class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div><div class="wordmark">forma.<small>Laboratório de realidade aumentada</small></div></div></div>
 </header>
-<nav class="nav" aria-label="Laboratórios"><a href="index.html">Câmera e efeitos</a><a href="wifi.html">Wi-Fi Lab</a><a href="lucy.html" aria-current="page">Transformação IA</a><a href="pet.html">Pet em RA</a></nav>
+<nav class="nav" aria-label="Laboratórios"><a href="index.html">Câmera e efeitos</a><a href="wifi.html">Wi-Fi Lab</a><a href="lucy.html" aria-current="page">Transformação IA</a></nav>
 <main>
 <div class="intro"><div><h1>Transformação ao vivo</h1><p class="sub">Experimente uma nova aparência com IA, acompanhando seus movimentos pela câmera.</p></div></div>
 <div class="grid">
@@ -102,14 +102,15 @@ async function openCamera(){
  if(!navigator.mediaDevices?.getUserMedia){note("A câmera requer um navegador compatível e uma conexão HTTPS.",true);return}
  cameraOpening=true;refresh();setStatus("wait","Abrindo câmera");
  try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:1280},height:{ideal:720},frameRate:{ideal:25,max:30}}});
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{exact:"user"},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:25,max:30}}});
   if(document.hidden){stream.getTracks().forEach(t=>t.stop());setStatus("idle","Câmera desligada");return}
+  if(stream.getVideoTracks().some(t=>t.getSettings?.()?.facingMode==='environment')){stream.getTracks().forEach(t=>t.stop());throw new DOMException('Câmera frontal indisponível','OverconstrainedError')}
   camera=stream;el.local.srcObject=stream;await el.local.play().catch(()=>{});
   for(const t of stream.getVideoTracks())t.addEventListener("ended",()=>{if(camera===stream)stopCamera()},{once:true});
   setStatus("live","Câmera ativa");note("Prévia original ativa. Configure a aparência e o token para iniciar a transformação.");
  }catch(e){
   setStatus("error","Câmera indisponível");
-  note(e?.name==="NotAllowedError"?"Permissão da câmera negada. Autorize a câmera nas configurações do navegador.":"Não foi possível acessar a câmera. Confira se outro aplicativo está utilizando o dispositivo.",true);
+  note(e?.name==="NotAllowedError"?"Permissão da câmera negada. Autorize a câmera nas configurações do navegador.":(e?.name==="OverconstrainedError"||e?.name==="NotFoundError")?"A câmera frontal não está disponível neste navegador ou dispositivo.":"Não foi possível acessar a câmera. Confira se outro aplicativo está utilizando o dispositivo.",true);
  }finally{cameraOpening=false;refresh()}
 }
 function promptText(){return [el.prompt.value.trim()||"Transform the person into the authorized character in the reference image.", "Photorealistic live video, consistent character, natural full-body motion, preserve the user's pose, expressions and gestures, stable appearance, no cuts."].join("\n")}

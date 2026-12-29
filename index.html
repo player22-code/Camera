@@ -31,7 +31,7 @@
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 0-1 1-1 2m0 3h.01"/></symbol>
 <symbol id="i-portal" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M8 8h8v8H8z" stroke-dasharray="2 2"/></symbol></defs></svg>
 <header><div class="brand"><div class="mark"><svg fill="none" stroke="currentColor" stroke-width="1.3"><use href="#i-logo"/></svg></div><div><h1>forma.</h1><small>Laboratório de gestos 3D</small></div></div><div class="header-actions"><div class="privacy"><svg fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-lock"/></svg>Câmera processada localmente</div><button id="cameraButton" class="primary"><svg fill="none" stroke="currentColor" stroke-width="1.7"><use href="#i-camera"/></svg><span>Ativar câmera</span></button></div></header>
-<nav class="lab-nav" aria-label="Laboratórios"><a href="index.html" aria-current="page">Câmera e efeitos</a><a href="wifi.html">Wi-Fi Lab</a><a href="lucy.html">Transformação IA</a><a href="pet.html">Pet em RA</a></nav>
+<nav class="lab-nav" aria-label="Laboratórios"><a href="index.html" aria-current="page">Câmera e efeitos</a><a href="wifi.html">Wi-Fi Lab</a><a href="lucy.html">Transformação IA</a></nav>
 <main class="main">
 <section class="stagewrap">
 <div class="stage-top"><h2>Área de interação</h2><div class="status" id="status"><span class="led"></span><span id="statusText">Modo demonstração</span></div></div>
@@ -362,10 +362,11 @@ async function startCamera(){
  if(!navigator.mediaDevices?.getUserMedia){showError('O acesso à câmera exige HTTPS (ou localhost) e um navegador compatível.');return}
  loading=true;const req=++activeRequest;$('banner').hidden=true;$('cameraButton').disabled=true;$('cameraButton').querySelector('span').textContent='Abrindo…';setStatus('Aguardando autorização');setHint('Autorize a câmera no navegador');
  try{
-  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:isMobile?720:1280},height:{ideal:isMobile?1280:720},frameRate:{ideal:45,max:60}},audio:false});
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'user'},width:{ideal:isMobile?720:1280},height:{ideal:isMobile?1280:720},frameRate:{ideal:45,max:60}},audio:false});
   if(req!==activeRequest){s.getTracks().forEach(t=>t.stop());return}
+  if(s.getVideoTracks().some(t=>t.getSettings?.()?.facingMode==='environment')){s.getTracks().forEach(t=>t.stop());throw new DOMException('Câmera frontal indisponível','OverconstrainedError')}
   stream=s;inkMouse=false;mouseInkPoints.clear();clearHandTracking();clearEffects();selectFilter(activeFilter,false);root.visible=false;video.srcObject=s;await video.play();if(req!==activeRequest)return;
-  stage.classList.add('camera-on');$('modeLabel').textContent='CÂMERA ATIVA';$('handsCount').textContent='Carregando IA';setStatus('Preparando rastreamento',true);setHint('Carregando reconhecimento de mãos…');
+  stage.classList.add('camera-on');$('modeLabel').textContent='CÂMERA FRONTAL';$('handsCount').textContent='Carregando IA';setStatus('Preparando rastreamento',true);setHint('Carregando reconhecimento de mãos…');
   // Allow stopping the camera while the model downloads.
   $('cameraButton').disabled=false;$('cameraButton').querySelector('span').textContent='Desativar câmera';loading=false;
   await loadHandModel();if(req!==activeRequest)return;
@@ -373,7 +374,7 @@ async function startCamera(){
   s.getVideoTracks().forEach(t=>t.onended=()=>{if(stream===s)stopCamera()});
  }catch(err){
   if(req!==activeRequest)return;console.warn(err);stopCamera();
-  const msg=err.name==='NotAllowedError'?'Permissão de câmera negada. Autorize o acesso nas configurações do navegador.':err.name==='NotFoundError'?'Não encontramos uma câmera neste dispositivo.':err.name==='NotReadableError'?'A câmera pode estar em uso por outro aplicativo.':'Não foi possível iniciar a câmera ou baixar o modelo de IA. Confira a conexão e tente novamente.';
+  const msg=err.name==='NotAllowedError'?'Permissão de câmera negada. Autorize o acesso nas configurações do navegador.':(err.name==='OverconstrainedError'||err.name==='NotFoundError')?'A câmera frontal não está disponível neste navegador ou dispositivo.':err.name==='NotReadableError'?'A câmera pode estar em uso por outro aplicativo.':'Não foi possível iniciar a câmera ou baixar o modelo de IA. Confira a conexão e tente novamente.';
   showError(msg);
  }
 }

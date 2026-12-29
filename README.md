@@ -12,7 +12,7 @@ Realidade aumentada no navegador com Three.js/WebGL, modelos 3D texturizados e M
 - Faça dois L com os polegares e indicadores, em cantos opostos, para abrir o portal dimensional. A superfície acompanha as mãos, estica e torce à medida que você as move. Não é necessário fotografar um fundo vazio.
 - Sem câmera, use os botões de demonstração do portal, do desenho e das partículas.
 
-A câmera só é ligada com autorização. A imagem é processada no dispositivo e não é gravada ou transmitida.
+A câmera frontal só é ligada com autorização. Na página Câmera e efeitos, o botão **Ativar câmera e gravar** inicia também a gravação local do vídeo original, sem áudio. **Parar e salvar** encerra a sessão; os vídeos ficam no IndexedDB do navegador e podem ser assistidos, baixados ou excluídos na página `recordings.html`. Nenhum vídeo é enviado a um servidor; os arquivos não são compartilhados entre dispositivos e podem ser apagados ao limpar os dados do site.
 
 ## Modelos 3D
 
